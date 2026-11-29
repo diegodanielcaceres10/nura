@@ -7,6 +7,8 @@ export interface ObserveOptions {
   rootMargin?: string;
 }
 
+export type ObserveEntry = Pick<IntersectionObserverEntry, 'target' | 'isIntersecting'>;
+
 @Injectable({ providedIn: 'root' })
 export class ScrollAnimateService {
   private readonly platformId = inject(PLATFORM_ID);
@@ -14,7 +16,7 @@ export class ScrollAnimateService {
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private observer: IntersectionObserver | null = null;
-  private readonly callbacks = new Map<Element, (entry: IntersectionObserverEntry) => void>();
+  private readonly callbacks = new Map<Element, (entry: ObserveEntry) => void>();
   private readonly onceFlags = new Map<Element, boolean>();
 
   constructor() {
@@ -55,12 +57,13 @@ export class ScrollAnimateService {
     });
   }
 
-  observe(element: Element, callback: (entry: IntersectionObserverEntry) => void, options: ObserveOptions = {}): void {
+  observe(element: Element, callback: (entry: ObserveEntry) => void, options: ObserveOptions = {}): void {
     if (!this.isBrowser || typeof IntersectionObserver === 'undefined' || this.prefersReducedMotion) {
-      callback({
+      const entry: ObserveEntry = {
         target: element,
         isIntersecting: true,
-      } as unknown as IntersectionObserverEntry);
+      };
+      callback(entry);
       return;
     }
 

@@ -37,7 +37,7 @@ export class HeaderComponent {
     { code: 'nl', flag: 'NL', name: 'Nederlands' },
     { code: 'pl', flag: 'PL', name: 'Polski' },
     { code: 'pt', flag: 'PT', name: 'Português' },
-  ];
+  ] as const;
 
   currentLangOption = computed(() => this.langs.find((lang) => lang.code === this.currentLang()) ?? this.langs[0]);
 

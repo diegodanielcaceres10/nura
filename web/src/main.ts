@@ -48,10 +48,11 @@ const bootstrap = async (): Promise<void> => {
   if (isBrowser) {
     LocaleService.syncLocalePath(locale);
     document.documentElement.lang = locale;
-    (globalThis as { $localize?: { locale?: string } }).$localize = (globalThis as { $localize?: { locale?: string } }).$localize ?? {};
-    if ((globalThis as { $localize?: { locale?: string } }).$localize) {
-      (globalThis as { $localize?: { locale?: string } }).$localize!.locale = locale;
+    const localizeGlobal = globalThis as typeof globalThis & { $localize?: { locale?: string } };
+    if (!localizeGlobal.$localize) {
+      localizeGlobal.$localize = {};
     }
+    localizeGlobal.$localize.locale = locale;
   }
 
   await loadLocaleTranslations(locale);

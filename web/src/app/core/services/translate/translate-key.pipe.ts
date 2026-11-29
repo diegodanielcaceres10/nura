@@ -12,6 +12,7 @@ export class TranslateKeyPipe implements PipeTransform {
     }
 
     // Own keys only: names inherited from Object.prototype (constructor, toString) are not messages.
-    return Object.hasOwn(MESSAGES, key) ? MESSAGES[key] : key;
+    const message = Object.hasOwn(MESSAGES, key) ? MESSAGES[key] : undefined;
+    return message ?? key;
   }
 }

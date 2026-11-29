@@ -5,6 +5,7 @@
   "compilerOptions": {
     "outDir": "./out-tsc/app",
     "rootDir": "./src",
+    "noUncheckedIndexedAccess": true,
     "types": ["@angular/localize"]
   },
   "include": ["src/**/*.ts"],
