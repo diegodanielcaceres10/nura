@@ -55,28 +55,28 @@ export class WorkPage implements OnInit {
   protected onGalleryTabKeydown(event: KeyboardEvent): void {
     const last = GALLERY_TABS.length - 1;
     const current = GALLERY_TABS.indexOf(this.galleryTab());
-    let next: number;
+    let next: GalleryTab;
 
     switch (event.key) {
       case 'ArrowRight':
-        next = current === last ? 0 : current + 1;
+        next = current === last ? 'portrait' : 'landscape';
         break;
       case 'ArrowLeft':
-        next = current === 0 ? last : current - 1;
+        next = current === 0 ? 'landscape' : 'portrait';
         break;
       case 'Home':
-        next = 0;
+        next = 'portrait';
         break;
       case 'End':
-        next = last;
+        next = 'landscape';
         break;
       default:
         return;
     }
 
     event.preventDefault();
-    this.galleryTab.set(GALLERY_TABS[next]);
-    (event.currentTarget as HTMLElement).closest('[role="tablist"]')?.querySelector<HTMLElement>(`#work-gallery-tab-${GALLERY_TABS[next]}`)?.focus();
+    this.galleryTab.set(next);
+    (event.currentTarget as HTMLElement).closest('[role="tablist"]')?.querySelector<HTMLElement>(`#work-gallery-tab-${next}`)?.focus();
   }
 
   protected goBack(): void {
