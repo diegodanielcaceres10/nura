@@ -17,13 +17,13 @@
             <span class="contact__channel-label">{{ channel.label }}</span>
             @if (channel.value) {
               @if (channel.href) {
-                <a class="contact__channel-value" [href]="channel.href">{{ channel.value }}</a>
+                <a class="contact__channel-value" [href]="channel.href | safeUrl">{{ channel.value }}</a>
               } @else {
                 <span class="contact__channel-value">{{ channel.value }}</span>
               }
             }
             @if (channel.href && channel.actionLabel) {
-              <a class="contact__channel-action" [href]="channel.href" target="_blank" rel="noopener">
+              <a class="contact__channel-action" [href]="channel.href | safeUrl" target="_blank" rel="noopener noreferrer">
                 {{ channel.actionLabel | translate }}
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </a>

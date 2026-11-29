@@ -25,10 +25,10 @@ const fullProject: ProjectItem = {
   keyFeatures: ['Feature 1', 'Feature 2'],
   links: {
     repo: 'https://github.com/acme/full-project',
-    demo: 'https://demo.acme.dev',
-    landing: 'https://landing.acme.dev',
+    demo: 'https://demo.acme.pages.dev',
+    landing: 'https://acme.github.io',
     npm: 'https://www.npmjs.com/package/full-project',
-    androidAPK: 'https://acme.dev/full-project.apk',
+    androidAPK: 'https://github.com/acme/full-project/releases/download/v1/full-project.apk',
   },
   techStackFull: [
     { category: 'Frontend', items: ['Angular', 'TypeScript'] },
@@ -173,10 +173,10 @@ describe('WorkPage', () => {
     });
 
     it.each([
-      ['demo', 'https://demo.acme.dev'],
-      ['landing', 'https://landing.acme.dev'],
+      ['demo', 'https://demo.acme.pages.dev'],
+      ['landing', 'https://acme.github.io'],
       ['npm', 'https://www.npmjs.com/package/acme'],
-      ['androidAPK', 'https://acme.dev/acme.apk'],
+      ['androidAPK', 'https://github.com/acme/full-project/releases/download/v1/acme.apk'],
     ] as const)('should render the %s action only when that link is present', async (key, url) => {
       const project: ProjectItem = {
         ...mockProject,
@@ -213,10 +213,10 @@ describe('WorkPage', () => {
     it('should render every external link with its href', () => {
       const actions = Array.from(el.querySelectorAll('.work__action')) as HTMLAnchorElement[];
 
-      expect(actions.map((a) => a.getAttribute('href'))).toEqual(['https://github.com/acme/full-project', 'https://demo.acme.dev', 'https://landing.acme.dev', 'https://www.npmjs.com/package/full-project', 'https://acme.dev/full-project.apk']);
+      expect(actions.map((a) => a.getAttribute('href'))).toEqual(['https://github.com/acme/full-project', 'https://demo.acme.pages.dev', 'https://acme.github.io', 'https://www.npmjs.com/package/full-project', 'https://github.com/acme/full-project/releases/download/v1/full-project.apk']);
       actions.forEach((a) => {
         expect(a.getAttribute('target')).toBe('_blank');
-        expect(a.getAttribute('rel')).toBe('noopener');
+        expect(a.getAttribute('rel')).toBe('noopener noreferrer');
       });
     });
 
@@ -228,7 +228,7 @@ describe('WorkPage', () => {
       const android = el.querySelectorAll('.work__action--android');
 
       expect(android.length).toBe(1);
-      expect(android[0].getAttribute('href')).toBe('https://acme.dev/full-project.apk');
+      expect(android[0].getAttribute('href')).toBe('https://github.com/acme/full-project/releases/download/v1/full-project.apk');
     });
 
     it('should render tech stack groups with their categories and items', () => {

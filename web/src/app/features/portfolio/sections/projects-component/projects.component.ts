@@ -8,6 +8,7 @@ import { TranslateKeyPipe } from '../../../../core/services/translate/translate-
 import { LocaleService } from '../../../../core/services/locale/locale.service';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal/scroll-reveal.directive';
 import { ProjectItem } from '../../../../core/models/project.model';
+import { SafeUrlPipe } from '../../../../core/services/url/safe-url.pipe';
 
 export type { AiDetail, AiMetric, ProjectCardCover, ProjectCardGradient, ProjectCardTheme, ProjectItem, ProjectLinks, ProjectMetrics, TechCategory } from '../../../../core/models/project.model';
 
@@ -22,7 +23,7 @@ interface ProjectFilter {
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-projects-component',
   standalone: true,
-  imports: [TitleComponent, ProjectCardComponent, AiProjectCardComponent, TranslateKeyPipe, ScrollRevealDirective],
+  imports: [TitleComponent, ProjectCardComponent, AiProjectCardComponent, TranslateKeyPipe, ScrollRevealDirective, SafeUrlPipe],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })

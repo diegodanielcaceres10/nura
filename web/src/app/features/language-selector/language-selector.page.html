@@ -30,7 +30,7 @@
 
       <div class="language__channels">
         @for (channel of channels; track channel.label) {
-          <a class="language__channel" [href]="channel.url" target="_blank" rel="noopener">
+          <a class="language__channel" [href]="channel.url | safeUrl" target="_blank" rel="noopener noreferrer">
             <div class="language__channel-text">
               <i [class]="channel.icon"></i>
               <span class="language__channel-label">{{ channel.label }}</span>

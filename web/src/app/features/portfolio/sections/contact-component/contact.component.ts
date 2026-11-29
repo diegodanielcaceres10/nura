@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslateKeyPipe } from '../../../../core/services/translate/translate-key.pipe';
 import { TitleComponent } from '../../../../shared/components/title/title.component';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal/scroll-reveal.directive';
+import { SafeUrlPipe } from '../../../../core/services/url/safe-url.pipe';
 
 export interface ContactChannel {
   icon: string;
@@ -22,7 +23,7 @@ export interface AvailabilityMeta {
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-contact-component',
   standalone: true,
-  imports: [TranslateKeyPipe, TitleComponent, ScrollRevealDirective],
+  imports: [TranslateKeyPipe, TitleComponent, ScrollRevealDirective, SafeUrlPipe],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslateKeyPipe } from '../../../../core/services/translate/translate-key.pipe';
 import { TitleComponent } from '../../../../shared/components/title/title.component';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal/scroll-reveal.directive';
+import { SafeUrlPipe } from '../../../../core/services/url/safe-url.pipe';
 
 export interface Testimonial {
   avatar: string;
@@ -18,7 +19,7 @@ export interface Testimonial {
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-recommendations-component',
   standalone: true,
-  imports: [TranslateKeyPipe, TitleComponent, ScrollRevealDirective],
+  imports: [TranslateKeyPipe, TitleComponent, ScrollRevealDirective, SafeUrlPipe],
   templateUrl: './recommendations.component.html',
   styleUrl: './recommendations.component.scss',
 })
