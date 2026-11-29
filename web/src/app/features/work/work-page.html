@@ -25,13 +25,13 @@
             <div class="work__aside" [class.work__aside--themed]="!!p.cardTheme" [style]="cardThemeVars(p)">
               @if (p.cardTheme?.cover; as cover) {
                 <div class="work__cover" aria-hidden="true">
-                  <img [src]="cover.src" [style.object-position]="cover.position" alt="" loading="lazy" decoding="async" />
+                  <img [src]="cover.src" [style.object-position]="cover.position" width="2400" height="800" alt="" loading="lazy" decoding="async" />
                 </div>
               }
               <div class="work__aside-glow" aria-hidden="true"></div>
               @if (p.logo) {
                 <div class="work__logo">
-                  <img [src]="p.logo" width="938" height="157" decoding="async" [alt]="p.title" />
+                  <img [src]="p.logo" width="938" height="157" loading="lazy" decoding="async" [alt]="p.title" />
                 </div>
               }
               @if (p.isAiAssisted) {

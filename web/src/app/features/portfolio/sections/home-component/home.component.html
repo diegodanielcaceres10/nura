@@ -60,13 +60,13 @@
 
       <div class="home__image-wrapper">
         <div class="home__image-frame">
-          <img class="home__image" src="assets/diegodanielcaceres/photo.png" alt="Diego Daniel Caceres Photo" />
+          <img class="home__image" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
           <div class="home__image-overlay"></div>
         </div>
 
         <div class="home__signature">
           <div class="home__signature-glass">
-            <img src="assets/diegodanielcaceres/logo.png" alt="Diego Daniel Caceres Logo" width="1024" height="100" decoding="async" />
+            <img src="assets/diegodanielcaceres/logo.png" alt="Diego Daniel Caceres Logo" width="600" height="85" fetchpriority="high" decoding="async" />
           </div>
         </div>
 
@@ -74,7 +74,7 @@
           @for (badge of techBadges; track badge.name) {
             <div class="home__tech-badge" [class]="'home__tech-badge--' + badge.position">
               <div class="home__tech-badge-glow"></div>
-              <img class="home__tech-badge-icon" [src]="badge.icon" [alt]="badge.name" />
+              <img class="home__tech-badge-icon" [src]="badge.icon" width="128" height="128" loading="lazy" decoding="async" [alt]="badge.name" />
               <div class="home__tech-badge-text">
                 <span class="home__tech-badge-name">{{ badge.name }}</span>
               </div>

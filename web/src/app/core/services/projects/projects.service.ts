@@ -85,7 +85,7 @@ export class ProjectsService {
       ],
       keyFeatures: ['PROJECTS_CARD_KORA_ROSTER_FEATURE_1', 'PROJECTS_CARD_KORA_ROSTER_FEATURE_2', 'PROJECTS_CARD_KORA_ROSTER_FEATURE_3', 'PROJECTS_CARD_KORA_ROSTER_FEATURE_4', 'PROJECTS_CARD_KORA_ROSTER_FEATURE_5'],
       challenges: ['PROJECTS_CARD_KORA_ROSTER_CHALLENGE_1', 'PROJECTS_CARD_KORA_ROSTER_CHALLENGE_2'],
-      galleryLandscape: ['assets/projects/kora-roster/screen-welcome.png', 'assets/projects/kora-roster/screen-step1.png', 'assets/projects/kora-roster/screen-step2.png', 'assets/projects/kora-roster/screen-step3.png', 'assets/projects/kora-roster/screen-draw.png', 'assets/projects/kora-roster/screen-export.png'],
+      galleryLandscape: ['assets/projects/kora-roster/screen-welcome.webp', 'assets/projects/kora-roster/screen-step1.png', 'assets/projects/kora-roster/screen-step2.png', 'assets/projects/kora-roster/screen-step3.png', 'assets/projects/kora-roster/screen-draw.png', 'assets/projects/kora-roster/screen-export.png'],
       links: {
         repo: 'https://github.com/diegodanielcaceres10/kora-roster',
         demo: 'https://diegodanielcaceres10.github.io/kora-roster/',
@@ -141,7 +141,7 @@ export class ProjectsService {
       ],
       keyFeatures: ['PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_1', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_2', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_3', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_4', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_5', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_FEATURE_6'],
       challenges: ['PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_CHALLENGE_1', 'PROJECTS_CARD_RIU_FRONTEND_DIEGO_DANIEL_CACERES_CHALLENGE_2'],
-      galleryLandscape: ['assets/projects/riu-frontend/screen-home.png', 'assets/projects/riu-frontend/screen-list.png', 'assets/projects/riu-frontend/screen-form.png'],
+      galleryLandscape: ['assets/projects/riu-frontend/screen-home.webp', 'assets/projects/riu-frontend/screen-list.png', 'assets/projects/riu-frontend/screen-form.webp'],
       links: {
         repo: 'https://github.com/diegodanielcaceres10/RIU-Frontend-diego-daniel-caceres',
         demo: 'https://diegodanielcaceres10.github.io/RIU-Frontend-diego-daniel-caceres/',

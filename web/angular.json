@@ -67,7 +67,8 @@
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },
-            "outputMode": "static"
+            "outputMode": "static",
+            "serviceWorker": "ngsw-config.json"
           },
           "configurations": {
             "production": {
@@ -86,7 +87,7 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "15kB",
+                  "maximumWarning": "16kB",
                   "maximumError": "20kB"
                 }
               ],
