@@ -53,7 +53,7 @@ describe('ContactComponent', () => {
     const links = Array.from(native.querySelectorAll<HTMLAnchorElement>('.contact__channel-action'));
 
     expect(links).toHaveLength(3);
-    expect(links.every((link) => link.target === '_blank' && link.rel === 'noopener')).toBe(true);
+    expect(links.every((link) => link.target === '_blank' && link.rel === 'noopener noreferrer')).toBe(true);
     expect(links.map((link) => link.href)).toEqual(['https://www.linkedin.com/in/diego-daniel-caceres', 'https://github.com/diegodanielcaceres10', 'https://npmjs.com/~diegodanielcaceres10']);
   });
 

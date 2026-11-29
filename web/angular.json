@@ -37,7 +37,33 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "node_modules/@fontsource/cinzel/latin-500.css",
+              "node_modules/@fontsource/cinzel/latin-600.css",
+              "node_modules/@fontsource/cinzel/latin-700.css",
+              "node_modules/@fontsource/cinzel/latin-800.css",
+              "node_modules/@fontsource/cormorant-garamond/latin-500.css",
+              "node_modules/@fontsource/cormorant-garamond/latin-500-italic.css",
+              "node_modules/@fontsource/cormorant-garamond/latin-600.css",
+              "node_modules/@fontsource/cormorant-garamond/latin-700.css",
+              "node_modules/@fontsource/outfit/latin-300.css",
+              "node_modules/@fontsource/outfit/latin-400.css",
+              "node_modules/@fontsource/outfit/latin-500.css",
+              "node_modules/@fontsource/outfit/latin-600.css",
+              "node_modules/@fontsource/playfair-display/latin-500.css",
+              "node_modules/@fontsource/playfair-display/latin-500-italic.css",
+              "node_modules/@fontsource/playfair-display/latin-600.css",
+              "node_modules/@fontsource/playfair-display/latin-700.css",
+              "node_modules/@fontsource/playfair-display/latin-800.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-300.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-400.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-400-italic.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-500.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-600.css",
+              "node_modules/@fontsource/plus-jakarta-sans/latin-700.css",
+              "src/styles.scss"
+            ],
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },

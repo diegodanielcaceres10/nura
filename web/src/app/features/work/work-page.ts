@@ -8,6 +8,7 @@ import { TranslateKeyPipe } from '../../core/services/translate/translate-key.pi
 import { ProjectsService } from '../../core/services/projects/projects.service';
 import { LocaleService } from '../../core/services/locale/locale.service';
 import { ProjectItem } from '../../core/models/project.model';
+import { SafeUrlPipe } from '../../core/services/url/safe-url.pipe';
 
 const GALLERY_TABS = ['portrait', 'landscape'] as const;
 type GalleryTab = (typeof GALLERY_TABS)[number];
@@ -16,7 +17,7 @@ type GalleryTab = (typeof GALLERY_TABS)[number];
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-work-page',
   standalone: true,
-  imports: [HeaderComponent, FooterComponent, ProjectCardComponent, TranslateKeyPipe],
+  imports: [HeaderComponent, FooterComponent, ProjectCardComponent, TranslateKeyPipe, SafeUrlPipe],
   templateUrl: './work-page.html',
   styleUrl: './work-page.scss',
 })

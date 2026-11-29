@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { LocaleService } from '../../core/services/locale/locale.service';
+import { SafeUrlPipe } from '../../core/services/url/safe-url.pipe';
 import { LoadingPage } from '../../shared/loading/loading.page';
 
 const REDIRECT_DELAY_MS = 1500;
@@ -21,7 +22,7 @@ export interface QuickLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-language-selector-page',
   standalone: true,
-  imports: [LoadingPage],
+  imports: [LoadingPage, SafeUrlPipe],
   templateUrl: './language-selector.page.html',
   styleUrl: './language-selector.page.scss',
 })

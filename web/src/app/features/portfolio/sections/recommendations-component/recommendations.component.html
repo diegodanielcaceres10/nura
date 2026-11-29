@@ -20,7 +20,7 @@
               <div class="recommendations__profile">
                 <span class="recommendations__name">{{ testimonial.name }}</span>
                 @if (testimonial.linkedinUrl) {
-                  <a class="recommendations__linkedin" [href]="testimonial.linkedinUrl" target="_blank" rel="noopener" [attr.aria-label]="'View ' + testimonial.name + ' on LinkedIn'">
+                  <a class="recommendations__linkedin" [href]="testimonial.linkedinUrl | safeUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'View ' + testimonial.name + ' on LinkedIn'">
                     <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                   </a>
                 }

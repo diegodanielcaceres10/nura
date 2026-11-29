@@ -91,7 +91,7 @@ describe('RecommendationsComponent', () => {
 
       expect(link.getAttribute('href')).toBe('https://www.linkedin.com/in/ana-test/');
       expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
       expect(link.getAttribute('aria-label')).toBe('View Ana Test on LinkedIn');
       expect(cards[1].querySelector('.recommendations__linkedin')).toBeNull();
     });
