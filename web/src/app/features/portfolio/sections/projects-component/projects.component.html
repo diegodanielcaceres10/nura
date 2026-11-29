@@ -55,7 +55,7 @@
           <article class="projects__card" [class.projects__card--themed]="!!project.cardTheme" [style]="cardThemeVars(project)" role="button" tabindex="0" appScrollReveal [revealDelay]="i * 75">
             @if (project.cardTheme?.cover; as cover) {
               <div class="projects__cover" aria-hidden="true">
-                <img [src]="cover.src" [style.object-position]="cover.position" alt="" loading="lazy" decoding="async" />
+                <img [src]="cover.src" [style.object-position]="cover.position" width="2400" height="800" alt="" loading="lazy" decoding="async" />
               </div>
             }
             <div class="projects__card-glow" aria-hidden="true"></div>

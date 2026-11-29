@@ -14,13 +14,15 @@
       <img
         [src]="product().bannerImage ?? product().galleryPortrait?.[1] ?? product().galleryPortrait?.[0]"
         [alt]="product().title"
+        width="2400"
+        height="800"
         loading="lazy"
         decoding="async"
         class="ai-project-card__bg-img"
       />
     } @else if (product().favicon || product().logo) {
       <div class="ai-project-card__bg-fallback">
-        <img [src]="product().favicon ?? product().logo" [alt]="product().title" />
+        <img [src]="product().favicon ?? product().logo" width="200" height="200" loading="lazy" decoding="async" [alt]="product().title" />
       </div>
     }
   </div>
