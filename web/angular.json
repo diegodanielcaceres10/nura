@@ -67,7 +67,8 @@
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },
-            "outputMode": "static"
+            "outputMode": "static",
+            "serviceWorker": "ngsw-config.json"
           },
           "configurations": {
             "production": {
