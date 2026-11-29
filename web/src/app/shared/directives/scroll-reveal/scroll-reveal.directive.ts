@@ -23,54 +23,47 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const element = this.el.nativeElement;
-    const animationType = this.revealType || this.type || 'fade-up';
 
     if (this.scrollAnimate.prefersReducedMotion) {
-      this.renderer.addClass(element, 'revealed');
-      if (this.revealSelector) {
-        const children = Array.from(element.querySelectorAll(this.revealSelector)) as HTMLElement[];
-        children.forEach((child: HTMLElement) => this.renderer.addClass(child, 'revealed'));
-      }
+      this.revealImmediately(element);
       return;
     }
 
     if (this.revealSelector) {
-      const children = Array.from(element.querySelectorAll(this.revealSelector)) as HTMLElement[];
-      children.forEach((child: HTMLElement, index: number) => {
-        const delay = (this.revealDelay || 0) + index * this.revealStaggerDelay;
-        child.style.setProperty('--reveal-delay', `${delay}ms`);
-        if (this.revealDuration !== 650) {
-          child.style.setProperty('--reveal-duration', `${this.revealDuration}ms`);
-        }
-        if (this.revealDistance !== 20) {
-          child.style.setProperty('--reveal-distance', `${this.revealDistance}px`);
-        }
-        this.renderer.addClass(child, 'reveal-init');
-        this.renderer.addClass(child, `reveal-${animationType}`);
-      });
-
-      this.scrollAnimate.observe(
-        element,
-        () => {
-          this.renderer.addClass(element, 'revealed');
-          children.forEach((child: HTMLElement) => this.renderer.addClass(child, 'revealed'));
-        },
-        { once: this.revealOnce }
-      );
+      this.observeChildren(element, this.revealSelector, this.revealType || this.type || 'fade-up');
       return;
     }
 
-    // Direct element observation
-    if (this.revealDelay > 0) {
-      element.style.setProperty('--reveal-delay', `${this.revealDelay}ms`);
-    }
-    if (this.revealDuration !== 650) {
-      element.style.setProperty('--reveal-duration', `${this.revealDuration}ms`);
-    }
-    if (this.revealDistance !== 20) {
-      element.style.setProperty('--reveal-distance', `${this.revealDistance}px`);
-    }
+    this.observeElement(element, this.revealType || this.type || 'fade-up');
+  }
 
+  private revealImmediately(element: HTMLElement): void {
+    this.renderer.addClass(element, 'revealed');
+    if (this.revealSelector) {
+      this.getChildren(element, this.revealSelector).forEach((child) => this.renderer.addClass(child, 'revealed'));
+    }
+  }
+
+  private observeChildren(element: HTMLElement, selector: string, animationType: RevealType): void {
+    const children = this.getChildren(element, selector);
+    children.forEach((child, index) => {
+      this.applyRevealStyles(child, (this.revealDelay || 0) + index * this.revealStaggerDelay);
+      this.renderer.addClass(child, 'reveal-init');
+      this.renderer.addClass(child, `reveal-${animationType}`);
+    });
+
+    this.scrollAnimate.observe(
+      element,
+      () => {
+        this.renderer.addClass(element, 'revealed');
+        children.forEach((child) => this.renderer.addClass(child, 'revealed'));
+      },
+      { once: this.revealOnce }
+    );
+  }
+
+  private observeElement(element: HTMLElement, animationType: RevealType): void {
+    this.applyRevealStyles(element, this.revealDelay > 0 ? this.revealDelay : undefined);
     this.renderer.addClass(element, 'reveal-init');
     this.renderer.addClass(element, `reveal-${animationType}`);
 
@@ -81,6 +74,22 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
       },
       { once: this.revealOnce }
     );
+  }
+
+  private getChildren(element: HTMLElement, selector: string): HTMLElement[] {
+    return Array.from(element.querySelectorAll<HTMLElement>(selector));
+  }
+
+  private applyRevealStyles(element: HTMLElement, delay?: number): void {
+    if (delay !== undefined) {
+      element.style.setProperty('--reveal-delay', `${delay}ms`);
+    }
+    if (this.revealDuration !== 650) {
+      element.style.setProperty('--reveal-duration', `${this.revealDuration}ms`);
+    }
+    if (this.revealDistance !== 20) {
+      element.style.setProperty('--reveal-distance', `${this.revealDistance}px`);
+    }
   }
 
   ngOnDestroy(): void {
