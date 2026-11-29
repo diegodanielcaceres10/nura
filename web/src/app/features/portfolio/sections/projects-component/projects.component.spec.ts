@@ -193,7 +193,7 @@ describe('ProjectsComponent', () => {
     const androidLink = native.querySelector<HTMLAnchorElement>('.projects__action-android');
 
     expect(links.length).toBeGreaterThan(0);
-    expect(links.every((link) => link.target === '_blank' && link.rel === 'noopener')).toBe(true);
+    expect(links.every((link) => link.target === '_blank' && link.rel === 'noopener noreferrer')).toBe(true);
     expect(links.some((link) => link.href.includes('github.com'))).toBe(true);
     expect(androidLink?.href).toContain('app-release.apk');
   });
