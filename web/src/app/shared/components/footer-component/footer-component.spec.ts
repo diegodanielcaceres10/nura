@@ -3,7 +3,6 @@ import { FooterComponent } from './footer-component';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('FooterComponent', () => {
-  let component: FooterComponent;
   let fixture: ComponentFixture<FooterComponent>;
 
   beforeEach(async () => {
@@ -16,12 +15,14 @@ describe('FooterComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should expose an accessible footer landmark', () => {
+    const footer = fixture.nativeElement.querySelector('footer');
+
+    expect(footer?.getAttribute('role')).toBe('contentinfo');
+    expect(footer?.getAttribute('aria-label')).toBe('Site Footer');
   });
 
   it('should render footer element', () => {

@@ -65,10 +65,6 @@ describe('HeaderComponent', () => {
     isSticky.set(false);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should initialize currentLang signal', () => {
     expect(component.currentLang()).toBe('pt');
     expect(localeService.getCurrentLocale).toHaveBeenCalledOnce();

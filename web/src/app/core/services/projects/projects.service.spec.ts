@@ -45,6 +45,12 @@ import { ProjectsService } from './projects.service';
 const catalog = new ProjectsService().getAll();
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+type ProjectWithCardTheme = ProjectItem & { cardTheme: NonNullable<ProjectItem['cardTheme']> };
+type ProjectWithGradient = ProjectItem & { cardTheme: { gradient: NonNullable<NonNullable<ProjectItem['cardTheme']>['gradient']> } };
+type ProjectWithCover = ProjectItem & { cardTheme: { cover: NonNullable<NonNullable<ProjectItem['cardTheme']>['cover']> } };
+const themedCatalog = catalog.filter((project): project is ProjectWithCardTheme => project.cardTheme !== undefined);
+const gradientCatalog = catalog.filter((project): project is ProjectWithGradient => project.cardTheme?.gradient !== undefined);
+const coverCatalog = catalog.filter((project): project is ProjectWithCover => project.cardTheme?.cover !== undefined);
 
 const translationKeys = (project: ProjectItem): string[] => [
   project.shortDescription,
@@ -249,11 +255,8 @@ describe('ProjectsService', () => {
       expect(invalid).toEqual([]);
     });
 
-    it.each(catalog)('$id: card theme uses valid hex colors and in-range values', (project) => {
+    it.each(themedCatalog)('$id: card theme uses valid hex colors and in-range values', (project) => {
       const theme = project.cardTheme;
-      if (!theme) {
-        return;
-      }
 
       const colors = [theme.accent, theme.gradient?.from, theme.gradient?.to].filter((color): color is string => !!color);
       expect(colors.filter((color) => !HEX_COLOR.test(color))).toEqual([]);
@@ -268,19 +271,13 @@ describe('ProjectsService', () => {
       }
     });
 
-    it.each(catalog)('$id: card theme gradient defines both ends and the cover is a relative asset', (project) => {
-      const theme = project.cardTheme;
-      if (!theme) {
-        return;
-      }
+    it.each(gradientCatalog)('$id: card theme gradient defines both ends', (project) => {
+      expect(project.cardTheme.gradient.from).toBeTruthy();
+      expect(project.cardTheme.gradient.to).toBeTruthy();
+    });
 
-      if (theme.gradient) {
-        expect(theme.gradient.from).toBeTruthy();
-        expect(theme.gradient.to).toBeTruthy();
-      }
-      if (theme.cover) {
-        expect(theme.cover.src.startsWith('assets/projects/')).toBe(true);
-      }
+    it.each(coverCatalog)('$id: card theme cover is a relative asset', (project) => {
+      expect(project.cardTheme.cover.src.startsWith('assets/projects/')).toBe(true);
     });
 
     it.each(catalog)('$id: every link is an https URL', (project) => {
