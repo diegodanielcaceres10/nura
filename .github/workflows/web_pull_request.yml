@@ -1,0 +1,87 @@
+name: Web Pull Request CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Pull request checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup npm
+        run: |
+          NPM_VERSION=$(node -p "require('./package.json').packageManager.split('@').pop()")
+          npm install --global "npm@$NPM_VERSION"
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test SemVer comparison
+        run: node --test scripts/check-pr-version.test.mjs
+
+      - name: Read base package version
+        id: base-version
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base_version=$(git show "$BASE_SHA:web/package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          echo "version=$base_version" >> "$GITHUB_OUTPUT"
+
+      - name: Check SemVer increment
+        env:
+          PR_BASE_VERSION: ${{ steps.base-version.outputs.version }}
+        run: npm run check:pr-version
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm run test
+
+  failure-summary:
+    name: Failure summary
+    if: always() && needs.checks.result == 'failure'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Add failure details to run summary
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "## Workflow failure summary"
+            echo
+            echo "- Pull request checks failed: [View pull request]($PR_URL)"
+            echo "- Run: [View workflow run]($RUN_URL)"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
