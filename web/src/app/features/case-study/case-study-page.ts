@@ -60,6 +60,6 @@ export class CaseStudyPage implements OnInit {
   // Router navigation (not Location.back) so a deep link with no history still lands on the section.
   protected goBack(): void {
     const lang = this.localeService.getCurrentLocale();
-    this.router.navigate(['/', lang], { fragment: 'case-study' });
+    void this.router.navigate(['/', lang], { fragment: 'case-study' });
   }
 }

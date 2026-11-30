@@ -58,5 +58,27 @@ module.exports = defineConfig([
     rules: {
       "no-restricted-imports": ["error", { patterns: ["../portfolio/**", "../work/**", "../case-study/**", "../language-selector/**"] }],
     },
-  }
+  },
+  {
+    files: ["src/app/**/*.ts"],
+    ignores: ["**/*.spec.ts"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: __dirname,
+      },
+    },
+    rules: {
+      eqeqeq: "error",
+      "no-dupe-else-if": "error",
+      "no-duplicate-case": "error",
+      "no-unreachable": "error",
+      "no-self-compare": "error",
+      "use-isnan": "error",
+      "@typescript-eslint/no-unnecessary-condition": "warn",
+      "@typescript-eslint/switch-exhaustiveness-check": "error",
+      "@typescript-eslint/no-misused-promises": "error",
+      "@typescript-eslint/no-floating-promises": "error",
+    },
+  },
 ]);

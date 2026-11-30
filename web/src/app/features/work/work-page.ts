@@ -79,7 +79,7 @@ export class WorkPage implements OnInit {
 
   protected goBack(): void {
     const lang = this.localeService.getCurrentLocale();
-    this.router.navigate(['/', lang], { fragment: 'projects' });
+    void this.router.navigate(['/', lang], { fragment: 'projects' });
   }
 
   // Exposes the theme as CSS custom properties so the SCSS stays the single source of styling.
