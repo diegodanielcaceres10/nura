@@ -19,7 +19,7 @@ concurrency:
 jobs:
   validate-deployment-source:
     name: Validate deployment source
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Reject manual deployment outside main
@@ -31,7 +31,7 @@ jobs:
   build:
     name: Build
     needs: validate-deployment-source
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     defaults:
       run:
@@ -234,7 +234,7 @@ jobs:
     name: Deploy
     needs: build
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
 
@@ -246,7 +246,7 @@ jobs:
   lighthouse:
     name: Lighthouse
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout

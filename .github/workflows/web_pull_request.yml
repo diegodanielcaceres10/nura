@@ -15,7 +15,7 @@ concurrency:
 jobs:
   checks:
     name: Pull request checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: web
