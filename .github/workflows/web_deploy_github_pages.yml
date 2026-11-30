@@ -20,6 +20,7 @@ jobs:
   validate-deployment-source:
     name: Validate deployment source
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
 
     steps:
       - name: Reject manual deployment outside main
@@ -32,6 +33,7 @@ jobs:
     name: Build
     needs: validate-deployment-source
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     defaults:
       run:
@@ -235,6 +237,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment:
       name: github-pages
 
@@ -247,6 +250,10 @@ jobs:
     name: Lighthouse
     needs: deploy
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      desktop_outcome: ${{ steps.lhci-d.outcome }}
+      mobile_outcome: ${{ steps.lhci-m.outcome }}
 
     steps:
       - name: Checkout
@@ -451,3 +458,45 @@ jobs:
                 summary
               }
             });
+
+  failure-summary:
+    name: Failure summary
+    if: always() && (needs.validate-deployment-source.result == 'failure' || needs.build.result == 'failure' || needs.deploy.result == 'failure' || needs.lighthouse.result == 'failure' || needs.lighthouse.outputs.desktop_outcome == 'failure' || needs.lighthouse.outputs.mobile_outcome == 'failure')
+    needs:
+      - validate-deployment-source
+      - build
+      - deploy
+      - lighthouse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Add failure details to run summary
+        env:
+          VALIDATE_RESULT: ${{ needs.validate-deployment-source.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
+          LIGHTHOUSE_DESKTOP_OUTCOME: ${{ needs.lighthouse.outputs.desktop_outcome }}
+          LIGHTHOUSE_MOBILE_OUTCOME: ${{ needs.lighthouse.outputs.mobile_outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "## Workflow failure summary"
+            echo
+            echo "- Run: [View workflow run]($RUN_URL)"
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo
+            echo "### Failed jobs"
+            if [ "$VALIDATE_RESULT" = "failure" ]; then echo "- Validate deployment source"; fi
+            if [ "$BUILD_RESULT" = "failure" ]; then echo "- Build"; fi
+            if [ "$DEPLOY_RESULT" = "failure" ]; then echo "- Deploy"; fi
+            if [ "$LIGHTHOUSE_RESULT" = "failure" ]; then echo "- Lighthouse"; fi
+            if [ "$LIGHTHOUSE_DESKTOP_OUTCOME" = "failure" ] || [ "$LIGHTHOUSE_MOBILE_OUTCOME" = "failure" ]; then
+              echo
+              echo "### Non-blocking Lighthouse step failures"
+              if [ "$LIGHTHOUSE_DESKTOP_OUTCOME" = "failure" ]; then echo "- Desktop"; fi
+              if [ "$LIGHTHOUSE_MOBILE_OUTCOME" = "failure" ]; then echo "- Mobile"; fi
+              echo "These steps use \`continue-on-error\`, so they do not block deployment."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

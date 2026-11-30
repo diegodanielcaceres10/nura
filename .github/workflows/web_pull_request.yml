@@ -16,6 +16,7 @@ jobs:
   checks:
     name: Pull request checks
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: web
@@ -63,3 +64,24 @@ jobs:
 
       - name: Run tests
         run: npm run test
+
+  failure-summary:
+    name: Failure summary
+    if: always() && needs.checks.result == 'failure'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Add failure details to run summary
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "## Workflow failure summary"
+            echo
+            echo "- Pull request checks failed: [View pull request]($PR_URL)"
+            echo "- Run: [View workflow run]($RUN_URL)"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
