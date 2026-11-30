@@ -4,7 +4,7 @@ import { LocaleService, SUPPORTED_LOCALES } from '../services/locale/locale.serv
 const supportedLocales = new Set<string>(SUPPORTED_LOCALES);
 
 export const supportedLocaleCanMatch: CanMatchFn = (_, segments) => {
-  const locale = segments[0]?.path?.toLowerCase();
+  const locale = segments[0]?.path.toLowerCase();
   return !!locale && supportedLocales.has(locale);
 };
 

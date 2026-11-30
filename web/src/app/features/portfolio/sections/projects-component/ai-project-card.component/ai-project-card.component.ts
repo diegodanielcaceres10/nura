@@ -20,6 +20,6 @@ export class AiProjectCardComponent {
 
   protected navigateToWork(): void {
     const lang = this.localeService.getCurrentLocale();
-    this.router.navigate(['/', lang, 'work', this.product().id]);
+    void this.router.navigate(['/', lang, 'work', this.product().id]);
   }
 }

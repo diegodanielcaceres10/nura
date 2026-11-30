@@ -72,7 +72,7 @@ export class ProjectsComponent {
 
   protected navigateToProject(project: ProjectItem): void {
     const lang = this.localeService.getCurrentLocale();
-    this.router.navigate(['/', lang, 'work', project.id]);
+    void this.router.navigate(['/', lang, 'work', project.id]);
   }
 
   // One filter per distinct techStackMain entry, most repeated across projects first.

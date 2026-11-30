@@ -35,6 +35,7 @@ describe('ScrollAnimateService', () => {
 
     noIoService.observe(el, (entry) => {
       called = true;
+      expect(entry.target).toBe(el);
       expect(entry.isIntersecting).toBe(true);
     });
 
