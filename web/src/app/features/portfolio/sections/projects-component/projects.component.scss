@@ -173,13 +173,13 @@
 
     &--active {
       color: var(--white-color);
-      background: linear-gradient(135deg, var(--primary-color) 0%, color-mix(in srgb, var(--primary-color) 70%, black) 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 75%, black) 0%, color-mix(in srgb, var(--primary-color) 70%, black) 100%);
       border-color: var(--border-color-accent);
       box-shadow: 0 4px 16px rgba(10, 141, 171, 0.35);
       font-weight: var(--font-weight-semibold);
 
       &:hover {
-        background: linear-gradient(135deg, var(--primary-color) 0%, color-mix(in srgb, var(--primary-color) 70%, black) 100%);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 75%, black) 0%, color-mix(in srgb, var(--primary-color) 70%, black) 100%);
         border-color: var(--border-color-accent);
       }
     }

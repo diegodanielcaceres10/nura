@@ -198,7 +198,7 @@
     // High Conversion Accent CTA (#f67116)
     &--primary {
       background: linear-gradient(135deg, var(--accent-color) 0%, #ff8a3d 100%);
-      color: #ffffff;
+      color: var(--bg-primary);
       border: 1px solid rgba(255, 255, 255, 0.25);
       box-shadow:
         0 8px 24px -4px rgba(246, 113, 22, 0.45),

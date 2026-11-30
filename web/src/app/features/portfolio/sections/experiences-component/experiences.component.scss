@@ -300,7 +300,7 @@
     }
 
     &--cesla {
-      background: linear-gradient(135deg, #0a8dab 0%, #0e2b3c 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 75%, black) 0%, #0e2b3c 100%);
     }
   }
 
