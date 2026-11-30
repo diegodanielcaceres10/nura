@@ -17,8 +17,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate-deployment-source:
+    name: Validate deployment source
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Reject manual deployment outside main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Manual deployments are only allowed from the main branch."
+          exit 1
+
   build:
     name: Build
+    needs: validate-deployment-source
     runs-on: ubuntu-latest
 
     defaults:
@@ -221,6 +233,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
