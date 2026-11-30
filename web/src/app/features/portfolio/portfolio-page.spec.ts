@@ -39,10 +39,6 @@ describe('PortfolioPage', () => {
   });
 
   describe('setup', () => {
-    it('should create', () => {
-      expect(component).toBeTruthy();
-    });
-
     it('should expose the sticky signal from ScrollService', () => {
       expect(component.isSticky).toBe(isSticky);
     });

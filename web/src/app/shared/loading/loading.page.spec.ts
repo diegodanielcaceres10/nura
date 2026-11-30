@@ -3,7 +3,6 @@ import { LoadingPage } from './loading.page';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('LoadingPage', () => {
-  let component: LoadingPage;
   let fixture: ComponentFixture<LoadingPage>;
 
   beforeEach(async () => {
@@ -12,12 +11,14 @@ describe('LoadingPage', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(LoadingPage);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create the loading component', () => {
-    expect(component).toBeTruthy();
+  it('should expose an accessible loading status', () => {
+    const status = fixture.nativeElement.querySelector('[role="status"]');
+
+    expect(status?.getAttribute('aria-label')).toBe('Loading Experience');
+    expect(status?.getAttribute('aria-live')).toBe('polite');
   });
 
   it('should render the high-end loading container', () => {

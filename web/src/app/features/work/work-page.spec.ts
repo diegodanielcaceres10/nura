@@ -95,8 +95,10 @@ describe('WorkPage', () => {
     component = fixture.componentInstance;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render the routed project title in its detail card', () => {
+    const title = fixture.nativeElement.querySelector('.project-card__title');
+
+    expect(title?.textContent?.trim()).toBe('Ionic Plugin Lab');
   });
 
   it('should load project by id from route', () => {
