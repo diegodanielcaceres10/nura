@@ -39,10 +39,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 20
           cache: "npm"
@@ -70,7 +70,7 @@ jobs:
         run: npm run build
 
       - name: Publish test results
-        uses: dorny/test-reporter@v3
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3
         if: always()
         with:
           name: Vitest Results
@@ -78,7 +78,7 @@ jobs:
           reporter: java-junit
 
       - name: Publish Cypress test results
-        uses: dorny/test-reporter@v3
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3
         if: always() && hashFiles('web/cypress/results/*.xml') != ''
         with:
           name: Cypress E2E Results
@@ -86,14 +86,14 @@ jobs:
           reporter: java-junit
 
       - name: Upload coverage artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: vitest-coverage
           path: web/vitest/coverage
 
       - name: Upload Cypress artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: cypress-artifacts
@@ -129,7 +129,7 @@ jobs:
           fi
 
       - name: Generate coverage summary
-        uses: irongut/CodeCoverageSummary@v1.3.0
+        uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
         if: always()
         with:
           filename: web/vitest/coverage/coverage.xml
@@ -150,7 +150,7 @@ jobs:
 
       - name: Publish coverage check
         if: always()
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
             const fs = require('fs');
@@ -226,7 +226,7 @@ jobs:
             });
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: web/dist/web/browser
 
@@ -241,7 +241,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
   lighthouse:
     name: Lighthouse
@@ -250,10 +250,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 20
           cache: "npm"
@@ -273,7 +273,7 @@ jobs:
       - name: Run Lighthouse CI Desktop
         id: lhci-d
         continue-on-error: true
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
           configPath: ./web/lighthouserc.desktop.json
           uploadArtifacts: true
@@ -282,7 +282,7 @@ jobs:
       - name: Run Lighthouse CI Mobile
         id: lhci-m
         continue-on-error: true
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
           configPath: ./web/lighthouserc.mobile.json
           uploadArtifacts: true
@@ -290,7 +290,7 @@ jobs:
 
       - name: Publish Lighthouse check
         if: always()
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           LHCI_D_LINKS: ${{ steps.lhci-d.outputs.links }}
           LHCI_D_MANIFEST: ${{ steps.lhci-d.outputs.manifest }}
