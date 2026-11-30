@@ -1,7 +1,0 @@
-{
-  "reporters": ["console"],
-  "ignore": ["**/*.spec.ts", "**/*.d.ts", "**/node_modules/**"],
-  "format": ["typescript", "javascript", "markup", "css", "scss"],
-  "minLines": 5,
-  "minTokens": 50
-}
