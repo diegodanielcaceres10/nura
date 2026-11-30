@@ -15,5 +15,6 @@
 ## Checklist
 
 - [ ] Increased the `web` package version and synchronized `web/package-lock.json` as required by PR CI.
+- [ ] Updated `web/CHANGELOG.md` under `Unreleased` for user-facing changes.
 - [ ] Updated documentation when needed.
 - [ ] No secrets or credentials are included.

@@ -72,7 +72,23 @@ GitHub Pages is deployed from `main`. To restore a previously deployed version, 
    ```
 
    Replace `1.0.1` with a version greater than the current version on `main`.
+
 4. Open a pull request and wait for its checks and repository review requirements before merging. The normal `push` to `main` workflow rebuilds the reverted application; approve the deployment if the `github-pages` environment requires it.
 5. In GitHub Actions and the `github-pages` environment, verify that the new deployment succeeded; then smoke-test the live site and the affected route.
 
 If the revert conflicts, resolve the conflicts in the rollback branch and verify that the intended regression is removed before opening the pull request. This procedure restores application code through a new audited deployment; it does not restore an old GitHub Pages artifact.
+
+## Versioning and releases
+
+`web/package.json` is the source of truth for the web app version. Keep its version synchronized with the root package entry in `web/package-lock.json`. The pull request CI requires each proposed version to be a valid SemVer greater than the version on the base branch.
+
+Record notable user-facing changes under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md). When preparing a release, move those entries under a `X.Y.Z` heading with the release date and ensure that the package manifests use the same version.
+
+Create release tags only for a version already merged to `main`, after its deployment succeeds. Use an annotated `vX.Y.Z` tag on that exact commit so the tag, changelog heading, and package version agree:
+
+```bash
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+Do not tag a pull request branch or create a release tag before the matching version is on `main`.
