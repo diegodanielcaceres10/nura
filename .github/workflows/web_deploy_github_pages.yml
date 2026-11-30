@@ -276,7 +276,7 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./web/lighthouserc.desktop.json
-          uploadArtifacts: false
+          uploadArtifacts: true
           temporaryPublicStorage: true
 
       - name: Run Lighthouse CI Mobile
@@ -285,7 +285,7 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./web/lighthouserc.mobile.json
-          uploadArtifacts: false
+          uploadArtifacts: true
           temporaryPublicStorage: true
 
       - name: Publish Lighthouse check
