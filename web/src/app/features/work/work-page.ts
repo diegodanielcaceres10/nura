@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HeaderComponent } from '../../shared/components/header-component/header-component';
@@ -24,7 +23,6 @@ type GalleryTab = (typeof GALLERY_TABS)[number];
 export class WorkPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
   private readonly projectsService = inject(ProjectsService);
   private readonly localeService = inject(LocaleService);
 
