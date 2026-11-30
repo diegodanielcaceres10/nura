@@ -14,6 +14,13 @@ describe('WorkPage', () => {
     component = fixture.componentInstance;
   });
 
+  it('exposes the main landmark as the skip-link target', () => {
+    const main = fixture.nativeElement.querySelector('main');
+
+    expect(main?.id).toBe('main-content');
+    expect(main?.getAttribute('tabindex')).toBe('-1');
+  });
+
   it('should render the routed project title in its detail card', () => {
     const title = fixture.nativeElement.querySelector('.project-card__title');
 

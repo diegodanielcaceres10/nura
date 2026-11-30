@@ -58,6 +58,8 @@ describe('PortfolioPage', () => {
     it('should render every section inside main, in order, with the id used by the navigation', () => {
       const sections = Array.from(element.querySelectorAll('main > *'));
 
+      expect(element.querySelector('main')?.id).toBe('main-content');
+      expect(element.querySelector('main')?.getAttribute('tabindex')).toBe('-1');
       expect(sections.map((section) => section.id)).toEqual(SECTION_IDS);
       expect(sections.map((section) => section.tagName.toLowerCase())).toEqual(SECTION_IDS.map((id) => `app-${id}-component`));
     });

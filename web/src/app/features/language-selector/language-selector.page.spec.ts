@@ -83,6 +83,14 @@ describe('LanguageSelectorPage', () => {
   });
 
   describe('when no language is detected', () => {
+    it('renders the page content inside the main landmark targeted by the skip link', () => {
+      const page = createPage('');
+      const main = page.querySelector('main');
+
+      expect(main?.id).toBe('main-content');
+      expect(main?.getAttribute('tabindex')).toBe('-1');
+    });
+
     it('shows the options ES, EN, PT, IT, DE, FR, NL and PL in that order', () => {
       const page = createPage('');
 

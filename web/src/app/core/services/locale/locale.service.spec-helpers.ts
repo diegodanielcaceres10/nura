@@ -18,7 +18,11 @@ export const stubNavigation = () => {
 
 export const redirectTarget = (assign: ReturnType<typeof stubNavigation>): URL => {
   expect(assign).toHaveBeenCalledTimes(1);
-  return new URL(assign.mock.calls[0][0]);
+  const [url] = assign.mock.calls[0] ?? [];
+  if (!url) {
+    throw new Error('Expected navigation to include a URL');
+  }
+  return new URL(url);
 };
 
 export const createService = (doc: unknown = document): LocaleService => {

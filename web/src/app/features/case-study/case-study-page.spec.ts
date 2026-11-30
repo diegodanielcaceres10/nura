@@ -52,6 +52,14 @@ describe('CaseStudyPage', () => {
     vi.unstubAllGlobals();
   });
 
+  it('exposes the main landmark as the skip-link target', async () => {
+    const fixture = await createPage('cicd-pipeline-automation');
+    const main = root(fixture).querySelector('main');
+
+    expect(main?.id).toBe('main-content');
+    expect(main?.getAttribute('tabindex')).toBe('-1');
+  });
+
   it('loads the case by slug from the route', async () => {
     const fixture = await createPage('cicd-pipeline-automation');
 

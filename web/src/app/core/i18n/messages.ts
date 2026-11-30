@@ -7,6 +7,7 @@ export const MESSAGES: Record<string, string> = {
   MENU_RECOMMENDATIONS: $localize`:@@MENU_RECOMMENDATIONS:Recommendations`,
   MENU_PROJECTS: $localize`:@@MENU_PROJECTS:Projects`,
   MENU_CONTACT: $localize`:@@MENU_CONTACT:Contact`,
+  SKIP_TO_MAIN_CONTENT: $localize`:@@SKIP_TO_MAIN_CONTENT:Skip to main content`,
   HOME_DESCRIPTION: $localize`:@@HOME_DESCRIPTION:I am a Senior Frontend Engineer with 6+ years in Angular and TypeScript, and I specialize in modernizing B2B products that are already in production, without slowing down delivery. At Cesla (~40 clients, 1,000+ users) I migrated 5 apps from Cordova to Capacitor without rewriting them, cut deployment time from ~60 to ~5 minutes, and reduced recurring bugs by about 50%. I have worked with Angular from version 11 to 21.`,
   HOME_MY_WORK: $localize`:@@HOME_MY_WORK:View My Work`,
   HOME_CONTACT_ME: $localize`:@@HOME_CONTACT_ME:Get In Touch`,

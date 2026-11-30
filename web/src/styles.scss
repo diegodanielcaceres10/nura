@@ -72,6 +72,23 @@ button {
   font: inherit;
 }
 
+.skip-link {
+  position: fixed;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  z-index: 9999;
+  padding: var(--spacing-sm) var(--spacing-md);
+  transform: translateY(calc(-100% - var(--spacing-sm)));
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: transform var(--transition-fast);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
