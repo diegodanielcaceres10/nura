@@ -1,0 +1,65 @@
+name: Web Pull Request CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Pull request checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup npm
+        run: |
+          NPM_VERSION=$(node -p "require('./package.json').packageManager.split('@').pop()")
+          npm install --global "npm@$NPM_VERSION"
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test SemVer comparison
+        run: node --test scripts/check-pr-version.test.mjs
+
+      - name: Read base package version
+        id: base-version
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base_version=$(git show "$BASE_SHA:web/package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          echo "version=$base_version" >> "$GITHUB_OUTPUT"
+
+      - name: Check SemVer increment
+        env:
+          PR_BASE_VERSION: ${{ steps.base-version.outputs.version }}
+        run: npm run check:pr-version
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm run test
