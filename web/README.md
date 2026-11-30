@@ -57,3 +57,22 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Roll back a GitHub Pages deployment
+
+GitHub Pages is deployed from `main`. To restore a previously deployed version, create a rollback pull request that reverts the commit or commits responsible for the regression. Do not force-push or manually redeploy an older commit: the manual deployment workflow only accepts `main` and builds the current contents of that branch.
+
+1. In GitHub Actions, identify the failed deployment and the last known-good commit.
+2. Start a rollback branch from the latest `main` and revert the offending commit. For a merge commit, use GitHub's **Revert** action or revert it with `git revert -m 1`.
+3. Keep the package version increasing relative to the current `main` version, as required by the pull request check. After reverting, set `web/package.json` and `web/package-lock.json` to the next greater SemVer version. For example, from the repository root, if the current `main` version is `1.0.0`:
+
+   ```powershell
+   Set-Location web
+   npm version 1.0.1 --no-git-tag-version
+   ```
+
+   Replace `1.0.1` with a version greater than the current version on `main`.
+4. Open a pull request and wait for its checks and repository review requirements before merging. The normal `push` to `main` workflow rebuilds the reverted application; approve the deployment if the `github-pages` environment requires it.
+5. In GitHub Actions and the `github-pages` environment, verify that the new deployment succeeded; then smoke-test the live site and the affected route.
+
+If the revert conflicts, resolve the conflicts in the rollback branch and verify that the intended regression is removed before opening the pull request. This procedure restores application code through a new audited deployment; it does not restore an old GitHub Pages artifact.
