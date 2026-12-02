@@ -13,10 +13,11 @@ html {
 
 body {
   background-color: var(--bg-primary);
-  color: var(--text-primary);
+  color: var(--light-color);
   font-family: var(--font-family-base);
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -97,9 +98,45 @@ button {
 .page-section {
   width: 100%;
   padding: var(--spacing-xl) var(--spacing-lg);
-  background: var(--bg-primary);
+  background: transparent;
 
   @include ds.md {
-    padding: var(--spacing-xl) var(--spacing-lg);
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}
+
+.glass-hud {
+  background: rgba(15, 20, 27, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color-hud);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(20, 27, 36, 0.8) 0%, rgba(15, 20, 27, 0.6) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--border-color-accent);
+      box-shadow: 0 12px 32px -8px rgba(0, 210, 211, 0.15);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }

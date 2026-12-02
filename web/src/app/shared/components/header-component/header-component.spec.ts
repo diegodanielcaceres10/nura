@@ -91,14 +91,18 @@ describe('HeaderComponent', () => {
     expect(component.isMenuOpen()).toBe(initialState);
   });
 
-  it('should render a labeled primary navigation and branded logo', () => {
+  it('should render a labeled primary navigation and branded dual logo', () => {
     const native = fixture.nativeElement as HTMLElement;
     const navigation = native.querySelector<HTMLElement>('#primary-navigation');
-    const logo = native.querySelector<HTMLImageElement>('.header__logo img');
+    const logos = native.querySelectorAll<HTMLImageElement>('.header__logo img');
+    const cta = native.querySelector<HTMLAnchorElement>('.header__cta--desktop');
 
     expect(native.querySelector('header')).not.toBeNull();
     expect(navigation?.getAttribute('aria-label')).toBe('Primary navigation');
-    expect(logo?.getAttribute('alt')).toBe('Nura Logo');
+    expect(logos).toHaveLength(2);
+    expect(logos[0]?.getAttribute('alt')).toBe('Nura Logo');
+    expect(logos[1]?.getAttribute('alt')).toBe('Diego Daniel Cáceres Isologo');
+    expect(cta?.getAttribute('href')).toBe('/pt#contact');
     expect(native.querySelectorAll('.header__button i[aria-hidden="true"]')).toHaveLength(2);
   });
 
@@ -146,7 +150,7 @@ describe('HeaderComponent', () => {
     });
 
     it('should toggle the menu when a navigation link is clicked', () => {
-      const links = fixture.nativeElement.querySelectorAll('.header__container a') as NodeListOf<HTMLAnchorElement>;
+      const links = fixture.nativeElement.querySelectorAll('#primary-navigation a') as NodeListOf<HTMLAnchorElement>;
       expect(links.length).toBe(6);
 
       links.forEach((link) => {

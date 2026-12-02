@@ -1,28 +1,40 @@
-$primary-color: #0a8dab;
-$secondary-color: #212e3e;
-$terciary-color: #111d2c;
-$accent-color: #f67116;
+$primary-color: #00d2d3;
+$primary-bright: #48efef;
+$primary-soft: #00a8a9;
+$secondary-color: #38bdf8;
+$terciary-color: #14b8a6;
+$accent-color: #00d2d3;
 $alternative-color: #4a5567;
-$light-color: #e1eaf1;
+$light-color: #e2e8f0;
 
-$primary-color-rgba: rgba(10, 141, 171, 0.05);
-$secondary-color-rgba: rgba(33, 46, 62, 0.1);
+$primary-color-rgba: rgba(0, 210, 211, 0.08);
+$secondary-color-rgba: rgba(56, 189, 248, 0.1);
 
 $primary-color-light: #4a5567;
 
 $white-color: #ffffff;
-$muted-color: #8fa3b8;
+$muted-color: #94a3b8;
+$on-surface-variant: #bacac9;
+$on-primary: #0b0f15;
 
-$bg-primary: #0b141f;
-$bg-surface: rgba(255, 255, 255, 0.06);
-$bg-blur: rgba(17, 29, 44, 0.5);
+$bg-primary: #0b0f15;
+$bg-surface: #0f141b;
+$bg-card: #141b24;
+$bg-container-lowest: #0a0e15;
+$bg-container-low: #181c23;
+$bg-container: #1c2027;
+$bg-container-high: #262a32;
+$bg-container-highest: #31353d;
+$bg-blur: rgba(15, 20, 27, 0.72);
 
-$border-color: rgba(255, 255, 255, 0.12);
-$border-color-accent: rgba(44, 171, 179, 0.4);
-$border-color-deep: #212234;
+$border-color: rgba(255, 255, 255, 0.08);
+$border-color-subtle: rgba(255, 255, 255, 0.06);
+$border-color-accent: rgba(0, 210, 211, 0.35);
+$border-color-hud: rgba(0, 210, 211, 0.16);
+$border-color-deep: #1f2a37;
 
-$gradient-primary: linear-gradient(135deg, #ffffff 40%, var(--light-color) 50%, var(--primary-color) 100%);
-$gradient-secondary: linear-gradient(90deg, $primary-color 50%, $muted-color 100%);
+$gradient-primary: linear-gradient(90deg, #00d2d3 0%, #67e8f9 50%, #ffffff 100%);
+$gradient-secondary: linear-gradient(135deg, #00d2d3 0%, #38bdf8 100%);
 
-$shadow-brand: 0 4px 14px $terciary-color;
-$shadow-glow: 0 8px 24px $secondary-color;
+$shadow-brand: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+$shadow-glow: 0 0 24px -4px rgba(0, 210, 211, 0.2);
