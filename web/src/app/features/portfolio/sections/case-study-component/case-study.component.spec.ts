@@ -100,11 +100,9 @@ describe('CaseStudyComponent', () => {
 
   it('should keep decorative elements hidden from assistive technologies', () => {
     const native = fixture.nativeElement as HTMLElement;
-    const serialNumbers = native.querySelectorAll('.case-study__number[aria-hidden="true"]');
-    const icons = native.querySelectorAll('.case-study__icon[aria-hidden="true"]');
+    const glows = native.querySelectorAll('.case-study__glow[aria-hidden="true"]');
 
-    expect(serialNumbers).toHaveLength(5);
-    expect(icons).toHaveLength(5);
+    expect(glows).toHaveLength(5);
   });
 });
 

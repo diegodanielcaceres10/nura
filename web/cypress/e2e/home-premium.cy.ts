@@ -12,24 +12,20 @@ describe('Premium Home Landing Section', () => {
         cy.visit('/');
       });
 
-      it('renders the luxury home section with key elements and Serif headline', () => {
+      it('renders the Obsidian Cyan bento home section with key elements and headline', () => {
         // Home container exists and is visible
         cy.get('.home').should('be.visible');
 
-        // Editorial typography: Serif headline name
-        cy.get('.home__title-name').should('be.visible').and('contain.text', 'Diego Daniel Caceres');
+        // Headline name
+        cy.get('.home__title-name').should('be.visible').and('contain.text', 'Diego Daniel').and('contain.text', 'Caceres');
 
-        // High conversion CTA buttons
+        // CTA buttons
         cy.get('.home__cta--primary').should('be.visible').and('have.attr', 'href');
-
         cy.get('.home__cta--secondary').should('be.visible').and('have.attr', 'href');
 
-        // Visual portrait and Diego's signature logo
+        // Visual portrait and impact metric cards
         cy.get('.home__image').should('be.visible');
-        cy.get('.home__signature').should('be.visible');
-
-        // Floating tech badges
-        cy.get('.home__tech-badge').should('have.length.at.least', 4);
+        cy.get('.home__metric-link').should('have.length', 4);
 
         // Verification of no horizontal page overflow
         cy.window().then((win) => {
@@ -39,7 +35,6 @@ describe('Premium Home Landing Section', () => {
 
       it('verifies CTA interaction states', () => {
         cy.get('.home__cta--primary').scrollIntoView().trigger('mouseover').should('be.visible');
-
         cy.get('.home__cta--secondary').scrollIntoView().trigger('mouseover').should('be.visible');
       });
     });

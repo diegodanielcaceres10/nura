@@ -1,97 +1,58 @@
 <section class="home">
-  <!-- Cinematic Ambient Backdrop (SVG Mesh & Glow Layers) -->
-  <div class="home__ambient" aria-hidden="true">
-    <div class="home__ambient-glow home__ambient-glow--cyan"></div>
-    <div class="home__ambient-glow home__ambient-glow--accent"></div>
-    <div class="home__ambient-glow home__ambient-glow--deep"></div>
-    <svg class="home__ambient-svg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="orbit-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0a8dab" stop-opacity="0.45" />
-          <stop offset="50%" stop-color="#f67116" stop-opacity="0.2" />
-          <stop offset="100%" stop-color="#212e3e" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="orbit-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#0a8dab" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="#f67116" stop-opacity="0.35" />
-        </linearGradient>
-        <pattern id="home-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#home-grid)" />
-      <!-- Orbital Precision Rings with fluid CSS rotation -->
-      <g class="home__orbital home__orbital--1">
-        <circle cx="1060" cy="460" r="330" stroke="url(#orbit-grad-1)" stroke-width="1.5" stroke-dasharray="10 14" />
-      </g>
-      <g class="home__orbital home__orbital--2">
-        <circle cx="1060" cy="460" r="420" stroke="url(#orbit-grad-2)" stroke-width="1" stroke-dasharray="18 26" />
-      </g>
-      <g class="home__orbital home__orbital--3">
-        <circle cx="1060" cy="460" r="240" stroke="rgba(10, 141, 171, 0.25)" stroke-width="1" />
-      </g>
-    </svg>
-  </div>
-
   <div class="home__container">
-    <div class="home__content">
-      <span class="home__rule" aria-hidden="true"></span>
-      <h1 class="home__title">
-        <span class="home__title-name">Diego Daniel Caceres</span>
-        <small class="home__title-subtitle">Senior Frontend Engineer | Angular Architecture | B2B Product Modernization</small>
-      </h1>
+    <!-- Bento Primary Left: Typography, Bio & CTAs -->
+    <section class="home__content glass-hud">
+      <div class="home__content-glow" aria-hidden="true"></div>
 
-      <p class="home__description">{{ 'HOME_DESCRIPTION' | translate }}</p>
+      <div>
+        <h1 class="home__title">
+          <span class="home__title-name">
+            Diego Daniel <br class="home__title-break" />
+            <span class="home__title-accent">Caceres</span>
+          </span>
+          <small class="home__title-subtitle">
+            <span>Senior Frontend Engineer</span>
+            <span class="home__title-dot" aria-hidden="true">&bull;</span>
+            <span>Angular Architecture</span>
+            <span class="home__title-dot" aria-hidden="true">&bull;</span>
+            <span class="home__title-muted">B2B Product Modernization</span>
+          </small>
+        </h1>
+
+        <p class="home__description">{{ 'HOME_DESCRIPTION' | translate }}</p>
+      </div>
 
       <div class="home__actions">
         <a class="home__cta home__cta--primary home__cta-primary" [routerLink]="['/', currentLang]" fragment="case-study">
-          <i class="fa-solid fa-rocket home__cta-icon"></i>
           <span>{{ 'HOME_MY_WORK' | translate }}</span>
+          <i class="fa-solid fa-arrow-right home__cta-icon" aria-hidden="true"></i>
         </a>
         <a class="home__cta home__cta--secondary home__cta-secondary" [routerLink]="['/', currentLang]" fragment="contact">
-          <i class="fa-solid fa-envelope home__cta-icon"></i>
+          <i class="fa-regular fa-comment-dots home__cta-icon" aria-hidden="true"></i>
           <span>{{ 'HOME_CONTACT_ME' | translate }}</span>
         </a>
       </div>
-    </div>
+    </section>
 
-    <div class="home__visual">
-      <div class="home__visual-backdrop" aria-hidden="true"></div>
-
-      <div class="home__image-wrapper">
-        <div class="home__image-frame">
-          <img class="home__image" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
-          <div class="home__image-overlay"></div>
-        </div>
-
-        <div class="home__signature">
-          <div class="home__signature-glass">
-            <img src="assets/diegodanielcaceres/logo.png" alt="Diego Daniel Caceres Logo" width="600" height="85" fetchpriority="high" decoding="async" />
-          </div>
-        </div>
-
-        <div class="home__tech-badges">
-          @for (badge of techBadges; track badge.name) {
-            <div class="home__tech-badge" [class]="'home__tech-badge--' + badge.position">
-              <div class="home__tech-badge-glow"></div>
-              <img class="home__tech-badge-icon" [src]="badge.icon" width="128" height="128" loading="lazy" decoding="async" [alt]="badge.name" />
-              <div class="home__tech-badge-text">
-                <span class="home__tech-badge-name">{{ badge.name }}</span>
-              </div>
-            </div>
-          }
-        </div>
+    <!-- Bento Primary Right: Portrait with Obsidian Vignettes -->
+    <section class="home__visual glass-card">
+      <div class="home__image-frame">
+        <img class="home__image" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
+        <div class="home__image-overlay" aria-hidden="true"></div>
+        <div class="home__image-vignette" aria-hidden="true"></div>
+        <div class="home__scanline" aria-hidden="true"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="home__metrics-section">
+    <!-- Recent Achievements & Key Metrics -->
+    <section class="home__metrics-section" aria-labelledby="home-metrics-title">
       <header class="home__metrics-header" appScrollReveal>
-        <h2 class="home__metrics-title">{{ 'HOME_METRICS_TITLE' | translate }}</h2>
+        <h2 id="home-metrics-title" class="home__metrics-title">{{ 'HOME_METRICS_TITLE' | translate }}</h2>
       </header>
 
       <ul class="home__metrics">
         @for (metric of metrics; track metric.label; let i = $index) {
-          <li class="home__metric" [class.home__metric--link]="!!metric.caseSlug" appScrollReveal [revealDelay]="i * 80">
+          <li class="home__metric glass-card" [class.home__metric--link]="!!metric.caseSlug" appScrollReveal [revealDelay]="i * 80">
             <span class="home__metric-value">{{ metric.value }}</span>
             <span class="home__metric-label">
               {{ metric.label | translate }}
@@ -100,7 +61,6 @@
               }
             </span>
             @if (metric.caseSlug) {
-              <!-- Stretched link: covers the metric without changing its layout -->
               <a
                 class="home__metric-link"
                 [routerLink]="['/', currentLang, 'case-studies', metric.caseSlug]"
@@ -110,32 +70,6 @@
           </li>
         }
       </ul>
-    </div>
-
-    <section class="home__skills-section" aria-labelledby="home-skills-title">
-      <header class="home__skills-header" appScrollReveal>
-        <span class="home__skills-eyebrow" aria-hidden="true">{{ 'HOME_SKILLS_EYEBROW' | translate }}</span>
-        <h2 id="home-skills-title" class="home__skills-title">{{ 'HOME_TECH_STACK_TITLE' | translate }}</h2>
-      </header>
-
-      <div class="home__skills-grid">
-        @for (category of skillCategories; track category.id; let i = $index) {
-          <article class="home__skill-card" appScrollReveal [revealDelay]="i * 70">
-            <div class="home__skill-card-glow" aria-hidden="true"></div>
-
-            <header class="home__skill-card-header">
-              <span class="home__skill-card-dot" aria-hidden="true"></span>
-              <h3 class="home__skill-card-title">{{ category.labelKey | translate }}</h3>
-            </header>
-
-            <ul class="home__skill-chips">
-              @for (skill of category.skills; track skill) {
-                <li class="home__skill-chip">{{ skill }}</li>
-              }
-            </ul>
-          </article>
-        }
-      </div>
     </section>
   </div>
 </section>

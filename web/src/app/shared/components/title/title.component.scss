@@ -1,51 +1,47 @@
 @use 'index' as ds;
 
 .title {
-  max-width: 40rem;
-  margin: var(--spacing-3xl) 0 var(--spacing-2xl);
+  max-width: 48rem;
+  margin: 0 0 2.5rem;
   color: var(--light-color);
 
   &__text {
-    margin: 0;
-    font-size: var(--font-size-4xl);
+    margin: 0 0 0.5rem;
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.875rem, 3.2vw, 2.35rem);
     font-weight: var(--font-weight-bold);
-    white-space: nowrap;
-    width: fit-content;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--white-color);
+    text-wrap: balance;
   }
 
   &__subtitle {
-    margin: var(--spacing-2xs) 0 0;
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
-    background: var(--gradient-secondary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    max-width: max-content;
+    margin: 0 0 0.75rem;
+    font-family: var(--font-family-mono);
+    font-size: clamp(1rem, 1.35vw, 1.125rem);
+    font-weight: var(--font-weight-medium);
+    color: rgba(165, 243, 252, 0.92);
+    line-height: 1.45;
   }
 
   &__intro {
-    margin: var(--spacing-md) 0 0;
-    line-height: 1.6;
+    margin: 0;
+    font-family: var(--font-family-sans);
+    font-size: clamp(0.875rem, 1.1vw, 1rem);
+    color: #cbd5e1;
+    line-height: 1.65;
   }
 
-  // Staggered reveal upon scroll intersection
   &.reveal-init {
     .title__text,
     .title__subtitle,
     .title__intro {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(14px);
       transition:
-        opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 600ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 600ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
       will-change: opacity, transform;
 
       @media (max-width: 768px) {
