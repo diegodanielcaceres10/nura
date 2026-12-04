@@ -3,17 +3,25 @@
 <main class="work" id="main-content" tabindex="-1">
   <section class="work__page">
     <div class="work__container" [style]="cardThemeVars(project())">
-      <!-- Atmospheric Ambient Lighting -->
       <div class="work__glow work__glow--top" aria-hidden="true"></div>
       <div class="work__glow work__glow--bottom" aria-hidden="true"></div>
 
-      <button class="work__back" type="button" (click)="goBack()">
-        <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
-        {{ 'WORK_BACK' | translate }}
-      </button>
+      <div class="work__topbar">
+        <button class="work__back" type="button" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
+          <span>{{ 'WORK_BACK' | translate }}</span>
+        </button>
+
+        @if (project(); as p) {
+          <div class="work__meta-pills" aria-hidden="true">
+            <span class="work__meta-pill">{{ p.year }}</span>
+            <span class="work__meta-pill work__meta-pill--accent">{{ p.type }}</span>
+          </div>
+        }
+      </div>
 
       @if (notFound()) {
-        <div class="work__not-found">
+        <div class="work__not-found glass-card">
           <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           <p>{{ 'WORK_NOT_FOUND' | translate }}</p>
         </div>
@@ -22,59 +30,75 @@
       @if (project(); as p) {
         <div class="work__content">
           <div class="work__column work__column--side">
-            <div class="work__aside" [class.work__aside--themed]="!!p.cardTheme" [style]="cardThemeVars(p)">
+            <div class="work__aside glass-card" [class.work__aside--themed]="!!p.cardTheme" [style]="cardThemeVars(p)">
               @if (p.cardTheme?.cover; as cover) {
                 <div class="work__cover" aria-hidden="true">
                   <img [src]="cover.src" [style.object-position]="cover.position" width="2400" height="800" alt="" loading="lazy" decoding="async" />
                 </div>
               }
               <div class="work__aside-glow" aria-hidden="true"></div>
+
               @if (p.logo) {
                 <div class="work__logo">
                   <img [src]="p.logo" width="938" height="157" loading="lazy" decoding="async" [alt]="p.title" />
                 </div>
               }
+
               @if (p.isAiAssisted) {
                 <span class="work__ai-badge">
+                  <span class="work__ai-badge-dot" aria-hidden="true"></span>
                   <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                  {{ 'AI_ASSISTED_BADGE' | translate }}
+                  <span>{{ 'AI_ASSISTED_BADGE' | translate }}</span>
                 </span>
               }
+
               <app-project-card-component [project]="p" [fullDescription]="true" />
 
               @if (p.links) {
                 <div class="work__actions">
                   @if (p.links.repo) {
                     <a class="work__action" [href]="p.links!.repo | safeUrl" target="_blank" rel="noopener noreferrer">
-                      <i class="fa-brands fa-github" aria-hidden="true"></i>
-                      Repo
-                      <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                      <span class="work__action-label">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span>Repo</span>
+                      </span>
+                      <i class="fa-solid fa-up-right-from-square work__action-arrow" aria-hidden="true"></i>
                     </a>
                   }
                   @if (p.links.demo) {
-                    <a class="work__action" [href]="p.links!.demo | safeUrl" target="_blank" rel="noopener noreferrer">
-                      Demo
-                      <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    <a class="work__action work__action--demo" [href]="p.links!.demo | safeUrl" target="_blank" rel="noopener noreferrer">
+                      <span class="work__action-label">
+                        <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                        <span>Demo</span>
+                      </span>
+                      <i class="fa-solid fa-up-right-from-square work__action-arrow" aria-hidden="true"></i>
                     </a>
                   }
                   @if (p.links.landing) {
                     <a class="work__action" [href]="p.links!.landing | safeUrl" target="_blank" rel="noopener noreferrer">
-                      Landing
-                      <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                      <span class="work__action-label">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <span>Landing</span>
+                      </span>
+                      <i class="fa-solid fa-up-right-from-square work__action-arrow" aria-hidden="true"></i>
                     </a>
                   }
                   @if (p.links.npm) {
                     <a class="work__action" [href]="p.links!.npm | safeUrl" target="_blank" rel="noopener noreferrer">
-                      <i class="fa-brands fa-npm" aria-hidden="true"></i>
-                      npm
-                      <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                      <span class="work__action-label">
+                        <i class="fa-brands fa-npm" aria-hidden="true"></i>
+                        <span>npm</span>
+                      </span>
+                      <i class="fa-solid fa-up-right-from-square work__action-arrow" aria-hidden="true"></i>
                     </a>
                   }
                   @if (p.links.androidAPK) {
                     <a class="work__action work__action--android" [href]="p.links!.androidAPK | safeUrl" target="_blank" rel="noopener noreferrer">
-                      <i class="fa-brands fa-android" aria-hidden="true"></i>
-                      Android APK
-                      <i class="fa-solid fa-download" aria-hidden="true"></i>
+                      <span class="work__action-label">
+                        <i class="fa-brands fa-android" aria-hidden="true"></i>
+                        <span>Android APK</span>
+                      </span>
+                      <i class="fa-solid fa-download work__action-arrow" aria-hidden="true"></i>
                     </a>
                   }
                 </div>
@@ -86,7 +110,11 @@
               @let showPortrait = !!p.galleryPortrait?.length && (!hasTabs || galleryTab() === 'portrait');
               @let showLandscape = !!p.galleryLandscape?.length && (!hasTabs || galleryTab() === 'landscape');
               <div class="work__gallery-card work__section">
-                <span class="work__section-label">{{ 'PROJECTS_MODAL_GALLERY' | translate }}</span>
+                <div class="work__section-heading">
+                  <span class="work__section-bar" aria-hidden="true"></span>
+                  <span class="work__section-label">{{ 'PROJECTS_MODAL_GALLERY' | translate }}</span>
+                </div>
+
                 @if (hasTabs) {
                   <div class="work__tabs" role="tablist" [attr.aria-label]="'PROJECTS_MODAL_GALLERY' | translate">
                     <button type="button" role="tab" id="work-gallery-tab-portrait" class="work__tab" [class.work__tab--active]="galleryTab() === 'portrait'" [attr.aria-selected]="galleryTab() === 'portrait'" [attr.tabindex]="galleryTab() === 'portrait' ? 0 : -1" aria-controls="work-gallery-panel" (click)="selectGalleryTab('portrait')" (keydown)="onGalleryTabKeydown($event)">
@@ -97,6 +125,7 @@
                     </button>
                   </div>
                 }
+
                 <div id="work-gallery-panel" class="work__gallery-panel" [attr.role]="hasTabs ? 'tabpanel' : null" [attr.aria-labelledby]="hasTabs ? 'work-gallery-tab-' + galleryTab() : null" [attr.tabindex]="hasTabs ? 0 : null">
                   @if (showPortrait) {
                     <div class="work__gallery">
@@ -125,13 +154,17 @@
             @if (p.bannerImage) {
               <div class="work__banner">
                 <img [src]="p.bannerImage" width="2400" height="800" fetchpriority="high" decoding="async" [alt]="p.title" />
+                <div class="work__banner-overlay" aria-hidden="true"></div>
               </div>
             }
 
             <div class="work__sections">
               @if (p.techStackFull?.length) {
-                <div class="work__section">
-                  <span class="work__section-label">{{ 'PROJECTS_MODAL_STACK' | translate }}</span>
+                <div class="work__section work__section--stacks">
+                  <div class="work__section-heading">
+                    <span class="work__section-bar" aria-hidden="true"></span>
+                    <span class="work__section-label">{{ 'PROJECTS_MODAL_STACK' | translate }}</span>
+                  </div>
                   <div class="work__stacks">
                     @for (tech of p.techStackFull; track tech.category) {
                       <div class="work__stack-group">
@@ -147,8 +180,11 @@
                 </div>
               }
 
-              <div class="work__section">
-                <span class="work__section-label">{{ 'PROJECTS_MODAL_FEATURES_KEY' | translate }}</span>
+              <div class="work__section work__section--features">
+                <div class="work__section-heading">
+                  <span class="work__section-bar" aria-hidden="true"></span>
+                  <span class="work__section-label">{{ 'PROJECTS_MODAL_FEATURES_KEY' | translate }}</span>
+                </div>
                 <ul class="work__features">
                   @for (feature of p.keyFeatures; track feature) {
                     <li>{{ feature | translate }}</li>
@@ -157,8 +193,11 @@
               </div>
 
               @if (p.challenges?.length) {
-                <div class="work__section">
-                  <span class="work__section-label">{{ 'PROJECTS_MODAL_CHALLENGES' | translate }}</span>
+                <div class="work__section work__section--challenges">
+                  <div class="work__section-heading">
+                    <span class="work__section-bar work__section-bar--secondary" aria-hidden="true"></span>
+                    <span class="work__section-label">{{ 'PROJECTS_MODAL_CHALLENGES' | translate }}</span>
+                  </div>
                   <div class="work__challenges">
                     @for (challenge of p.challenges; track challenge) {
                       <p>{{ challenge | translate }}</p>
@@ -168,39 +207,53 @@
               }
 
               @if (p.aiDetail; as ai) {
-                @if (ai.tools?.length || ai.workflow?.length) {
-                  <div class="work__section" data-ai-section="workflow">
-                    <span class="work__section-label">{{ 'AI_DETAIL_WORKFLOW_LABEL' | translate }}</span>
-                    @if (ai.tools?.length) {
-                      <div class="work__techs">
-                        @for (tool of ai.tools; track tool) {
-                          <small>{{ tool }}</small>
+                @if (ai.tools?.length || ai.workflow?.length || ai.productFeatures?.length) {
+                  <div class="work__ai-split">
+                    @if (ai.tools?.length || ai.workflow?.length) {
+                      <div class="work__section work__section--ai-workflow" data-ai-section="workflow">
+                        <div class="work__section-heading">
+                          <span class="work__section-bar" aria-hidden="true"></span>
+                          <span class="work__section-label">{{ 'AI_DETAIL_WORKFLOW_LABEL' | translate }}</span>
+                        </div>
+                        @if (ai.tools?.length) {
+                          <div class="work__techs">
+                            @for (tool of ai.tools; track tool) {
+                              <small>{{ tool }}</small>
+                            }
+                          </div>
+                        }
+                        @if (ai.workflow?.length) {
+                          <ul class="work__features work__features--single">
+                            @for (item of ai.workflow; track item) {
+                              <li>{{ item | translate }}</li>
+                            }
+                          </ul>
                         }
                       </div>
                     }
-                    @if (ai.workflow?.length) {
-                      <ul class="work__features">
-                        @for (item of ai.workflow; track item) {
-                          <li>{{ item | translate }}</li>
-                        }
-                      </ul>
+                    @if (ai.productFeatures?.length) {
+                      <div class="work__section work__section--ai-product" data-ai-section="product">
+                        <div class="work__section-heading">
+                          <span class="work__section-bar work__section-bar--secondary" aria-hidden="true"></span>
+                          <span class="work__section-label">{{ 'AI_DETAIL_PRODUCT_LABEL' | translate }}</span>
+                        </div>
+                        <ul class="work__features work__features--single">
+                          @for (item of ai.productFeatures; track item) {
+                            <li>{{ item | translate }}</li>
+                          }
+                        </ul>
+                      </div>
                     }
                   </div>
                 }
-                @if (ai.productFeatures?.length) {
-                  <div class="work__section" data-ai-section="product">
-                    <span class="work__section-label">{{ 'AI_DETAIL_PRODUCT_LABEL' | translate }}</span>
-                    <ul class="work__features">
-                      @for (item of ai.productFeatures; track item) {
-                        <li>{{ item | translate }}</li>
-                      }
-                    </ul>
-                  </div>
-                }
+
                 @if (ai.quality?.length) {
-                  <div class="work__section" data-ai-section="quality">
-                    <span class="work__section-label">{{ 'AI_DETAIL_QUALITY_LABEL' | translate }}</span>
-                    <ul class="work__features">
+                  <div class="work__section work__section--ai-quality" data-ai-section="quality">
+                    <div class="work__section-heading">
+                      <span class="work__section-bar work__section-bar--tertiary" aria-hidden="true"></span>
+                      <span class="work__section-label">{{ 'AI_DETAIL_QUALITY_LABEL' | translate }}</span>
+                    </div>
+                    <ul class="work__features work__features--quality">
                       @for (item of ai.quality; track item) {
                         <li>{{ item | translate }}</li>
                       }

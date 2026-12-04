@@ -6,13 +6,23 @@
       <div class="case-page__glow case-page__glow--top" aria-hidden="true"></div>
       <div class="case-page__glow case-page__glow--bottom" aria-hidden="true"></div>
 
-      <button class="case-page__back" type="button" (click)="goBack()">
-        <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
-        {{ 'WORK_BACK' | translate }}
-      </button>
+      <div class="case-page__topbar">
+        <button class="case-page__back" type="button" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
+          <span>{{ 'WORK_BACK' | translate }}</span>
+        </button>
+
+        @if (caseStudy(); as c) {
+          <div class="case-page__breadcrumb" aria-hidden="true">
+            <span>{{ c.category }}</span>
+            <span class="case-page__breadcrumb-sep">/</span>
+            <span class="case-page__breadcrumb-index">{{ c.number }}</span>
+          </div>
+        }
+      </div>
 
       @if (notFound()) {
-        <div class="case-page__not-found">
+        <div class="case-page__not-found glass-card">
           <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           <p>{{ 'CASE_DETAIL_NOT_FOUND' | translate }}</p>
         </div>
@@ -20,42 +30,60 @@
 
       @if (caseStudy(); as c) {
         <article class="case-page__content">
-          <header class="case-page__hero">
-            <div class="case-page__meta">
-              <span class="case-page__tag">{{ c.category }}</span>
-              <span class="case-page__number" aria-hidden="true">{{ c.number }}</span>
-            </div>
-            <h1 class="case-page__title">{{ c.title | translate }}</h1>
-            <p class="case-page__subtitle">{{ c.subtitle }}</p>
+          <header class="case-page__hero glass-card">
+            <span class="case-page__watermark" aria-hidden="true">{{ c.number }}</span>
 
-            <div class="case-page__metrics">
-              @for (metric of c.metrics; track metric.label) {
-                <div class="case-page__metric">
-                  <div class="case-page__metric-icon" aria-hidden="true">
-                    <i [class]="metric.icon"></i>
-                  </div>
-                  <div class="case-page__metric-text">
-                    <span class="case-page__metric-value">{{ metric.value }}</span>
-                    <span class="case-page__metric-label">{{ metric.label | translate }}</span>
-                  </div>
+            <div class="case-page__hero-inner">
+              <div class="case-page__meta">
+                <span class="case-page__tag">
+                  <span class="case-page__tag-dot" aria-hidden="true"></span>
+                  <span>{{ c.category }}</span>
+                </span>
+                <span class="case-page__number" aria-hidden="true">{{ c.number }}</span>
+              </div>
+
+              <h1 class="case-page__title">{{ c.title | translate }}</h1>
+              <p class="case-page__subtitle">{{ c.subtitle }}</p>
+
+              @if (c.metrics.length) {
+                <div class="case-page__metrics">
+                  @for (metric of c.metrics; track metric.label) {
+                    <div class="case-page__metric">
+                      <div class="case-page__metric-text">
+                        <span class="case-page__metric-label">{{ metric.label | translate }}</span>
+                        <span class="case-page__metric-value">{{ metric.value }}</span>
+                      </div>
+                      <div class="case-page__metric-icon" aria-hidden="true">
+                        <i [class]="metric.icon"></i>
+                      </div>
+                    </div>
+                  }
                 </div>
               }
             </div>
           </header>
 
           <div class="case-page__sections">
-            @for (section of sections(); track section.key) {
+            @for (section of sections(); track section.key; let idx = $index) {
               <section class="case-page__section" [attr.data-section]="section.key">
-                <h2 class="case-page__section-label">{{ section.label | translate }}</h2>
-                @for (paragraph of splitParagraphs(section.copy | translate); track $index) {
-                  <p class="case-page__text">{{ paragraph }}</p>
-                }
+                <div class="case-page__section-header">
+                  <span class="case-page__section-index" aria-hidden="true">{{ idx + 1 < 10 ? '0' + (idx + 1) : idx + 1 }}</span>
+                  <h2 class="case-page__section-label">{{ section.label | translate }}</h2>
+                </div>
+                <div class="case-page__section-body">
+                  @for (paragraph of splitParagraphs(section.copy | translate); track $index) {
+                    <p class="case-page__text">{{ paragraph }}</p>
+                  }
+                </div>
               </section>
             }
 
             @if (c.detail.stack.length) {
               <section class="case-page__section" data-section="stack">
-                <h2 class="case-page__section-label">{{ 'CASE_DETAIL_LABEL_STACK' | translate }}</h2>
+                <div class="case-page__section-header">
+                  <span class="case-page__section-index" aria-hidden="true">{{ sections().length + 1 < 10 ? '0' + (sections().length + 1) : sections().length + 1 }}</span>
+                  <h2 class="case-page__section-label">{{ 'CASE_DETAIL_LABEL_STACK' | translate }}</h2>
+                </div>
                 <div class="case-page__techs">
                   @for (tech of c.detail.stack; track tech) {
                     <small>{{ tech }}</small>
@@ -63,6 +91,14 @@
                 </div>
               </section>
             }
+          </div>
+
+          <div class="case-page__bottombar">
+            <button class="case-page__bottom-back" type="button" (click)="goBack()">
+              <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
+              <span>{{ 'WORK_BACK' | translate }}</span>
+            </button>
+            <span class="case-page__bottom-meta">{{ c.category }} · {{ c.number }}</span>
           </div>
         </article>
       }
