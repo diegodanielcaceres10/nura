@@ -1,65 +1,72 @@
 <section class="contact page-section" aria-labelledby="contact-title">
   <div class="contact__container">
-    <!-- Atmospheric Ambient Lighting -->
-    <div class="contact__glow contact__glow--top" aria-hidden="true"></div>
-    <div class="contact__glow contact__glow--bottom" aria-hidden="true"></div>
-
     <app-title-component id="contact-title" title="CONTACT_TITLE" subtitle="CONTACT_SUBTITLE" intro="CONTACT_DESCRIPTION" />
 
-    <div class="contact__channels">
-      @for (channel of channels(); track channel.label; let i = $index) {
-        <div class="contact__channel" appScrollReveal [revealDelay]="i * 80">
-          <div class="contact__channel-glow" aria-hidden="true"></div>
-          <span class="contact__channel-icon">
-            <i [class]="channel.icon" aria-hidden="true"></i>
-          </span>
-          <div class="contact__channel-text">
-            <span class="contact__channel-label">{{ channel.label }}</span>
-            @if (channel.value) {
-              @if (channel.href) {
-                <a class="contact__channel-value" [href]="channel.href | safeUrl">{{ channel.value }}</a>
-              } @else {
-                <span class="contact__channel-value">{{ channel.value }}</span>
+    <div class="contact__bento">
+      <div class="contact__channels">
+        @for (channel of channels(); track channel.label; let i = $index) {
+          <div class="contact__channel glass-card" [class.contact__channel--featured]="!!channel.value" appScrollReveal [revealDelay]="i * 80">
+            <div class="contact__channel-glow" aria-hidden="true"></div>
+
+            <span class="contact__channel-icon">
+              <i [class]="channel.icon" aria-hidden="true"></i>
+            </span>
+
+            <div class="contact__channel-text">
+              <span class="contact__channel-label">{{ channel.label }}</span>
+
+              @if (channel.value) {
+                @if (channel.href) {
+                  <a class="contact__channel-value" [href]="channel.href | safeUrl">{{ channel.value }}</a>
+                } @else {
+                  <span class="contact__channel-value">{{ channel.value }}</span>
+                }
               }
-            }
-            @if (channel.href && channel.actionLabel) {
-              <a class="contact__channel-action" [href]="channel.href | safeUrl" target="_blank" rel="noopener noreferrer">
-                {{ channel.actionLabel | translate }}
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-            } @else if (channel.note) {
-              <span class="contact__channel-note">{{ channel.note | translate }}</span>
-            }
-          </div>
-        </div>
-      }
-    </div>
 
-    <div class="contact__availability" appScrollReveal [revealDelay]="240">
-      <div class="contact__availability-glow" aria-hidden="true"></div>
-      <div class="contact__availability-info">
-        <span class="contact__availability-icon">
-          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-        </span>
-        <div class="contact__availability-text">
-          <p class="contact__availability-title">
-            {{ 'CONTACT_AVAILABILITY_PREFIX' | translate }}
-            <span class="contact__availability-highlight">{{ 'CONTACT_AVAILABILITY_HIGHLIGHT' | translate }}</span>
-          </p>
-          <span class="contact__availability-description">{{ 'CONTACT_AVAILABILITY_DESCRIPTION' | translate }}</span>
-        </div>
-      </div>
-
-      <div class="contact__availability-meta">
-        @for (meta of availabilityMeta(); track meta.title) {
-          <div class="contact__meta-item">
-            <i [class]="meta.icon" aria-hidden="true"></i>
-            <div class="contact__meta-text">
-              <span class="contact__meta-title">{{ meta.title | translate }}</span>
-              <span class="contact__meta-description">{{ meta.description | translate }}</span>
+              @if (channel.href && channel.actionLabel) {
+                <a class="contact__channel-action" [href]="channel.href | safeUrl" target="_blank" rel="noopener noreferrer">
+                  <span>{{ channel.actionLabel | translate }}</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              } @else if (channel.note) {
+                <span class="contact__channel-note">{{ channel.note | translate }}</span>
+              }
             </div>
           </div>
         }
+      </div>
+
+      <div class="contact__availability glass-card" appScrollReveal [revealDelay]="240">
+        <div class="contact__availability-glow" aria-hidden="true"></div>
+
+        <div class="contact__availability-info">
+          <div class="contact__availability-badge">
+            <span class="contact__availability-dot" aria-hidden="true"></span>
+            <span class="contact__availability-icon">
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            </span>
+            <p class="contact__availability-title">
+              {{ 'CONTACT_AVAILABILITY_PREFIX' | translate }}
+              <span class="contact__availability-highlight">{{ 'CONTACT_AVAILABILITY_HIGHLIGHT' | translate }}</span>
+            </p>
+          </div>
+
+          <p class="contact__availability-description">{{ 'CONTACT_AVAILABILITY_DESCRIPTION' | translate }}</p>
+        </div>
+
+        <div class="contact__availability-meta">
+          @for (meta of availabilityMeta(); track meta.title) {
+            <div class="contact__meta-item">
+              <span class="contact__meta-icon">
+                <i [class]="meta.icon" aria-hidden="true"></i>
+              </span>
+              <div class="contact__meta-text">
+                <span class="contact__meta-title">{{ meta.title | translate }}</span>
+                <span class="contact__meta-description">{{ meta.description | translate }}</span>
+              </div>
+            </div>
+          }
+        </div>
       </div>
     </div>
   </div>

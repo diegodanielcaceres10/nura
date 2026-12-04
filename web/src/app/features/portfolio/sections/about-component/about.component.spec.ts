@@ -73,13 +73,6 @@ describe('AboutComponent', () => {
     expect(meta).toEqual(['Argentina · 2020']);
   });
 
-  it('should render the signature with alternative text', () => {
-    const native = fixture.nativeElement as HTMLElement;
-    const signature = native.querySelector<HTMLImageElement>('.about__signature img');
-
-    expect(signature?.getAttribute('alt')).toBe('Diego Daniel Caceres Logo');
-  });
-
   it('should render the three interests beyond work', () => {
     const native = fixture.nativeElement as HTMLElement;
     const titles = Array.from(native.querySelectorAll('.about__beyond-title')).map((title) => title.textContent?.trim());

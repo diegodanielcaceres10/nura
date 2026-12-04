@@ -1,24 +1,27 @@
 <section class="recommendations page-section" aria-labelledby="recommendations-title">
   <div class="recommendations__container">
-    <!-- Atmospheric Ambient Lighting -->
-    <div class="recommendations__glow recommendations__glow--top" aria-hidden="true"></div>
-    <div class="recommendations__glow recommendations__glow--bottom" aria-hidden="true"></div>
-
     <app-title-component id="recommendations-title" title="RECOMMENDATIONS_TITLE" subtitle="RECOMMENDATIONS_SUBTITLE" intro="RECOMMENDATIONS_DESCRIPTION" />
 
     <div class="recommendations__grid">
       @for (testimonial of testimonials; track testimonial.name; let i = $index) {
-        <article class="recommendations__card" appScrollReveal [revealDelay]="i * 90">
+        <article class="recommendations__card glass-card" appScrollReveal [revealDelay]="i * 90">
           <div class="recommendations__card-glow" aria-hidden="true"></div>
 
-          <header class="recommendations__header">
-            <div class="recommendations__avatar-frame">
-              <img class="recommendations__avatar" [src]="testimonial.avatar" loading="lazy" width="200" height="200" decoding="async" [alt]="testimonial.name" />
-            </div>
+          <div class="recommendations__body">
+            <header class="recommendations__header">
+              <div class="recommendations__avatar-frame">
+                <img class="recommendations__avatar" [src]="testimonial.avatar" loading="lazy" width="200" height="200" decoding="async" [alt]="testimonial.name" />
+              </div>
+
+              <small class="recommendations__lang">
+                <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                <span>{{ testimonial.location }} · {{ testimonial.lang }}</span>
+              </small>
+            </header>
 
             <div class="recommendations__identity">
               <div class="recommendations__profile">
-                <span class="recommendations__name">{{ testimonial.name }}</span>
+                <h3 class="recommendations__name">{{ testimonial.name }}</h3>
                 @if (testimonial.linkedinUrl) {
                   <a class="recommendations__linkedin" [href]="testimonial.linkedinUrl | safeUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'View ' + testimonial.name + ' on LinkedIn'">
                     <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
@@ -27,20 +30,18 @@
               </div>
               <span class="recommendations__role">{{ testimonial.role }}</span>
             </div>
-          </header>
 
-          <small class="recommendations__lang">
-            <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
-            {{ testimonial.location }} · {{ testimonial.lang }}
-          </small>
-
-          <div class="recommendations__quote-wrapper">
-            <i class="recommendations__icon recommendations__icon--start fa-solid fa-quote-left" aria-hidden="true"></i>
-            <p class="recommendations__quote">{{ testimonial.quote }}</p>
-            <i class="recommendations__icon recommendations__icon--end fa-solid fa-quote-right" aria-hidden="true"></i>
+            <div class="recommendations__quote-wrapper">
+              <i class="recommendations__icon recommendations__icon--start fa-solid fa-quote-left" aria-hidden="true"></i>
+              <p class="recommendations__quote">{{ testimonial.quote }}</p>
+              <i class="recommendations__icon recommendations__icon--end fa-solid fa-quote-right" aria-hidden="true"></i>
+            </div>
           </div>
 
           <small class="recommendations__footer">
+            <svg class="recommendations__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
             <span class="recommendations__duration">
               {{ 'RECOMMENDATIONS_WORK_DURATION' | translate }} {{ testimonial.duration }} {{ 'RECOMMENDATIONS_WORK_YEARS' | translate }}
             </span>
