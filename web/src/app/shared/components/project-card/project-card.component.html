@@ -1,4 +1,15 @@
 <div class="project-card">
+  <div class="project-card__top">
+    <div class="project-card__tags">
+      <small class="project-card__tag project-card__tag--type">{{ project().type }}</small>
+      <small class="project-card__tag project-card__tag--status" [attr.data-status]="project().status">{{ `PROJECTS_STATUS_${project().status}` | translate }}</small>
+    </div>
+
+    <div class="project-card__heading">
+      <small>{{ project().year }}</small>
+    </div>
+  </div>
+
   <div class="project-card__header">
     <div class="project-card__logo">
       @if (project().favicon) {
@@ -6,20 +17,11 @@
       } @else if (project().logo) {
         <img [src]="project().logo" loading="lazy" width="200" height="200" decoding="async" [alt]="project().title" />
       } @else if (project().icon) {
-        <i [class]="project().icon"></i>
+        <i [class]="project().icon" aria-hidden="true"></i>
       }
     </div>
 
-    <div class="project-card__info">
-      <div class="project-card__heading">
-        <h3 class="project-card__title">{{ project().title }}</h3>
-        <small>{{ project().year }}</small>
-      </div>
-      <div class="project-card__tags">
-        <small>{{ project().type }}</small>
-        <small>{{ `PROJECTS_STATUS_${project().status}` | translate }}</small>
-      </div>
-    </div>
+    <h3 class="project-card__title">{{ project().title }}</h3>
   </div>
 
   <div class="project-card__description">

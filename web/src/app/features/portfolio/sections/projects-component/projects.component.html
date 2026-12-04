@@ -1,16 +1,12 @@
 <section class="projects page-section" aria-labelledby="projects-title">
   <div class="projects__container">
-    <!-- Atmospheric Ambient Lighting -->
-    <div class="projects__glow projects__glow--top" aria-hidden="true"></div>
-    <div class="projects__glow projects__glow--bottom" aria-hidden="true"></div>
-
     <app-title-component id="projects-title" title="PROJECTS_TITLE" subtitle="PROJECTS_SUBTITLE" intro="PROJECTS_DESCRIPTION" />
 
-    <!-- Subsección A: Desarrollo asistido con IA -->
+    <!-- Subsección A: Desarrollo asistido con IA (oculta por ahora; lista para Luma) -->
     <!-- <section class="projects__subgroup projects__subgroup--ai" aria-labelledby="ai-assisted-heading">
       <header class="projects__subgroup-header" appScrollReveal>
         <div class="projects__subgroup-badge" aria-hidden="true">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span class="projects__subgroup-dot"></span>
           <span>{{ 'AI_ASSISTED_SECTION_EYEBROW' | translate }}</span>
         </div>
         <h3 id="ai-assisted-heading" class="projects__subgroup-title">{{ 'AI_ASSISTED_SECTION_TITLE' | translate }}</h3>
@@ -27,14 +23,11 @@
       </div>
     </section> -->
 
-    <!-- Separación visual clara -->
-    <!-- <hr class="projects__divider" aria-hidden="true" /> -->
-
     <!-- Subsección B: Proyectos y repositorios -->
     <section class="projects__subgroup projects__subgroup--repos" aria-labelledby="repositories-heading">
       <header class="projects__subgroup-header" appScrollReveal>
         <div class="projects__subgroup-badge projects__subgroup-badge--code" aria-hidden="true">
-          <i class="fa-solid fa-code"></i>
+          <span class="projects__subgroup-dot"></span>
           <span>{{ 'REPOSITORIES_SECTION_EYEBROW' | translate }}</span>
         </div>
         <h3 id="repositories-heading" class="projects__subgroup-title">{{ 'REPOSITORIES_SECTION_TITLE' | translate }}</h3>
@@ -52,7 +45,7 @@
 
       <div class="projects__grid">
         @for (project of filteredProjects(); track project.id; let i = $index) {
-          <article class="projects__card" [class.projects__card--themed]="!!project.cardTheme" [style]="cardThemeVars(project)" role="button" tabindex="0" appScrollReveal [revealDelay]="i * 75">
+          <article class="projects__card glass-card" [class.projects__card--themed]="!!project.cardTheme" [style]="cardThemeVars(project)" appScrollReveal [revealDelay]="i * 75">
             @if (project.cardTheme?.cover; as cover) {
               <div class="projects__cover" aria-hidden="true">
                 <img [src]="cover.src" [style.object-position]="cover.position" width="2400" height="800" alt="" loading="lazy" decoding="async" />
@@ -63,28 +56,27 @@
             <div class="projects__content">
               <app-project-card-component [project]="project" />
             </div>
+
             <div class="projects__footer">
               <div class="projects__links">
                 @if (project.links?.repo) {
                   <a class="projects__action" [href]="project.links!.repo | safeUrl" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                    Repo
-                    <i class="fa-solid fa-up-right-from-square"></i>
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Repo</span>
                   </a>
                 }
                 @if (project.links?.androidAPK) {
                   <a class="projects__action projects__action-android" [href]="project.links!.androidAPK | safeUrl" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-android"></i>
-                    Android APK
-                    <i class="fa-solid fa-download"></i>
+                    <i class="fa-brands fa-android" aria-hidden="true"></i>
+                    <span>APK</span>
                   </a>
                 }
               </div>
 
               <div class="projects__links">
-                <button class="projects__action" (click)="navigateToProject(project)" (keydown.enter)="navigateToProject(project)" (keydown.space)="navigateToProject(project)">
-                  Ver mas
-                  <i class="fa-solid fa-arrow-right-long"></i>
+                <button type="button" class="projects__action projects__action--more" (click)="navigateToProject(project)" (keydown.enter)="navigateToProject(project)" (keydown.space)="navigateToProject(project)">
+                  <span>{{ 'AI_ASSISTED_ACTION_VIEW_MORE' | translate }}</span>
+                  <span class="projects__action-arrow" aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
