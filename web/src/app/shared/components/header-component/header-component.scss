@@ -68,12 +68,15 @@
       height: 28px;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 0 6px rgba(0, 210, 211, 0.5));
       transition: transform var(--transition-fast);
 
       @media (min-width: 576px) {
         height: 32px;
       }
+    }
+
+    &-isologo {
+      filter: drop-shadow(0 0 6px rgba(0, 210, 211, 0.5));
     }
 
     &-separator {
