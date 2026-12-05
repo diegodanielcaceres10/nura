@@ -29,6 +29,9 @@
   --bg-blur: #{ds.$bg-blur};
 
   // Text
+  --white-color: #{ds.$white-color};
+  --muted-color: #{ds.$muted-color};
+  --on-surface-variant: #{ds.$on-surface-variant};
   --text-primary: #{ds.$white-color};
   --text-secondary: #{ds.$secondary-color};
   --text-on-accent: #{ds.$on-primary};

@@ -80,11 +80,13 @@
     }
 
     &-accent {
+      display: inline-block;
       background: linear-gradient(90deg, var(--primary-color) 0%, #67e8f9 55%, var(--white-color) 100%);
       -webkit-background-clip: text;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
       color: transparent;
-      text-shadow: 0 0 20px rgba(0, 210, 211, 0.45);
+      filter: drop-shadow(0 0 18px rgba(0, 210, 211, 0.35));
     }
 
     &-subtitle {
