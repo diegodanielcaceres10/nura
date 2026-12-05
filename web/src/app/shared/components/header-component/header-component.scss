@@ -49,7 +49,7 @@
   }
 
   &-blur &__inner {
-    @include ds.lg {
+    @include ds.xl {
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -96,12 +96,12 @@
     }
   }
 
-  // Navigation Container (Inline desktop, Floating Card Drawer <= 992px)
+  // Navigation Container (Inline desktop, Floating Card Drawer <= 1200px)
   &__container {
     display: flex;
     align-items: center;
 
-    @include ds.lg {
+    @include ds.xl {
       position: absolute;
       top: calc(100% + 0.5rem);
       inset-inline: 0;
@@ -129,7 +129,7 @@
     }
 
     &-open {
-      @include ds.lg {
+      @include ds.xl {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -146,10 +146,10 @@
   &__nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.65rem, 1.3vw, 1.25rem);
+    gap: clamp(0.6rem, 1vw, 1.25rem);
     counter-reset: nav-item;
 
-    @include ds.lg {
+    @include ds.xl {
       flex-direction: column;
       align-items: stretch;
       gap: 0.25rem;
@@ -188,7 +188,7 @@
         }
       }
 
-      @include ds.lg {
+      @include ds.xl {
         font-family: var(--font-family-mono);
         font-size: var(--font-size-sm);
         padding: 0.6rem 0.75rem;
@@ -205,7 +205,7 @@
   &__mobile-footer {
     display: none;
 
-    @include ds.lg {
+    @include ds.xl {
       display: flex;
       flex-direction: column;
       padding-top: 0.75rem;
@@ -252,7 +252,7 @@
     }
 
     &--desktop {
-      @include ds.lg {
+      @include ds.xl {
         display: none;
       }
     }
@@ -443,7 +443,7 @@
       }
     }
 
-    @include ds.lg {
+    @include ds.xl {
       display: inline-flex;
     }
   }
