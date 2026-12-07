@@ -14,7 +14,7 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 330px);
     gap: 1.5rem;
     align-items: stretch;
     max-width: var(--container-max-width);
@@ -28,7 +28,7 @@
 
   // Left Bento Card
   &__content {
-    grid-column: span 7;
+    grid-column: 1;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -120,7 +120,7 @@
     font-weight: var(--font-weight-regular);
     line-height: 1.7;
     color: #cbd5e1;
-    max-width: 60ch;
+    max-width: 66ch;
     margin: 0 0 2rem;
   }
 
@@ -192,19 +192,24 @@
 
   // Right Bento Card (Portrait without overlays)
   &__visual {
-    grid-column: span 5;
+    grid-column: 2;
     position: relative;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 10 / 11;
     border-radius: 1.5rem;
     overflow: hidden;
     border: 1px solid rgba(0, 210, 211, 0.25);
-    min-height: 440px;
+    min-height: 330px;
     padding: 0;
     animation: heroFadeIn 0.85s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)) both 0.12s;
 
     @include ds.lg {
       grid-column: span 1;
-      min-height: 400px;
-      max-height: 520px;
+      max-width: 320px;
+      justify-self: center;
+      min-height: 280px;
+      max-height: 340px;
     }
 
     &:hover .home__image {
