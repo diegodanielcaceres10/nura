@@ -34,7 +34,7 @@
     flex-direction: column;
     justify-content: space-between;
     border-radius: 1.5rem;
-    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    padding: clamp(1.5rem, 2.5vw, 2rem);
     overflow: hidden;
     animation: heroFadeIn 0.75s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)) both;
 
@@ -68,7 +68,7 @@
       line-height: 1.04;
       letter-spacing: -0.02em;
       color: var(--white-color);
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.85rem;
     }
 
     &-break {
@@ -99,8 +99,8 @@
       font-weight: var(--font-weight-medium);
       letter-spacing: -0.01em;
       color: rgba(165, 243, 252, 0.92);
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.5rem;
+      padding-bottom: 1.125rem;
+      margin-bottom: 1.125rem;
       border-bottom: 1px solid rgba(30, 41, 59, 0.85);
     }
 
@@ -121,7 +121,7 @@
     line-height: 1.7;
     color: #cbd5e1;
     max-width: 66ch;
-    margin: 0 0 2rem;
+    margin: 0 0 1.5rem;
   }
 
   // CTAs
@@ -194,19 +194,20 @@
   &__visual {
     grid-column: 2;
     position: relative;
-    align-self: center;
     width: 100%;
-    aspect-ratio: 10 / 11;
+    height: 100%;
+    min-height: 0;
     border-radius: 1.5rem;
     overflow: hidden;
     border: 1px solid rgba(0, 210, 211, 0.25);
-    min-height: 330px;
     padding: 0;
     animation: heroFadeIn 0.85s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)) both 0.12s;
 
     @include ds.lg {
       grid-column: span 1;
       max-width: 320px;
+      height: auto;
+      aspect-ratio: 10 / 11;
       justify-self: center;
       min-height: 280px;
       max-height: 340px;
