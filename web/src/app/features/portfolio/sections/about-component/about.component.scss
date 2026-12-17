@@ -1,7 +1,7 @@
 @use 'index' as ds;
 
 // =============================================================================
-// ABOUT SECTION (OBSIDIAN CYAN 7+5 BENTO)
+// ABOUT SECTION (NOIR GOLD 7+5 BENTO)
 // =============================================================================
 
 .about {
@@ -13,7 +13,7 @@
     max-width: var(--container-max-width);
     margin: 0 auto;
     padding-top: 3rem;
-    border-top: 1px solid rgba(30, 41, 59, 0.85);
+    border-top: 1px solid var(--border-color-deep);
     z-index: 1;
   }
 
@@ -67,18 +67,18 @@
     flex-direction: column;
     padding: 1.5rem;
     border-radius: 1rem;
-    border: 1px solid #1e293b;
+    border: 1px solid var(--border-color-deep);
     overflow: hidden;
 
     &:hover {
-      border-color: rgba(0, 210, 211, 0.4);
+      border-color: rgba(229, 184, 75, 0.42);
 
       .about__card-glow {
-        background: rgba(0, 210, 211, 0.1);
+        background: rgba(229, 184, 75, 0.09);
       }
 
       .about__title {
-        color: var(--primary-color);
+        color: var(--primary-bright);
       }
     }
 
@@ -104,7 +104,7 @@
     width: 10rem;
     height: 10rem;
     border-radius: 50%;
-    background: rgba(0, 210, 211, 0.05);
+    background: rgba(229, 184, 75, 0.04);
     filter: blur(44px);
     pointer-events: none;
     transition: background-color var(--transition-base);
@@ -127,7 +127,7 @@
     &--divided {
       padding-bottom: 1rem;
       margin-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+      border-bottom: 1px solid var(--border-color-deep);
     }
   }
 
@@ -136,15 +136,15 @@
     height: 6px;
     border-radius: 50%;
     flex-shrink: 0;
-    background: var(--primary-color);
-    box-shadow: 0 0 8px rgba(0, 210, 211, 0.65);
+    background: var(--accent-color);
+    box-shadow: 0 0 8px rgba(229, 184, 75, 0.55);
   }
 
   &__title-svg {
     width: 1.25rem;
     height: 1.25rem;
     flex-shrink: 0;
-    color: var(--primary-color);
+    color: var(--accent-color);
   }
 
   &__paragraph {
@@ -154,7 +154,7 @@
     font-family: var(--font-family-sans);
     font-size: 0.9375rem;
     line-height: 1.7;
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
   }
 
   &__education-list {
@@ -192,19 +192,19 @@
     font-size: 0.9375rem;
     font-weight: var(--font-weight-semibold);
     line-height: 1.35;
-    color: #e2e8f0;
+    color: var(--light-color);
   }
 
   &__education-institution {
     font-family: var(--font-family-mono);
     font-size: 0.75rem;
     line-height: 1.4;
-    color: var(--primary-color);
+    color: var(--accent-color);
   }
 
   &__education-meta {
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(30, 41, 59, 0.85);
+    border-top: 1px solid var(--border-color-deep);
     font-family: var(--font-family-mono);
     font-size: 0.75rem;
     color: var(--muted-color);
@@ -234,15 +234,15 @@
   &__language-level {
     font-size: 0.75rem;
     font-weight: var(--font-weight-medium);
-    color: #e2e8f0;
+    color: var(--light-color);
     text-align: right;
 
     &--native {
       padding: 0.15rem 0.5rem;
       border-radius: 0.375rem;
-      background: rgba(0, 210, 211, 0.1);
-      border: 1px solid rgba(0, 210, 211, 0.25);
-      color: var(--primary-color);
+      background: rgba(229, 184, 75, 0.1);
+      border: 1px solid rgba(229, 184, 75, 0.28);
+      color: var(--accent-color);
     }
   }
 
@@ -260,12 +260,12 @@
     gap: 0.875rem;
     padding: 1rem;
     border-radius: 0.75rem;
-    background: rgba(15, 20, 27, 0.82);
-    border: 1px solid #1e293b;
+    background: rgba(9, 9, 11, 0.68);
+    border: 1px solid var(--border-color-deep);
     transition: border-color var(--transition-fast);
 
     &:hover {
-      border-color: rgba(0, 210, 211, 0.3);
+      border-color: rgba(229, 184, 75, 0.38);
     }
   }
 
@@ -277,9 +277,9 @@
     height: 36px;
     flex-shrink: 0;
     border-radius: 0.5rem;
-    background: rgba(0, 210, 211, 0.1);
-    border: 1px solid rgba(0, 210, 211, 0.25);
-    color: var(--primary-color);
+    background: rgba(229, 184, 75, 0.1);
+    border: 1px solid rgba(229, 184, 75, 0.26);
+    color: var(--accent-color);
     font-size: 0.9375rem;
   }
 
@@ -303,7 +303,7 @@
     font-family: var(--font-family-sans);
     font-size: 0.75rem;
     line-height: 1.55;
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
   }
 }
 

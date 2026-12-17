@@ -1,40 +1,40 @@
-$primary-color: #00d2d3;
-$primary-bright: #48efef;
-$primary-soft: #00a8a9;
-$secondary-color: #38bdf8;
-$terciary-color: #14b8a6;
-$accent-color: #00d2d3;
-$alternative-color: #4a5567;
-$light-color: #e2e8f0;
+$primary-color: #e5b84b;
+$primary-bright: #f3d37a;
+$primary-soft: #c99a2e;
+$secondary-color: #f4f4f5;
+$terciary-color: #e7cf8a;
+$accent-color: #e5b84b;
+$alternative-color: #3f3f46;
+$light-color: #e4e4e7;
 
-$primary-color-rgba: rgba(0, 210, 211, 0.08);
-$secondary-color-rgba: rgba(56, 189, 248, 0.1);
+$primary-color-rgba: rgba(229, 184, 75, 0.1);
+$secondary-color-rgba: rgba(244, 244, 245, 0.08);
 
-$primary-color-light: #4a5567;
+$primary-color-light: #3f3f46;
 
-$white-color: #ffffff;
-$muted-color: #94a3b8;
-$on-surface-variant: #bacac9;
-$on-primary: #0b0f15;
+$white-color: #fafafa;
+$muted-color: #a1a1aa;
+$on-surface-variant: #d4d4d8;
+$on-primary: #09090b;
 
-$bg-primary: #0b0f15;
-$bg-surface: #0f141b;
-$bg-card: #141b24;
-$bg-container-lowest: #0a0e15;
-$bg-container-low: #181c23;
-$bg-container: #1c2027;
-$bg-container-high: #262a32;
-$bg-container-highest: #31353d;
-$bg-blur: rgba(15, 20, 27, 0.72);
+$bg-primary: #09090b;
+$bg-surface: #111114;
+$bg-card: #16161a;
+$bg-container-lowest: #070709;
+$bg-container-low: #121215;
+$bg-container: #18181c;
+$bg-container-high: #222228;
+$bg-container-highest: #2c2c34;
+$bg-blur: rgba(12, 12, 15, 0.78);
 
 $border-color: rgba(255, 255, 255, 0.08);
 $border-color-subtle: rgba(255, 255, 255, 0.06);
-$border-color-accent: rgba(0, 210, 211, 0.35);
-$border-color-hud: rgba(0, 210, 211, 0.16);
-$border-color-deep: #1f2a37;
+$border-color-accent: rgba(229, 184, 75, 0.36);
+$border-color-hud: rgba(229, 184, 75, 0.18);
+$border-color-deep: #27272a;
 
-$gradient-primary: linear-gradient(90deg, #00d2d3 0%, #67e8f9 50%, #ffffff 100%);
-$gradient-secondary: linear-gradient(135deg, #00d2d3 0%, #38bdf8 100%);
+$gradient-primary: linear-gradient(90deg, #e5b84b 0%, #f3d37a 55%, #fafafa 100%);
+$gradient-secondary: linear-gradient(135deg, #f3d37a 0%, #c99a2e 100%);
 
-$shadow-brand: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
-$shadow-glow: 0 0 24px -4px rgba(0, 210, 211, 0.2);
+$shadow-brand: 0 20px 50px -15px rgba(0, 0, 0, 0.78);
+$shadow-glow: 0 0 24px -4px rgba(229, 184, 75, 0.24);

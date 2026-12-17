@@ -1,7 +1,7 @@
 @use 'index' as ds;
 
 // =============================================================================
-// RECOMMENDATIONS SECTION (OBSIDIAN CYAN BENTO)
+// RECOMMENDATIONS SECTION (NOIR GOLD BENTO)
 // =============================================================================
 
 .recommendations {
@@ -13,7 +13,7 @@
     max-width: var(--container-max-width);
     margin: 0 auto;
     padding-top: 3rem;
-    border-top: 1px solid rgba(30, 41, 59, 0.85);
+    border-top: 1px solid var(--border-color-deep);
     z-index: 1;
   }
 
@@ -41,23 +41,23 @@
     gap: 1.5rem;
     padding: 1.5rem;
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color-deep);
+    background: rgba(18, 18, 21, 0.72);
     overflow: hidden;
 
     &:hover {
-      border-color: rgba(0, 210, 211, 0.4);
+      border-color: rgba(229, 184, 75, 0.42);
 
       .recommendations__card-glow {
-        background: rgba(0, 210, 211, 0.1);
+        background: rgba(229, 184, 75, 0.09);
       }
 
       .recommendations__avatar-frame {
-        border-color: rgba(0, 210, 211, 0.6);
+        border-color: rgba(229, 184, 75, 0.55);
       }
 
       .recommendations__name {
-        color: var(--primary-color);
+        color: var(--primary-bright);
       }
     }
   }
@@ -69,7 +69,7 @@
     width: 9rem;
     height: 9rem;
     border-radius: 50%;
-    background: rgba(0, 210, 211, 0.04);
+    background: rgba(229, 184, 75, 0.04);
     filter: blur(42px);
     pointer-events: none;
     transition: background-color var(--transition-base);
@@ -98,8 +98,8 @@
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 210, 211, 0.35);
-    background: rgba(0, 210, 211, 0.12);
+    border: 1px solid rgba(229, 184, 75, 0.35);
+    background: rgba(229, 184, 75, 0.1);
     transition: border-color var(--transition-base);
   }
 
@@ -126,7 +126,7 @@
 
     i {
       font-size: 0.7rem;
-      color: var(--primary-color);
+      color: var(--accent-color);
     }
   }
 
@@ -162,9 +162,9 @@
     height: 28px;
     flex-shrink: 0;
     border-radius: var(--radius-full);
-    background: rgba(0, 210, 211, 0.1);
-    border: 1px solid rgba(0, 210, 211, 0.25);
-    color: var(--primary-color);
+    background: rgba(229, 184, 75, 0.1);
+    border: 1px solid rgba(229, 184, 75, 0.28);
+    color: var(--accent-color);
     font-size: 0.75rem;
     transition:
       background-color var(--transition-fast),
@@ -184,7 +184,7 @@
     font-family: var(--font-family-mono);
     font-size: 0.75rem;
     line-height: 1.4;
-    color: var(--primary-color);
+    color: var(--accent-color);
   }
 
   &__quote-wrapper {
@@ -196,7 +196,7 @@
 
   &__icon {
     font-size: 0.75rem;
-    color: rgba(0, 210, 211, 0.45);
+    color: rgba(229, 184, 75, 0.48);
     line-height: 1;
 
     &--end {
@@ -210,7 +210,7 @@
     font-size: 0.875rem;
     font-style: italic;
     line-height: 1.65;
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
   }
 
   &__footer {
@@ -220,7 +220,7 @@
     align-items: center;
     gap: 0.5rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--border-color-deep);
     font-family: var(--font-family-sans);
     font-size: 0.75rem;
     color: var(--muted-color);
@@ -230,7 +230,7 @@
     width: 1rem;
     height: 1rem;
     flex-shrink: 0;
-    color: var(--primary-color);
+    color: var(--accent-color);
   }
 
   &__duration {

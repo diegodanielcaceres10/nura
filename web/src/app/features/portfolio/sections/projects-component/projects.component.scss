@@ -1,7 +1,7 @@
 @use 'index' as ds;
 
 // =============================================================================
-// PROJECTS SECTION (OBSIDIAN CYAN 3-COL GRID + ADAPTED CARD THEMES)
+// PROJECTS SECTION (NOIR GOLD 3-COL GRID + ADAPTED CARD THEMES)
 // =============================================================================
 
 .projects {
@@ -13,7 +13,7 @@
     max-width: var(--container-max-width);
     margin: 0 auto;
     padding-top: 3rem;
-    border-top: 1px solid rgba(30, 41, 59, 0.85);
+    border-top: 1px solid var(--border-color-deep);
     z-index: 1;
   }
 
@@ -42,16 +42,16 @@
       font-weight: var(--font-weight-medium);
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: rgba(0, 210, 211, 0.06);
-      border: 1px solid rgba(0, 210, 211, 0.22);
-      color: var(--primary-color);
+      background: rgba(229, 184, 75, 0.08);
+      border: 1px solid rgba(229, 184, 75, 0.28);
+      color: var(--accent-color);
     }
 
     &-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--primary-color);
+      background: var(--accent-color);
       flex-shrink: 0;
     }
 
@@ -70,14 +70,14 @@
       font-family: var(--font-family-mono);
       font-size: var(--font-size-md);
       font-weight: var(--font-weight-medium);
-      color: rgba(165, 243, 252, 0.92);
+      color: var(--accent-color);
     }
 
     &-desc {
       margin: 0;
       font-family: var(--font-family-sans);
       font-size: var(--font-size-sm);
-      color: #cbd5e1;
+      color: var(--on-surface-variant);
       line-height: 1.65;
     }
   }
@@ -103,9 +103,9 @@
 
   &__filter {
     padding: 0.375rem 0.75rem;
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
     background: var(--bg-surface);
-    border: 1px solid #1e293b;
+    border: 1px solid var(--border-color-deep);
     border-radius: 0.5rem;
     font-family: var(--font-family-mono);
     font-size: var(--font-size-2xs);
@@ -118,8 +118,8 @@
       box-shadow var(--transition-fast);
 
     &:hover {
-      color: var(--primary-color);
-      border-color: rgba(0, 210, 211, 0.4);
+      color: var(--white-color);
+      border-color: rgba(229, 184, 75, 0.45);
     }
 
     &:focus-visible {
@@ -132,7 +132,7 @@
       background: var(--primary-color);
       border-color: var(--primary-color);
       font-weight: var(--font-weight-semibold);
-      box-shadow: 0 0 12px rgba(0, 210, 211, 0.4);
+      box-shadow: 0 0 14px rgba(229, 184, 75, 0.25);
 
       &:hover {
         color: var(--on-primary);
@@ -165,8 +165,8 @@
     font-family: var(--font-family-sans);
     font-size: var(--font-size-md);
     text-align: center;
-    background: rgba(15, 20, 27, 0.75);
-    border: 1px dashed #1e293b;
+    background: rgba(17, 17, 20, 0.85);
+    border: 1px dashed var(--border-color-deep);
     border-radius: 1rem;
   }
 
@@ -176,32 +176,32 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 1.5rem;
-    border: 1px solid #1e293b;
+    border: 1px solid var(--border-color-deep);
     border-radius: 1rem;
     overflow: hidden;
 
     &:hover,
     &:focus-within {
-      border-color: rgba(0, 210, 211, 0.45);
-      --project-title-color: var(--primary-color);
+      border-color: rgba(229, 184, 75, 0.42);
+      --project-title-color: var(--primary-bright);
 
       .projects__card-glow {
-        background: rgba(0, 210, 211, 0.12);
+        background: rgba(229, 184, 75, 0.09);
       }
     }
 
     &--themed {
-      background: linear-gradient(var(--card-angle, 145deg), color-mix(in srgb, var(--card-from, #141b24) 55%, #0f141b) 0%, color-mix(in srgb, var(--card-to, #0f141b) 90%, #0b0f15) 100%);
-      border-color: color-mix(in srgb, var(--card-accent, #1e293b) 28%, #1e293b);
+      background: linear-gradient(var(--card-angle, 145deg), color-mix(in srgb, var(--card-from, #16161a) 55%, #111114) 0%, color-mix(in srgb, var(--card-to, #111114) 90%, #09090b) 100%);
+      border-color: color-mix(in srgb, var(--card-accent, #27272a) 28%, #27272a);
 
       &:hover,
       &:focus-within {
-        border-color: var(--card-accent, rgba(0, 210, 211, 0.45));
-        box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--card-accent, rgb(0, 210, 211)) 24%, transparent);
+        border-color: var(--card-accent, rgba(229, 184, 75, 0.42));
+        box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--card-accent, rgb(229, 184, 75)) 24%, transparent);
       }
 
       .projects__card-glow {
-        background: color-mix(in srgb, var(--card-accent, rgb(0, 210, 211)) 14%, transparent);
+        background: color-mix(in srgb, var(--card-accent, rgb(229, 184, 75)) 14%, transparent);
       }
     }
   }
@@ -213,7 +213,7 @@
     width: 8rem;
     height: 8rem;
     border-radius: 50%;
-    background: rgba(0, 210, 211, 0.05);
+    background: rgba(229, 184, 75, 0.04);
     filter: blur(32px);
     pointer-events: none;
     transition: background-color var(--transition-base);
@@ -241,7 +241,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 20, 27, var(--card-overlay, 0.78)) 0%, rgba(11, 15, 21, 0.96) 85%);
+      background: linear-gradient(180deg, rgba(17, 17, 20, var(--card-overlay, 0.78)) 0%, rgba(9, 9, 11, 0.96) 85%);
     }
   }
 
@@ -259,7 +259,7 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(30, 41, 59, 0.85);
+    border-top: 1px solid var(--border-color-deep);
   }
 
   &__links {
@@ -274,7 +274,7 @@
     gap: 0.375rem;
     font-family: var(--font-family-mono);
     font-size: var(--font-size-2xs);
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
     text-decoration: none;
     transition: color var(--transition-fast);
 
@@ -304,7 +304,7 @@
 
     &--more {
       font-weight: var(--font-weight-semibold);
-      color: var(--primary-color);
+      color: var(--accent-color);
       cursor: pointer;
 
       &:hover {

@@ -21,7 +21,7 @@
     font-family: var(--font-family-mono);
     font-size: clamp(1rem, 1.35vw, 1.125rem);
     font-weight: var(--font-weight-medium);
-    color: rgba(165, 243, 252, 0.92);
+    color: var(--accent-color);
     line-height: 1.45;
   }
 
@@ -29,7 +29,7 @@
     margin: 0;
     font-family: var(--font-family-sans);
     font-size: clamp(0.875rem, 1.1vw, 1rem);
-    color: #cbd5e1;
+    color: var(--on-surface-variant);
     line-height: 1.65;
   }
 
