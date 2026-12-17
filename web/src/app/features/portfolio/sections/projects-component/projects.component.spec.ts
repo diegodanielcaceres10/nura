@@ -41,14 +41,14 @@ describe('ProjectsComponent', () => {
     const native = fixture.nativeElement as HTMLElement;
     const cards = native.querySelectorAll('.projects__card');
 
-    expect(cards.length).toBe(10);
+    expect(cards.length).toBe(7);
   });
 
   it('should render quick filter buttons', () => {
     const native = fixture.nativeElement as HTMLElement;
     const filters = Array.from(native.querySelectorAll<HTMLButtonElement>('.projects__filter')).map((filter) => filter.textContent?.trim());
 
-    expect(filters).toEqual(['Todos', 'Angular', 'TypeScript', 'Express', 'Node.js', 'Capacitor', 'Docker', 'Flutter', 'Ionic', 'MySQL', 'PostgreSQL', 'React', 'RxJS', 'SCSS', 'Vitest']);
+    expect(filters).toEqual(['Todos', 'Angular', 'TypeScript', 'Express', 'Node.js', 'Capacitor', 'Flutter', 'Ionic', 'MySQL', 'RxJS', 'SCSS', 'Vitest']);
   });
 
   it('should expose one filter for every distinct techStackMain entry', () => {
@@ -67,12 +67,12 @@ describe('ProjectsComponent', () => {
   });
 
   it('should filter project cards by selected technology', () => {
-    component['setActiveFilter']('react');
+    component['setActiveFilter']('flutter');
     fixture.detectChanges();
 
     const cards = fixture.nativeElement.querySelectorAll('.projects__card');
 
-    expect(component['filteredProjects']().map((project) => project.id)).toEqual(['kora-roster']);
+    expect(component['filteredProjects']().map((project) => project.id)).toEqual(['luma']);
     expect(cards.length).toBe(1);
   });
 
@@ -106,17 +106,14 @@ describe('ProjectsComponent', () => {
   it('should have the expected projects array', () => {
     const projects = component['projects'];
 
-    expect(projects).toHaveLength(10);
+    expect(projects).toHaveLength(7);
     expect(projects[0].id).toBe('luma');
-    expect(projects[1].id).toBe('kora-core');
-    expect(projects[2].id).toBe('kora-roster');
-    expect(projects[3].id).toBe('ionic-plugin-lab');
-    expect(projects[4].id).toBe('riu-frontend-diego-daniel-caceres');
-    expect(projects[5].id).toBe('nura');
-    expect(projects[6].id).toBe('oilgroup');
-    expect(projects[7].id).toBe('angularjsonform');
-    expect(projects[8].id).toBe('octoautodrive');
-    expect(projects[9].id).toBe('boleto');
+    expect(projects[1].id).toBe('ionic-plugin-lab');
+    expect(projects[2].id).toBe('riu-frontend-diego-daniel-caceres');
+    expect(projects[3].id).toBe('nura');
+    expect(projects[4].id).toBe('oilgroup');
+    expect(projects[5].id).toBe('angularjsonform');
+    expect(projects[6].id).toBe('octoautodrive');
   });
 
   it('should open project via button click in template', () => {
@@ -168,12 +165,12 @@ describe('ProjectsComponent', () => {
 
   it('should apply the filter when a filter button is clicked', () => {
     const buttons = fixture.nativeElement.querySelectorAll('.projects__filter') as NodeListOf<HTMLButtonElement>;
-    const reactButton = Array.from(buttons).find((b) => b.textContent?.trim() === 'React') as HTMLButtonElement;
+    const flutterButton = Array.from(buttons).find((b) => b.textContent?.trim() === 'Flutter') as HTMLButtonElement;
 
-    reactButton.click();
+    flutterButton.click();
     fixture.detectChanges();
 
-    expect(component['activeFilter']()).toBe('react');
+    expect(component['activeFilter']()).toBe('flutter');
     expect(fixture.nativeElement.querySelectorAll('.projects__card').length).toBe(1);
   });
 

@@ -224,7 +224,6 @@ describe('ProjectsService', () => {
 
     it.each([
       ['ionic-plugin-lab', 'galleryPortrait'],
-      ['kora-roster', 'galleryLandscape'],
       ['riu-frontend-diego-daniel-caceres', 'galleryLandscape'],
     ] as const)('%s keeps its screenshots in %s only', (id, key) => {
       const other = key === 'galleryPortrait' ? 'galleryLandscape' : 'galleryPortrait';
