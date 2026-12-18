@@ -107,6 +107,10 @@
     &-dot {
       color: var(--accent-color);
       font-weight: var(--font-weight-bold);
+
+      &--tertiary {
+        color: var(--terciary-color);
+      }
     }
 
     &-muted {
@@ -175,17 +179,17 @@
 
     &--secondary {
       background: var(--bg-surface);
-      border: 1px solid rgba(229, 184, 75, 0.35);
+      border: 1px solid var(--border-color-tertiary);
       color: var(--white-color);
       font-weight: var(--font-weight-semibold);
 
       .home__cta-icon {
-        color: var(--accent-color);
+        color: var(--terciary-color);
       }
 
       &:hover {
-        background: rgba(229, 184, 75, 0.1);
-        border-color: rgba(229, 184, 75, 0.65);
+        background: var(--tertiary-color-rgba);
+        border-color: var(--terciary-color);
       }
     }
   }
@@ -304,11 +308,22 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: 0.6rem;
     padding: 1.5rem;
     border-radius: 1rem;
     border: 1px solid var(--border-color-deep);
+
+    &-bar {
+      width: 1.75rem;
+      height: 0.18rem;
+      border-radius: var(--radius-full);
+      background: var(--terciary-color);
+      opacity: 0.85;
+      transition:
+        width var(--transition-fast),
+        opacity var(--transition-fast);
+    }
 
     &-value {
       font-family: var(--font-family-display);
@@ -321,6 +336,8 @@
     }
 
     &-label {
+      margin-top: auto;
+      padding-top: 0.4rem;
       font-family: var(--font-family-sans);
       font-size: var(--font-size-sm);
       font-weight: var(--font-weight-regular);
@@ -332,7 +349,7 @@
       display: inline-block;
       margin-left: 0.4rem;
       font-size: 0.75rem;
-      color: var(--accent-color);
+      color: var(--terciary-color);
       transition: transform var(--transition-fast);
     }
 
@@ -351,7 +368,12 @@
     &--link {
       &:hover,
       &:focus-within {
-        border-color: rgba(229, 184, 75, 0.45);
+        border-color: var(--border-color-tertiary);
+
+        .home__metric-bar {
+          width: 2.5rem;
+          opacity: 1;
+        }
 
         .home__metric-arrow {
           transform: translateX(4px);
@@ -383,6 +405,7 @@
 
   .home__image,
   .home__cta,
+  .home__metric-bar,
   .home__metric-arrow {
     transition: none !important;
   }

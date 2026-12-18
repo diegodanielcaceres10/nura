@@ -12,9 +12,9 @@
           </span>
           <small class="home__title-subtitle">
             <span>Senior Frontend Engineer</span>
-            <span class="home__title-dot" aria-hidden="true">&bull;</span>
+            <span class="home__title-dot home__title-dot--tertiary" aria-hidden="true">&bull;</span>
             <span>Angular Architecture</span>
-            <span class="home__title-dot" aria-hidden="true">&bull;</span>
+            <span class="home__title-dot home__title-dot--tertiary" aria-hidden="true">&bull;</span>
             <span class="home__title-muted">B2B Product Modernization</span>
           </small>
         </h1>
@@ -53,6 +53,7 @@
       <ul class="home__metrics">
         @for (metric of metrics; track metric.label; let i = $index) {
           <li class="home__metric glass-card" [class.home__metric--link]="!!metric.caseSlug" appScrollReveal [revealDelay]="i * 80">
+            <span class="home__metric-bar" aria-hidden="true"></span>
             <span class="home__metric-value">{{ metric.value }}</span>
             <span class="home__metric-label">
               {{ metric.label | translate }}
