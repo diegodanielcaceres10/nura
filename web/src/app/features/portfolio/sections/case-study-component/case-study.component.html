@@ -10,7 +10,10 @@
           <div class="case-study__body">
             <div class="case-study__meta">
               <span class="case-study__tag">{{ item.category }}</span>
-              <span class="case-study__subtitle">{{ item.subtitle }}</span>
+              <span class="case-study__subtitle">
+                <span class="case-study__subtitle-dot" aria-hidden="true"></span>
+                {{ item.subtitle }}
+              </span>
             </div>
 
             <h3 class="case-study__title">{{ item.title | translate }}</h3>
@@ -29,8 +32,8 @@
             </div>
 
             <a class="case-study__link" [routerLink]="['/', locale, 'case-studies', item.slug]">
-              {{ 'CASE_STUDY_READ_MORE' | translate }}
-              <span class="case-study__link-arrow" aria-hidden="true">&rarr;</span>
+              <span>{{ 'CASE_STUDY_READ_MORE' | translate }}</span>
+              <span class="case-study__link-arrow case-study__link-arrow--tertiary" aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </article>
