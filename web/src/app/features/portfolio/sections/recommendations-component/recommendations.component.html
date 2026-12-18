@@ -13,7 +13,7 @@
                 <img class="recommendations__avatar" [src]="testimonial.avatar" loading="lazy" width="200" height="200" decoding="async" [alt]="testimonial.name" />
               </div>
 
-              <small class="recommendations__lang">
+              <small class="recommendations__lang recommendations__lang--tertiary">
                 <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
                 <span>{{ testimonial.location }} · {{ testimonial.lang }}</span>
               </small>
@@ -39,7 +39,7 @@
           </div>
 
           <small class="recommendations__footer">
-            <svg class="recommendations__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <svg class="recommendations__clock recommendations__clock--tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span class="recommendations__duration">
