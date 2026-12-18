@@ -248,8 +248,8 @@
     align-self: flex-start;
     padding: 0.45rem 0.85rem;
     border-radius: var(--radius-full);
-    background: rgba(229, 184, 75, 0.1);
-    border: 1px solid rgba(229, 184, 75, 0.28);
+    background: var(--tertiary-color-rgba);
+    border: 1px solid var(--border-color-tertiary);
   }
 
   &__availability-dot {
@@ -257,14 +257,14 @@
     height: 0.5rem;
     border-radius: 50%;
     flex-shrink: 0;
-    background: var(--accent-color);
+    background: var(--terciary-color);
     animation: contactPulse 2s ease-in-out infinite;
   }
 
   &__availability-icon {
     display: inline-flex;
     align-items: center;
-    color: var(--accent-color);
+    color: var(--terciary-color);
     font-size: 0.75rem;
   }
 
@@ -279,7 +279,7 @@
 
   &__availability-highlight {
     font-weight: var(--font-weight-bold);
-    color: var(--accent-color);
+    color: var(--terciary-color);
   }
 
   &__availability-description {

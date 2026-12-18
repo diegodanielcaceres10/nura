@@ -306,7 +306,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent-color);
+      background: var(--terciary-color);
+      box-shadow: 0 0 8px rgba(94, 194, 152, 0.45);
       flex-shrink: 0;
     }
 

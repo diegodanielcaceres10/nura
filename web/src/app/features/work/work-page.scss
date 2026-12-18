@@ -557,7 +557,7 @@
 
       li {
         background: rgba(24, 24, 28, 0.92);
-        border-color: rgba(243, 211, 122, 0.18);
+        border-color: var(--border-color-tertiary);
 
         &::before {
           background: var(--terciary-color);

@@ -45,7 +45,9 @@
       border: 1px solid var(--border-color-deep);
 
       &[data-status='IN_PROGRESS'] {
-        color: var(--white-color);
+        background: var(--tertiary-color-rgba);
+        border-color: var(--border-color-tertiary);
+        color: var(--terciary-color);
       }
 
       &[data-status='ARCHIVED'] {

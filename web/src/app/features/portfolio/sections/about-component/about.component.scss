@@ -240,9 +240,9 @@
     &--native {
       padding: 0.15rem 0.5rem;
       border-radius: 0.375rem;
-      background: rgba(229, 184, 75, 0.1);
-      border: 1px solid rgba(229, 184, 75, 0.28);
-      color: var(--accent-color);
+      background: var(--tertiary-color-rgba);
+      border: 1px solid var(--border-color-tertiary);
+      color: var(--terciary-color);
     }
   }
 

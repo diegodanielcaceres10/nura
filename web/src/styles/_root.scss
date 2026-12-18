@@ -14,6 +14,7 @@
 
   --primary-color-rgba: #{ds.$primary-color-rgba};
   --secondary-color-rgba: #{ds.$secondary-color-rgba};
+  --tertiary-color-rgba: #{ds.$tertiary-color-rgba};
 
   --primary-color-light: #{ds.$primary-color-light};
 
@@ -43,6 +44,7 @@
   --border-color-subtle: #{ds.$border-color-subtle};
   --border-color-accent: #{ds.$border-color-accent};
   --border-color-hud: #{ds.$border-color-hud};
+  --border-color-tertiary: #{ds.$border-color-tertiary};
   --border-color-deep: #{ds.$border-color-deep};
 
   // Gradients & effects

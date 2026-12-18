@@ -2,13 +2,14 @@ $primary-color: #e5b84b;
 $primary-bright: #f3d37a;
 $primary-soft: #c99a2e;
 $secondary-color: #f4f4f5;
-$terciary-color: #e7cf8a;
+$terciary-color: #5ec298;
 $accent-color: #e5b84b;
 $alternative-color: #3f3f46;
 $light-color: #e4e4e7;
 
 $primary-color-rgba: rgba(229, 184, 75, 0.1);
 $secondary-color-rgba: rgba(244, 244, 245, 0.08);
+$tertiary-color-rgba: rgba(94, 194, 152, 0.12);
 
 $primary-color-light: #3f3f46;
 
@@ -31,6 +32,7 @@ $border-color: rgba(255, 255, 255, 0.08);
 $border-color-subtle: rgba(255, 255, 255, 0.06);
 $border-color-accent: rgba(229, 184, 75, 0.36);
 $border-color-hud: rgba(229, 184, 75, 0.18);
+$border-color-tertiary: rgba(94, 194, 152, 0.3);
 $border-color-deep: #27272a;
 
 $gradient-primary: linear-gradient(90deg, #e5b84b 0%, #f3d37a 55%, #fafafa 100%);

@@ -371,11 +371,11 @@
     }
 
     &[data-section='learnings'] {
-      border-color: rgba(243, 211, 122, 0.28);
+      border-color: var(--border-color-tertiary);
 
       .case-page__section-index {
         color: var(--terciary-color);
-        background: rgba(229, 184, 75, 0.12);
+        background: var(--tertiary-color-rgba);
       }
     }
   }
