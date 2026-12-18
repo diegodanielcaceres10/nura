@@ -26,7 +26,7 @@
     <!-- Subsección B: Proyectos y repositorios -->
     <section class="projects__subgroup projects__subgroup--repos" aria-labelledby="repositories-heading">
       <header class="projects__subgroup-header" appScrollReveal>
-        <div class="projects__subgroup-badge projects__subgroup-badge--code" aria-hidden="true">
+        <div class="projects__subgroup-badge projects__subgroup-badge--code projects__subgroup-badge--tertiary" aria-hidden="true">
           <span class="projects__subgroup-dot"></span>
           <span>{{ 'REPOSITORIES_SECTION_EYEBROW' | translate }}</span>
         </div>
@@ -74,7 +74,7 @@
               </div>
 
               <div class="projects__links">
-                <button type="button" class="projects__action projects__action--more" (click)="navigateToProject(project)" (keydown.enter)="navigateToProject(project)" (keydown.space)="navigateToProject(project)">
+                <button type="button" class="projects__action projects__action--more projects__action--tertiary" (click)="navigateToProject(project)" (keydown.enter)="navigateToProject(project)" (keydown.space)="navigateToProject(project)">
                   <span>{{ 'AI_ASSISTED_ACTION_VIEW_MORE' | translate }}</span>
                   <span class="projects__action-arrow" aria-hidden="true">&rarr;</span>
                 </button>

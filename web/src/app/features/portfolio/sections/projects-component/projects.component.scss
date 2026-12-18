@@ -45,6 +45,16 @@
       background: rgba(229, 184, 75, 0.08);
       border: 1px solid rgba(229, 184, 75, 0.28);
       color: var(--accent-color);
+
+      &--tertiary {
+        background: var(--tertiary-color-rgba);
+        border-color: var(--border-color-tertiary);
+        color: var(--terciary-color);
+
+        .projects__subgroup-dot {
+          background: var(--terciary-color);
+        }
+      }
     }
 
     &-dot {
@@ -311,6 +321,14 @@
         color: var(--primary-bright);
         text-decoration: underline;
         text-underline-offset: 4px;
+      }
+    }
+
+    &--tertiary {
+      color: var(--terciary-color);
+
+      &:hover {
+        color: var(--terciary-color);
       }
     }
 
