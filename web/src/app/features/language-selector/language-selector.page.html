@@ -3,17 +3,23 @@
     <app-loading-page class="language__loading-view" />
   } @else {
     <span class="language__wave language__wave--left" aria-hidden="true"></span>
-    <span class="language__wave language__wave--right" aria-hidden="true"></span>
+    <span class="language__wave language__wave--right language__wave--tertiary" aria-hidden="true"></span>
 
     <div class="language__container">
       <div class="language__logo">
         <img src="favicon-32x32.png" alt="Nura Logo" width="32" height="32" fetchpriority="high" decoding="async" />
-        <span>Nura • Portfolio</span>
+        <span>Nura <span class="language__logo-dot language__logo-dot--tertiary" aria-hidden="true">&bull;</span> Portfolio</span>
       </div>
 
       <h1 class="language__profile">
         <span class="language__profile-name">Diego Daniel Caceres</span>
-        <small class="language__profile-subtitle">Senior Frontend Engineer | Angular Architecture | B2B Product Modernization</small>
+        <small class="language__profile-subtitle">
+          <span>Senior Frontend Engineer</span>
+          <span class="language__subtitle-sep language__subtitle-sep--tertiary" aria-hidden="true">|</span>
+          <span>Angular Architecture</span>
+          <span class="language__subtitle-sep language__subtitle-sep--tertiary" aria-hidden="true">|</span>
+          <span>B2B Product Modernization</span>
+        </small>
       </h1>
 
       <h1 class="language__title">Choose your language · Selecciona tu idioma · Escolha seu idioma · Scegli la tua lingua · Wähle deine Sprache · Choisissez votre langue · Kies je taal · Wybierz język</h1>
@@ -34,7 +40,7 @@
             <div class="language__channel-text">
               <i [class]="channel.icon"></i>
               <span class="language__channel-label">{{ channel.label }}</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square language__channel-arrow language__channel-arrow--tertiary" aria-hidden="true"></i>
             </div>
           </a>
         }

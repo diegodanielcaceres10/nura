@@ -74,6 +74,11 @@
       transform: rotate(18deg);
     }
 
+    &--tertiary {
+      color: var(--terciary-color);
+      opacity: 0.42;
+    }
+
     @include ds.md {
       display: none;
     }
@@ -109,12 +114,19 @@
 
     &-subtitle {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem 0.6rem;
       font-size: var(--font-size-xl);
       font-weight: var(--font-weight-regular);
       color: var(--text-primary);
       line-height: 1.4;
     }
+  }
+
+  &__subtitle-sep--tertiary {
+    color: var(--terciary-color);
   }
 
   &__logo {
@@ -128,6 +140,10 @@
 
     & span {
       font-size: var(--font-size-lg);
+    }
+
+    &-dot--tertiary {
+      color: var(--terciary-color);
     }
   }
 
@@ -235,6 +251,16 @@
       font-size: var(--font-size-md);
       color: var(--primary-color);
     }
+
+    & i.language__channel-arrow--tertiary {
+      font-size: var(--font-size-xs);
+      color: var(--terciary-color);
+      transition: transform var(--transition-fast);
+    }
+  }
+
+  &__channel:hover &__channel-arrow--tertiary {
+    transform: translate(2px, -2px);
   }
 
   &__channel-label {
