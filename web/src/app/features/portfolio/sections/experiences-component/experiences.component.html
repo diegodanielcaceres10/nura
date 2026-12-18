@@ -32,7 +32,7 @@
                   <li class="experiences__stat" [class.experiences__stat--kpi]="stat.value">
                     <span class="experiences__stat-value">{{ stat.value }}</span>
                     <span class="experiences__stat-label">
-                      <i class="fa-solid fa-{{ stat.icon }} experiences__stat-icon" aria-hidden="true"></i>
+                      <i class="fa-solid fa-{{ stat.icon }} experiences__stat-icon experiences__stat-icon--tertiary" aria-hidden="true"></i>
                       {{ stat.labelKey | translate }}
                     </span>
                   </li>
@@ -51,7 +51,7 @@
                   {{ descriptionKey | translate }}
                   @let caseLink = entry.caseLinks?.[descriptionKey];
                   @if (caseLink) {
-                    <a class="experiences__case-link" [routerLink]="['/', locale, 'case-studies', caseLink.slug]" [attr.aria-label]="('CASE_STUDY_READ_MORE' | translate) + ': ' + (caseLink.titleKey | translate)">
+                    <a class="experiences__case-link experiences__case-link--tertiary" [routerLink]="['/', locale, 'case-studies', caseLink.slug]" [attr.aria-label]="('CASE_STUDY_READ_MORE' | translate) + ': ' + (caseLink.titleKey | translate)">
                       {{ 'CASE_STUDY_READ_MORE' | translate }}
                       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>

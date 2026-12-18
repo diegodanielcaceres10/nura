@@ -206,6 +206,10 @@
     &-icon {
       font-size: 0.7rem;
       color: var(--accent-color);
+
+      &--tertiary {
+        color: var(--terciary-color);
+      }
     }
   }
 
@@ -262,6 +266,10 @@
     text-decoration: none;
     text-underline-offset: 4px;
     white-space: nowrap;
+
+    &--tertiary {
+      color: var(--terciary-color);
+    }
 
     i {
       font-size: 0.7em;
