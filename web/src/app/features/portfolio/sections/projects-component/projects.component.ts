@@ -32,13 +32,11 @@ export class ProjectsComponent {
   private readonly localeService = inject(LocaleService);
   private readonly projectsService = inject(ProjectsService);
 
+  private readonly allProjects = this.projectsService.getAll();
+  private readonly repositoryProjects = this.allProjects.filter((project) => !project.isAiAssisted);
+  protected readonly aiAssistedProjects = this.allProjects.filter((project) => project.isAiAssisted);
 
-
-
-  private readonly projects = this.projectsService.getAll();
-  protected readonly aiAssistedProjects = this.projectsService.getAiAssisted?.() ?? this.projects.filter((p) => p.isAiAssisted);
-
-  protected readonly projectFilters: ProjectFilter[] = [{ label: 'Todos', value: ALL_FILTER }, ...this.buildTechFilters(this.projects)];
+  protected readonly projectFilters: ProjectFilter[] = [{ label: 'Todos', value: ALL_FILTER }, ...this.buildTechFilters(this.repositoryProjects)];
 
   protected readonly activeFilter = signal<string>(ALL_FILTER);
 
@@ -46,10 +44,10 @@ export class ProjectsComponent {
     const activeFilter = this.activeFilter();
 
     if (activeFilter === ALL_FILTER) {
-      return this.projects;
+      return this.repositoryProjects;
     }
 
-    return this.projects.filter((project) => this.matchesProjectFilter(project, activeFilter));
+    return this.repositoryProjects.filter((project) => this.matchesProjectFilter(project, activeFilter));
   });
 
   protected setActiveFilter(filter: string): void {
