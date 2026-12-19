@@ -58,6 +58,21 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
+## Development environment (Render)
+
+Render hosts the development site from the `dev` branch, as defined in `.render/render.yaml`. Production stays on GitHub Pages.
+
+- **Deploy:** the **Web Deploy Render** workflow runs on every push to `dev` that changes `web/` or `.render/`. It runs lint, tests and the build, and only then asks Render to publish that commit. Render's own auto-deploy is turned off.
+- **Build:** the Angular `development` configuration: unoptimized, with source maps and published at the site root. The site sends `X-Robots-Tag: noindex`.
+- **Result:** the workflow only confirms that Render received the request. Check the deploy itself in the Render dashboard.
+
+One-time setup:
+
+1. Create the `dev` branch and push it.
+2. In Render, choose **New** > **Blueprint**, connect this repository, select the `dev` branch and set **Blueprint Path** to `.render/render.yaml`.
+3. In the new service, open **Settings** > **Deploy Hook** and copy the URL.
+4. In GitHub, open **Settings** > **Environments**, create `development` and add the secret `RENDER_LANDING_DEPLOY_HOOK_URL` with that URL.
+
 ## Roll back a GitHub Pages deployment
 
 GitHub Pages is deployed from `main`. To restore a previously deployed version, create a rollback pull request that reverts the commit or commits responsible for the regression. Do not force-push or manually redeploy an older commit: the manual deployment workflow only accepts `main` and builds the current contents of that branch.

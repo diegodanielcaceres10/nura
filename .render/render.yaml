@@ -1,0 +1,24 @@
+# Render Blueprint: non-production environment only. Production stays on
+# GitHub Pages (see .github/workflows/web_deploy_github_pages.yml).
+services:
+  - type: web
+    name: nura-dev
+    runtime: static
+    branch: dev
+    # Paths below are relative to rootDir.
+    rootDir: web
+    buildCommand: npm ci --include=dev && npm run build -- --configuration development
+    staticPublishPath: dist/web/browser
+    # Deploys are triggered by .github/workflows/web_deploy_render.yml.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # The build does not run end-to-end tests.
+      - key: CYPRESS_INSTALL_BINARY
+        value: "0"
+    headers:
+      # Keeps the test site out of search results.
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
