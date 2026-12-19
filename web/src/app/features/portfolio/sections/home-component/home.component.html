@@ -19,7 +19,11 @@
           </small>
         </h1>
 
-        <p class="home__description">{{ 'HOME_DESCRIPTION' | translate }}</p>
+        <div class="home__description">
+          @for (paragraph of descriptionParagraphs; track $index) {
+            <p class="home__description-paragraph">{{ paragraph }}</p>
+          }
+        </div>
       </div>
 
       <div class="home__actions">

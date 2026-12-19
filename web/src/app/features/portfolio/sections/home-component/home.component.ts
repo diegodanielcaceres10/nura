@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MESSAGES } from '../../../../core/i18n/messages';
 import { LocaleService } from '../../../../core/services/locale/locale.service';
+import { splitParagraphs } from '../../../../core/services/translate/split-paragraphs';
 import { TranslateKeyPipe } from '../../../../core/services/translate/translate-key.pipe';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal/scroll-reveal.directive';
 
@@ -66,6 +68,8 @@ function toMetricView(metric: HomeMetric): HomeMetricView {
 })
 export class HomeComponent {
   private readonly localeService = inject(LocaleService);
+
+  protected readonly descriptionParagraphs: string[] = splitParagraphs(MESSAGES['HOME_DESCRIPTION'] ?? '');
 
   protected readonly metrics: HomeMetricView[] = HOME_METRICS.map(toMetricView);
 

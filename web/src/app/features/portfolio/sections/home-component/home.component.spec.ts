@@ -10,6 +10,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MESSAGES } from '../../../../core/i18n/messages';
 import { CaseStudiesService } from '../../../../core/services/case-studies/case-studies.service';
 import { LocaleService } from '../../../../core/services/locale/locale.service';
 // Static import on purpose: specs run without isolation, so importing the component under the $localize stub
@@ -175,5 +176,34 @@ describe('HomeComponent', () => {
     expect(comparison?.getAttribute('aria-hidden')).toBe('true');
     expect(text).toContain('60 min');
     expect(text).toContain('5 min');
+  });
+
+  describe('description paragraphs', () => {
+    let originalDescription: string;
+
+    beforeEach(() => {
+      originalDescription = MESSAGES['HOME_DESCRIPTION'];
+    });
+
+    afterEach(() => {
+      MESSAGES['HOME_DESCRIPTION'] = originalDescription;
+    });
+
+    it('should keep a single paragraph when the copy has no blank lines', () => {
+      const native = fixture.nativeElement as HTMLElement;
+
+      expect(native.querySelectorAll('.home__description-paragraph')).toHaveLength(1);
+    });
+
+    it('should render one paragraph for each blank-line separated block of the copy', () => {
+      MESSAGES['HOME_DESCRIPTION'] = 'First block.\n\nSecond block.\n\n  Third block.  ';
+      const multiParagraph = TestBed.createComponent(HomeComponent);
+      multiParagraph.detectChanges();
+      const native = multiParagraph.nativeElement as HTMLElement;
+      const paragraphs = Array.from(native.querySelectorAll('.home__description-paragraph'));
+
+      expect(paragraphs.map((paragraph) => paragraph.textContent?.trim())).toEqual(['First block.', 'Second block.', 'Third block.']);
+      expect(paragraphs.every((paragraph) => paragraph.tagName === 'P')).toBe(true);
+    });
   });
 });
