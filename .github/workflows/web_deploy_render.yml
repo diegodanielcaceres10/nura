@@ -3,7 +3,7 @@ name: Web Deploy Render
 on:
   push:
     branches:
-      - dev
+      - development
     paths:
       - "web/**"
       - ".render/**"
@@ -20,8 +20,8 @@ concurrency:
 jobs:
   deploy:
     name: Check and deploy
-    # The development environment only accepts the dev branch.
-    if: github.ref == 'refs/heads/dev'
+    # The development environment only accepts the development branch.
+    if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
     environment: development
     timeout-minutes: 20

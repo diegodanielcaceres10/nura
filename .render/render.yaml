@@ -4,7 +4,7 @@ services:
   - type: web
     name: nura-dev
     runtime: static
-    branch: dev
+    branch: development
     # Paths below are relative to rootDir.
     rootDir: web
     buildCommand: npm ci --include=dev && npm run build -- --configuration development
