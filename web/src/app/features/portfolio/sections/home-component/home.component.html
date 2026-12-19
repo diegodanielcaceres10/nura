@@ -1,7 +1,7 @@
 <section class="home">
   <div class="home__container">
     <!-- Bento Primary Left: Typography, Bio & CTAs -->
-    <section class="home__content glass-hud">
+    <section class="home__content">
       <div class="home__content-glow" aria-hidden="true"></div>
 
       <div>
@@ -10,12 +10,12 @@
             Diego Daniel <br class="home__title-break" />
             <span class="home__title-accent">Caceres</span>
           </span>
-          <small class="home__title-subtitle">
-            <span>Senior Frontend Engineer</span>
-            <span class="home__title-dot home__title-dot--tertiary" aria-hidden="true">&bull;</span>
-            <span>Angular Architecture</span>
-            <span class="home__title-dot home__title-dot--tertiary" aria-hidden="true">&bull;</span>
-            <span class="home__title-muted">B2B Product Modernization</span>
+          <small class="home__title-roles">
+            <span class="home__title-badge">Senior Frontend Engineer</span>
+            <span class="home__title-focus">
+              <span class="home__title-focus-item">Angular Architecture</span>
+              <span class="home__title-focus-item">B2B Product Modernization</span>
+            </span>
           </small>
         </h1>
 
@@ -23,11 +23,11 @@
       </div>
 
       <div class="home__actions">
-        <a class="home__cta home__cta--primary home__cta-primary" [routerLink]="['/', currentLang]" fragment="case-study">
+        <a class="home__cta home__cta--primary" [routerLink]="['/', currentLang]" fragment="case-study">
           <span>{{ 'HOME_MY_WORK' | translate }}</span>
           <i class="fa-solid fa-arrow-right home__cta-icon" aria-hidden="true"></i>
         </a>
-        <a class="home__cta home__cta--secondary home__cta-secondary" [routerLink]="['/', currentLang]" fragment="contact">
+        <a class="home__cta home__cta--secondary" [routerLink]="['/', currentLang]" fragment="contact">
           <i class="fa-regular fa-comment-dots home__cta-icon" aria-hidden="true"></i>
           <span>{{ 'HOME_CONTACT_ME' | translate }}</span>
         </a>
@@ -35,12 +35,11 @@
     </section>
 
     <!-- Bento Primary Right: Portrait with Obsidian Vignettes -->
-    <section class="home__visual glass-card">
+    <section class="home__visual">
       <div class="home__image-frame">
         <img class="home__image" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
         <div class="home__image-overlay" aria-hidden="true"></div>
         <div class="home__image-vignette" aria-hidden="true"></div>
-        <div class="home__scanline" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -52,7 +51,7 @@
 
       <ul class="home__metrics">
         @for (metric of metrics; track metric.label; let i = $index) {
-          <li class="home__metric glass-card" [class.home__metric--link]="!!metric.caseSlug" appScrollReveal [revealDelay]="i * 80">
+          <li class="home__metric" [class.home__metric--link]="!!metric.caseSlug" [class.home__metric--featured]="!!metric.bars" appScrollReveal [revealDelay]="i * 80">
             <span class="home__metric-bar" aria-hidden="true"></span>
             <span class="home__metric-value">{{ metric.value }}</span>
             <span class="home__metric-label">
@@ -61,6 +60,22 @@
                 <i class="fa-solid fa-arrow-right home__metric-arrow" aria-hidden="true"></i>
               }
             </span>
+            @if (metric.bars; as bars) {
+              <span class="home__metric-compare" aria-hidden="true">
+                <span class="home__metric-compare-row">
+                  <span class="home__metric-compare-track">
+                    <span class="home__metric-compare-fill home__metric-compare-fill--before" [style.--bar-share]="bars.before.share"></span>
+                  </span>
+                  <span class="home__metric-compare-time">{{ bars.before.label }}</span>
+                </span>
+                <span class="home__metric-compare-row">
+                  <span class="home__metric-compare-track">
+                    <span class="home__metric-compare-fill home__metric-compare-fill--after" [style.--bar-share]="bars.after.share"></span>
+                  </span>
+                  <span class="home__metric-compare-time">{{ bars.after.label }}</span>
+                </span>
+              </span>
+            }
             @if (metric.caseSlug) {
               <a
                 class="home__metric-link"

@@ -142,4 +142,38 @@ describe('HomeComponent', () => {
     expect(cases.getBySlug('cloud-storage-migration')).toBeDefined();
     expect(cases.getBySlug('legacy-codebase-modernization')).toBeDefined();
   });
+
+  it('should feature only the deployment time metric', () => {
+    const native = fixture.nativeElement as HTMLElement;
+    const items = Array.from(native.querySelectorAll('.home__metric'));
+
+    expect(items.map((item) => item.classList.contains('home__metric--featured'))).toEqual([true, false, false, false]);
+  });
+
+  it('should draw the before and after bars only inside the featured metric', () => {
+    const native = fixture.nativeElement as HTMLElement;
+    const items = Array.from(native.querySelectorAll('.home__metric'));
+    const comparisons = Array.from(native.querySelectorAll('.home__metric-compare'));
+
+    expect(comparisons).toHaveLength(1);
+    expect(items[0]?.contains(comparisons[0] ?? null)).toBe(true);
+    expect(comparisons[0]?.querySelectorAll('.home__metric-compare-fill')).toHaveLength(2);
+  });
+
+  it('should size each bar from the comparison data, with the slower time as the full bar', () => {
+    const native = fixture.nativeElement as HTMLElement;
+    const fills = Array.from(native.querySelectorAll<HTMLElement>('.home__metric-compare-fill'));
+
+    expect(fills.map((fill) => fill.style.getPropertyValue('--bar-share'))).toEqual(['100%', '8.33%']);
+  });
+
+  it('should label the bars with the measured times and keep them out of the accessibility tree', () => {
+    const native = fixture.nativeElement as HTMLElement;
+    const comparison = native.querySelector('.home__metric-compare');
+    const text = comparison?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+    expect(comparison?.getAttribute('aria-hidden')).toBe('true');
+    expect(text).toContain('60 min');
+    expect(text).toContain('5 min');
+  });
 });

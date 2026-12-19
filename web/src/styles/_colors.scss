@@ -40,3 +40,11 @@ $gradient-secondary: linear-gradient(135deg, #f3d37a 0%, #c99a2e 100%);
 
 $shadow-brand: 0 20px 50px -15px rgba(0, 0, 0, 0.78);
 $shadow-glow: 0 0 24px -4px rgba(229, 184, 75, 0.24);
+
+// Atmosphere and elevation: alpha variants of the brand palette
+$glow-primary: rgba(229, 184, 75, 0.14);
+$glow-primary-soft: rgba(229, 184, 75, 0.07);
+$glow-tertiary: rgba(94, 194, 152, 0.1);
+$surface-glass: linear-gradient(160deg, rgba(24, 24, 28, 0.82) 0%, rgba(12, 12, 15, 0.66) 100%);
+$border-highlight: rgba(229, 184, 75, 0.55);
+$shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.5), 0 32px 64px -16px rgba(0, 0, 0, 0.6);

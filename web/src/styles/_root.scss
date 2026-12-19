@@ -46,6 +46,14 @@
   --border-color-hud: #{ds.$border-color-hud};
   --border-color-tertiary: #{ds.$border-color-tertiary};
   --border-color-deep: #{ds.$border-color-deep};
+  --border-highlight: #{ds.$border-highlight};
+
+  // Atmosphere and elevation
+  --glow-primary: #{ds.$glow-primary};
+  --glow-primary-soft: #{ds.$glow-primary-soft};
+  --glow-tertiary: #{ds.$glow-tertiary};
+  --surface-glass: #{ds.$surface-glass};
+  --shadow-elevated: #{ds.$shadow-elevated};
 
   // Gradients & effects
   --gradient-primary: #{ds.$gradient-primary};
