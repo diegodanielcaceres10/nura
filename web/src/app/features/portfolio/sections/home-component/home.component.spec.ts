@@ -4,7 +4,7 @@
  * Guarantees: the hero keeps its heading, localized CTA links and portrait image,
  * and shows the headline case-study figures without rendering the case studies themselves.
  * The CI/CD, recurring bugs, file traffic cost and codebase metrics link to their case pages without altering the metric layout.
- * The hero description leads with the CV highlights (Capacitor migration without rewriting, deployment time, recurring bugs).
+ * The hero description pitches B2B product modernization in three paragraphs, one per blank-line separated block of the copy.
  * Validates: DOM output only (headings, hrefs, alt text, metric values and labels).
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -71,16 +71,15 @@ describe('HomeComponent', () => {
     expect(text).toContain('B2B Product Modernization');
   });
 
-  it('should describe the CV highlights in the hero description', () => {
+  it('should describe the B2B modernization pitch in three paragraphs in the hero description', () => {
     const native = fixture.nativeElement as HTMLElement;
     const description = native.querySelector('.home__description')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
+    expect(native.querySelectorAll('.home__description-paragraph')).toHaveLength(3);
     expect(description).toContain('Senior Frontend Engineer with 6+ years in Angular and TypeScript');
-    expect(description).toContain('without slowing down delivery');
-    expect(description).toContain('migrated 5 apps from Cordova to Capacitor without rewriting them');
-    expect(description).toContain('from ~60 to ~5 minutes');
-    expect(description).toContain('recurring bugs by about 50%');
-    expect(description).toContain('Angular from version 11 to 21');
+    expect(description).toContain('modernizing B2B products that are already in production');
+    expect(description).toContain('slow releases, recurring bugs and technology that is no longer supported');
+    expect(description).toContain('gets trapped in its own technology');
   });
 
   it('should link the primary and secondary CTAs to the localized case-study and contact sections', () => {
@@ -190,7 +189,10 @@ describe('HomeComponent', () => {
     });
 
     it('should keep a single paragraph when the copy has no blank lines', () => {
-      const native = fixture.nativeElement as HTMLElement;
+      MESSAGES['HOME_DESCRIPTION'] = 'A single block of copy.';
+      const singleParagraph = TestBed.createComponent(HomeComponent);
+      singleParagraph.detectChanges();
+      const native = singleParagraph.nativeElement as HTMLElement;
 
       expect(native.querySelectorAll('.home__description-paragraph')).toHaveLength(1);
     });

@@ -6,7 +6,7 @@
   "MENU_ABOUT_ME": "Chi sono",
   "MENU_CONTACT": "Contatti",
   "SKIP_TO_MAIN_CONTENT": "Vai al contenuto principale",
-  "HOME_DESCRIPTION": "Sono un Senior Frontend Engineer con oltre 6 anni di esperienza in Angular e TypeScript e mi specializzo nella modernizzazione di prodotti B2B già in produzione, senza rallentare le consegne. In Cesla (~40 clienti e oltre 1.000 utenti) ho migrato 5 app da Cordova a Capacitor senza riscriverle, ho ridotto i tempi di deploy da ~60 a ~5 minuti e i bug ricorrenti di circa il 50%. Ho lavorato con Angular dalla versione 11 alla 21.",
+  "HOME_DESCRIPTION": "Sono un Senior Frontend Engineer con oltre 6 anni di esperienza in Angular e TypeScript e mi dedico alla modernizzazione di prodotti B2B già in produzione.\n\nMi inserisco in team con un prodotto che funziona e da cui dipendono dei clienti, ma il cui codice diventa sempre più difficile da modificare: consegne lente, bug che ricompaiono e tecnologia non più supportata.\n\nHo visto da vicino cosa succede quando un prodotto B2B resta intrappolato nella propria tecnologia e so come restituirgli velocità senza mettere a rischio ciò che già funziona.",
   "HOME_MY_WORK": "Vedi i miei lavori",
   "HOME_CONTACT_ME": "Contattami",
   "HOME_TECH_STACK_TITLE": "Il mio stack tecnologico",
