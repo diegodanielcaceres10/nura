@@ -155,12 +155,14 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     const native = fixture.nativeElement as HTMLElement;
     const links = Array.from(native.querySelectorAll<HTMLAnchorElement>('.projects__action[href]'));
-    const androidLink = native.querySelector<HTMLAnchorElement>('.projects__action-android');
+    const androidLinks = Array.from(native.querySelectorAll<HTMLAnchorElement>('.projects__action-android'));
 
     expect(links.length).toBeGreaterThan(0);
     expect(links.every((link) => link.target === '_blank' && link.rel === 'noopener noreferrer')).toBe(true);
     expect(links.some((link) => link.href.includes('github.com'))).toBe(true);
-    expect(androidLink?.href).toContain('app-release.apk');
+    expect(androidLinks.length).toBeGreaterThan(0);
+    expect(androidLinks.every((link) => link.href.endsWith('.apk'))).toBe(true);
+    expect(androidLinks.some((link) => link.href.includes('app-release.apk'))).toBe(true);
   });
 
   it('should apply the filter when a filter button is clicked', () => {

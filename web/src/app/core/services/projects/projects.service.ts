@@ -39,8 +39,9 @@ export class ProjectsService {
       galleryLandscape: ['assets/projects/luma/landscape-login.webp', 'assets/projects/luma/landscape-home.webp', 'assets/projects/luma/landscape-accounts.webp', 'assets/projects/luma/landscape-categories.webp', 'assets/projects/luma/landscape-charts.webp', 'assets/projects/luma/landscape-comparison.webp'],
       links: {
         repo: 'https://github.com/diegodanielcaceres10/luma',
-        demo: 'https://luma-e16.pages.dev',
+        demo: 'https://development.luma-e16.pages.dev/',
         landing: 'https://diegodanielcaceres10.github.io/luma/',
+        androidAPK: 'https://github.com/diegodanielcaceres10/luma/releases/download/v4.1.0-dev.8/luma-dev.apk',
       },
       cardTheme: {
         accent: '#34d399',
