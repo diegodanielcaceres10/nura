@@ -7,7 +7,7 @@
       <div class="work__glow work__glow--bottom" aria-hidden="true"></div>
 
       <div class="work__topbar">
-        <button class="work__back" type="button" (click)="goBack()">
+        <button class="work__back" data-cy="work-back" type="button" (click)="goBack()">
           <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
           <span>{{ 'WORK_BACK' | translate }}</span>
         </button>
@@ -21,7 +21,7 @@
       </div>
 
       @if (notFound()) {
-        <div class="work__not-found glass-card">
+        <div class="work__not-found glass-card" data-cy="work-not-found">
           <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           <p>{{ 'WORK_NOT_FOUND' | translate }}</p>
         </div>
@@ -45,7 +45,7 @@
               }
 
               @if (p.isAiAssisted) {
-                <span class="work__ai-badge">
+                <span class="work__ai-badge" data-cy="work-ai-badge">
                   <span class="work__ai-badge-dot" aria-hidden="true"></span>
                   <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                   <span>{{ 'AI_ASSISTED_BADGE' | translate }}</span>
@@ -57,7 +57,7 @@
               @if (p.links) {
                 <div class="work__actions">
                   @if (p.links.repo) {
-                    <a class="work__action" [href]="p.links!.repo | safeUrl" target="_blank" rel="noopener noreferrer">
+                    <a class="work__action" data-cy="work-action-repo" [href]="p.links!.repo | safeUrl" target="_blank" rel="noopener noreferrer">
                       <span class="work__action-label">
                         <i class="fa-brands fa-github" aria-hidden="true"></i>
                         <span>Repo</span>
@@ -66,7 +66,7 @@
                     </a>
                   }
                   @if (p.links.demo) {
-                    <a class="work__action work__action--demo" [href]="p.links!.demo | safeUrl" target="_blank" rel="noopener noreferrer">
+                    <a class="work__action work__action--demo" data-cy="work-action-demo" [href]="p.links!.demo | safeUrl" target="_blank" rel="noopener noreferrer">
                       <span class="work__action-label">
                         <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
                         <span>Demo</span>
@@ -75,7 +75,7 @@
                     </a>
                   }
                   @if (p.links.landing) {
-                    <a class="work__action" [href]="p.links!.landing | safeUrl" target="_blank" rel="noopener noreferrer">
+                    <a class="work__action" data-cy="work-action-landing" [href]="p.links!.landing | safeUrl" target="_blank" rel="noopener noreferrer">
                       <span class="work__action-label">
                         <i class="fa-solid fa-globe" aria-hidden="true"></i>
                         <span>Landing</span>
@@ -84,7 +84,7 @@
                     </a>
                   }
                   @if (p.links.npm) {
-                    <a class="work__action" [href]="p.links!.npm | safeUrl" target="_blank" rel="noopener noreferrer">
+                    <a class="work__action" data-cy="work-action-npm" [href]="p.links!.npm | safeUrl" target="_blank" rel="noopener noreferrer">
                       <span class="work__action-label">
                         <i class="fa-brands fa-npm" aria-hidden="true"></i>
                         <span>npm</span>
@@ -93,7 +93,7 @@
                     </a>
                   }
                   @if (p.links.androidAPK) {
-                    <a class="work__action work__action--android" [href]="p.links!.androidAPK | safeUrl" target="_blank" rel="noopener noreferrer">
+                    <a class="work__action work__action--android" data-cy="work-action-android" [href]="p.links!.androidAPK | safeUrl" target="_blank" rel="noopener noreferrer">
                       <span class="work__action-label">
                         <i class="fa-brands fa-android" aria-hidden="true"></i>
                         <span>Android APK</span>
@@ -117,10 +117,10 @@
 
                 @if (hasTabs) {
                   <div class="work__tabs" role="tablist" [attr.aria-label]="'PROJECTS_MODAL_GALLERY' | translate">
-                    <button type="button" role="tab" id="work-gallery-tab-portrait" class="work__tab" [class.work__tab--active]="galleryTab() === 'portrait'" [attr.aria-selected]="galleryTab() === 'portrait'" [attr.tabindex]="galleryTab() === 'portrait' ? 0 : -1" aria-controls="work-gallery-panel" (click)="selectGalleryTab('portrait')" (keydown)="onGalleryTabKeydown($event)">
+                    <button type="button" role="tab" id="work-gallery-tab-portrait" class="work__tab" data-cy="work-tab-portrait" [class.work__tab--active]="galleryTab() === 'portrait'" [attr.aria-selected]="galleryTab() === 'portrait'" [attr.tabindex]="galleryTab() === 'portrait' ? 0 : -1" aria-controls="work-gallery-panel" (click)="selectGalleryTab('portrait')" (keydown)="onGalleryTabKeydown($event)">
                       {{ 'PROJECTS_MODAL_GALLERY_PORTRAIT' | translate }}
                     </button>
-                    <button type="button" role="tab" id="work-gallery-tab-landscape" class="work__tab" [class.work__tab--active]="galleryTab() === 'landscape'" [attr.aria-selected]="galleryTab() === 'landscape'" [attr.tabindex]="galleryTab() === 'landscape' ? 0 : -1" aria-controls="work-gallery-panel" (click)="selectGalleryTab('landscape')" (keydown)="onGalleryTabKeydown($event)">
+                    <button type="button" role="tab" id="work-gallery-tab-landscape" class="work__tab" data-cy="work-tab-landscape" [class.work__tab--active]="galleryTab() === 'landscape'" [attr.aria-selected]="galleryTab() === 'landscape'" [attr.tabindex]="galleryTab() === 'landscape' ? 0 : -1" aria-controls="work-gallery-panel" (click)="selectGalleryTab('landscape')" (keydown)="onGalleryTabKeydown($event)">
                       {{ 'PROJECTS_MODAL_GALLERY_LANDSCAPE' | translate }}
                     </button>
                   </div>
@@ -128,7 +128,7 @@
 
                 <div id="work-gallery-panel" class="work__gallery-panel" [attr.role]="hasTabs ? 'tabpanel' : null" [attr.aria-labelledby]="hasTabs ? 'work-gallery-tab-' + galleryTab() : null" [attr.tabindex]="hasTabs ? 0 : null">
                   @if (showPortrait) {
-                    <div class="work__gallery">
+                    <div class="work__gallery" data-cy="work-gallery-portrait">
                       @for (img of p.galleryPortrait; track img) {
                         <div class="work__photo">
                           <img [src]="img" loading="lazy" width="400" height="300" decoding="async" [alt]="p.title" />
@@ -137,7 +137,7 @@
                     </div>
                   }
                   @if (showLandscape) {
-                    <div class="work__gallery work__gallery--landscape">
+                    <div class="work__gallery work__gallery--landscape" data-cy="work-gallery-landscape">
                       @for (img of p.galleryLandscape; track img) {
                         <div class="work__photo work__photo--landscape">
                           <img [src]="img" loading="lazy" width="1280" height="740" decoding="async" [alt]="p.title" />

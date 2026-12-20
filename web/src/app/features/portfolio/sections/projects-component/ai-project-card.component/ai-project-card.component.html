@@ -1,5 +1,6 @@
 <article
   class="ai-project-card glass-card"
+  data-cy="ai-project-card"
   [attr.data-project-id]="product().id"
   (click)="navigateToWork()"
   role="button"
@@ -56,6 +57,7 @@
     <div class="ai-project-card__actions">
       <button
         class="ai-project-card__action ai-project-card__action--more"
+        data-cy="ai-card-more"
         type="button"
         (click)="navigateToWork(); $event.stopPropagation()"
         (keydown.enter)="navigateToWork(); $event.stopPropagation()"
