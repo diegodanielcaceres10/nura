@@ -146,7 +146,8 @@ describe('CaseStudyPage', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
     root(fixture).querySelector<HTMLButtonElement>('.case-page__back')?.click();
+    root(fixture).querySelector<HTMLButtonElement>('.case-page__bottom-back')?.click();
 
-    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledTimes(2);
   });
 });

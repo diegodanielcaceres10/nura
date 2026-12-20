@@ -1,16 +1,16 @@
 /**
  * HomeComponent spec.
  *
- * Guarantees: the hero keeps its heading, localized CTA links, images and tech badges,
+ * Guarantees: the hero keeps its heading, localized CTA links and portrait image,
  * and shows the headline case-study figures without rendering the case studies themselves.
  * The CI/CD, recurring bugs, file traffic cost and codebase metrics link to their case pages without altering the metric layout.
- * The hero description leads with the CV highlights (Capacitor migration without rewriting, deployment time, recurring bugs),
- * and the skills section lists the CV skills (NgRx, Standalone Components, BEM, Clean Code, SOLID) in their categories.
- * Validates: DOM output only (headings, hrefs, alt texts, metric values and labels).
+ * The hero description pitches B2B product modernization in three paragraphs, one per blank-line separated block of the copy.
+ * Validates: DOM output only (headings, hrefs, alt text, metric values and labels).
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MESSAGES } from '../../../../core/i18n/messages';
 import { CaseStudiesService } from '../../../../core/services/case-studies/case-studies.service';
 import { LocaleService } from '../../../../core/services/locale/locale.service';
 // Static import on purpose: specs run without isolation, so importing the component under the $localize stub
@@ -50,7 +50,7 @@ describe('HomeComponent', () => {
   it('should render the main content', () => {
     const native = fixture.nativeElement as HTMLElement;
 
-    expect(native.querySelector('.home__title-name')?.textContent).toContain('Diego Daniel Caceres');
+    expect(native.querySelector('.home__title-name')?.textContent?.replace(/\s+/g, ' ').trim()).toContain('Diego Daniel Caceres');
   });
 
   it('should not render the case studies, they belong to the portfolio page', () => {
@@ -62,23 +62,24 @@ describe('HomeComponent', () => {
   it('should render one level-one heading with the professional role', () => {
     const native = fixture.nativeElement as HTMLElement;
     const heading = native.querySelector('h1.home__title');
+    const text = heading?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
     expect(heading).not.toBeNull();
-    expect(heading?.textContent).toContain('Diego Daniel Caceres');
-    expect(heading?.textContent).toContain('Senior Frontend Engineer');
-    expect(heading?.textContent).toContain('Angular Architecture');
+    expect(text).toContain('Diego Daniel Caceres');
+    expect(text).toContain('Senior Frontend Engineer');
+    expect(text).toContain('Angular Architecture');
+    expect(text).toContain('B2B Product Modernization');
   });
 
-  it('should describe the CV highlights in the hero description', () => {
+  it('should describe the B2B modernization pitch in three paragraphs in the hero description', () => {
     const native = fixture.nativeElement as HTMLElement;
     const description = native.querySelector('.home__description')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
+    expect(native.querySelectorAll('.home__description-paragraph')).toHaveLength(3);
     expect(description).toContain('Senior Frontend Engineer with 6+ years in Angular and TypeScript');
-    expect(description).toContain('without slowing down delivery');
-    expect(description).toContain('migrated 5 apps from Cordova to Capacitor without rewriting them');
-    expect(description).toContain('from ~60 to ~5 minutes');
-    expect(description).toContain('recurring bugs by about 50%');
-    expect(description).toContain('Angular from version 11 to 21');
+    expect(description).toContain('modernizing B2B products that are already in production');
+    expect(description).toContain('slow releases, recurring bugs and technology that is no longer supported');
+    expect(description).toContain('gets trapped in its own technology');
   });
 
   it('should link the primary and secondary CTAs to the localized case-study and contact sections', () => {
@@ -91,13 +92,14 @@ describe('HomeComponent', () => {
     expect(secondaryCta?.getAttribute('href')).toBe('/en#contact');
   });
 
-  it('should render the profile and signature images with meaningful alternative text', () => {
+  it('should render the profile image without signature or floating tech badges', () => {
     const native = fixture.nativeElement as HTMLElement;
     const profileImage = native.querySelector<HTMLImageElement>('.home__image');
-    const signatureImage = native.querySelector<HTMLImageElement>('.home__signature img');
 
     expect(profileImage?.getAttribute('alt')).toBe('Diego Daniel Caceres Photo');
-    expect(signatureImage?.getAttribute('alt')).toBe('Diego Daniel Caceres Logo');
+    expect(native.querySelector('.home__signature')).toBeNull();
+    expect(native.querySelectorAll('.home__tech-badge')).toHaveLength(0);
+    expect(native.querySelector('.home__skills-section')).toBeNull();
   });
 
   it('should render the headline metrics with their value and label', () => {
@@ -141,42 +143,69 @@ describe('HomeComponent', () => {
     expect(cases.getBySlug('legacy-codebase-modernization')).toBeDefined();
   });
 
-  it('should render the technology badges with their accessible names', () => {
+  it('should feature only the deployment time metric', () => {
     const native = fixture.nativeElement as HTMLElement;
-    const badges = Array.from(native.querySelectorAll<HTMLImageElement>('.home__tech-badge-icon'));
+    const items = Array.from(native.querySelectorAll('.home__metric'));
 
-    expect(badges.map((badge) => badge.alt)).toEqual(['Angular', 'Ionic', 'Typescript', 'Cloud']);
+    expect(items.map((item) => item.classList.contains('home__metric--featured'))).toEqual([true, false, false, false]);
   });
 
-  it('should render the technical skills section with eyebrow, title, and all categories', () => {
+  it('should draw the before and after bars only inside the featured metric', () => {
     const native = fixture.nativeElement as HTMLElement;
-    const title = native.querySelector('h2.home__skills-title');
-    const eyebrow = native.querySelector('.home__skills-eyebrow');
-    const categories = native.querySelectorAll('.home__skill-card');
-    const categoryTitles = Array.from(native.querySelectorAll('.home__skill-card-title')).map((el) => el.textContent?.trim());
-    const chips = Array.from(native.querySelectorAll('.home__skill-chip')).map((chip) => chip.textContent?.trim());
+    const items = Array.from(native.querySelectorAll('.home__metric'));
+    const comparisons = Array.from(native.querySelectorAll('.home__metric-compare'));
 
-    expect(title).not.toBeNull();
-    expect(eyebrow).not.toBeNull();
-    expect(categories).toHaveLength(8);
-    expect(categoryTitles).toHaveLength(8);
-    expect(chips).toContain('Angular');
-    expect(chips).toContain('Ionic');
-    expect(chips).toContain('Vitest');
-    expect(chips).toContain('Microfrontends');
-    expect(chips).toContain('Node.js');
-    expect(chips).toContain('Git');
-    expect(chips).toContain('Claude Code');
-    expect(chips).toContain('Scrum');
+    expect(comparisons).toHaveLength(1);
+    expect(items[0]?.contains(comparisons[0] ?? null)).toBe(true);
+    expect(comparisons[0]?.querySelectorAll('.home__metric-compare-fill')).toHaveLength(2);
   });
 
-  it('should list the CV skills in their categories', () => {
+  it('should size each bar from the comparison data, with the slower time as the full bar', () => {
     const native = fixture.nativeElement as HTMLElement;
-    const chipsByCategory = new Map(
-      Array.from(native.querySelectorAll('.home__skill-card')).map((card) => [card.querySelector('.home__skill-card-title')?.textContent?.trim() ?? '', Array.from(card.querySelectorAll('.home__skill-chip')).map((chip) => chip.textContent?.trim())]),
-    );
+    const fills = Array.from(native.querySelectorAll<HTMLElement>('.home__metric-compare-fill'));
 
-    expect(chipsByCategory.get('Frontend Engineering')).toEqual(expect.arrayContaining(['NgRx', 'Standalone Components', 'BEM']));
-    expect(chipsByCategory.get('Architecture')).toEqual(expect.arrayContaining(['Microfrontends', 'Clean Code', 'SOLID']));
+    expect(fills.map((fill) => fill.style.getPropertyValue('--bar-share'))).toEqual(['100%', '8.33%']);
+  });
+
+  it('should label the bars with the measured times and keep them out of the accessibility tree', () => {
+    const native = fixture.nativeElement as HTMLElement;
+    const comparison = native.querySelector('.home__metric-compare');
+    const text = comparison?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+    expect(comparison?.getAttribute('aria-hidden')).toBe('true');
+    expect(text).toContain('60 min');
+    expect(text).toContain('5 min');
+  });
+
+  describe('description paragraphs', () => {
+    let originalDescription: string;
+
+    beforeEach(() => {
+      originalDescription = MESSAGES['HOME_DESCRIPTION'];
+    });
+
+    afterEach(() => {
+      MESSAGES['HOME_DESCRIPTION'] = originalDescription;
+    });
+
+    it('should keep a single paragraph when the copy has no blank lines', () => {
+      MESSAGES['HOME_DESCRIPTION'] = 'A single block of copy.';
+      const singleParagraph = TestBed.createComponent(HomeComponent);
+      singleParagraph.detectChanges();
+      const native = singleParagraph.nativeElement as HTMLElement;
+
+      expect(native.querySelectorAll('.home__description-paragraph')).toHaveLength(1);
+    });
+
+    it('should render one paragraph for each blank-line separated block of the copy', () => {
+      MESSAGES['HOME_DESCRIPTION'] = 'First block.\n\nSecond block.\n\n  Third block.  ';
+      const multiParagraph = TestBed.createComponent(HomeComponent);
+      multiParagraph.detectChanges();
+      const native = multiParagraph.nativeElement as HTMLElement;
+      const paragraphs = Array.from(native.querySelectorAll('.home__description-paragraph'));
+
+      expect(paragraphs.map((paragraph) => paragraph.textContent?.trim())).toEqual(['First block.', 'Second block.', 'Third block.']);
+      expect(paragraphs.every((paragraph) => paragraph.tagName === 'P')).toBe(true);
+    });
   });
 });

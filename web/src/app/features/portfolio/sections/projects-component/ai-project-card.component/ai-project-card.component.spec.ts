@@ -97,19 +97,13 @@ describe('AiProjectCardComponent', () => {
     expect(fallbackLogo?.src).toContain('assets/projects/luma/logo.png');
   });
 
-  it('should navigate to work page when card is clicked or triggered by keyboard', () => {
-    const router = TestBed.inject(Router);
-    const native = fixture.nativeElement as HTMLElement;
-    const card = native.querySelector<HTMLElement>('.ai-project-card');
+  it('should not expose the card itself as an interactive control', () => {
+    const card = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.ai-project-card');
 
-    card?.click();
-    expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
-
-    card?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
-
-    card?.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
-    expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
+    expect(card?.getAttribute('role')).toBeNull();
+    expect(card?.hasAttribute('tabindex')).toBe(false);
+    expect(card?.hasAttribute('aria-label')).toBe(false);
+    expect(card?.querySelector('[role="button"]')).toBeNull();
   });
 
   it('should render usage metrics when aiMetrics are provided', () => {
@@ -142,27 +136,29 @@ describe('AiProjectCardComponent', () => {
     expect(native.querySelector('.ai-project-card__metrics')).toBeNull();
   });
 
-  it('should render view more action and navigate to work page on click', () => {
+  it('should render view more as the native button that navigates once on click', () => {
     const router = TestBed.inject(Router);
     const native = fixture.nativeElement as HTMLElement;
     const moreBtn = native.querySelector<HTMLButtonElement>('.ai-project-card__action--more');
 
     expect(moreBtn).not.toBeNull();
+    expect(moreBtn?.tagName).toBe('BUTTON');
+    expect(moreBtn?.type).toBe('button');
     expect(moreBtn?.textContent?.trim()).toContain(MESSAGES['AI_ASSISTED_ACTION_VIEW_MORE']);
 
     moreBtn?.click();
+
+    expect(router.navigate).toHaveBeenCalledTimes(1);
     expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
   });
 
-  it('should trigger navigation on Enter and Space keydown events on view more button', () => {
+  it('should leave keyboard activation of view more to the native button', () => {
     const router = TestBed.inject(Router);
-    const native = fixture.nativeElement as HTMLElement;
-    const moreBtn = native.querySelector<HTMLButtonElement>('.ai-project-card__action--more');
+    const moreBtn = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.ai-project-card__action--more');
 
-    moreBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
+    moreBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    moreBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
 
-    moreBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
-    expect(router.navigate).toHaveBeenCalledWith(['/', 'es', 'work', 'test-app']);
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 });

@@ -138,6 +138,30 @@ describe('routes', () => {
       expect(redirect('case-studies', 'my-slug', 'extra')).toBe('/es/case-studies/my-slug/extra');
     });
 
+    it('should keep the locale of the path and drop an unknown sub-path instead of nesting it', () => {
+      vi.spyOn(LocaleService, 'resolveStartupLocale').mockReturnValue('en');
+
+      expect(redirect('es', 'unknown')).toBe('/es');
+      expect(redirect('pt', 'work')).toBe('/pt');
+    });
+
+    it('should normalise the casing of the locale in the path', () => {
+      vi.spyOn(LocaleService, 'resolveStartupLocale').mockReturnValue('en');
+
+      expect(redirect('ES', 'unknown')).toBe('/es');
+    });
+
+    it('should reach a URL the language route matches by following its own redirects', () => {
+      vi.spyOn(LocaleService, 'resolveStartupLocale').mockReturnValue('en');
+
+      const firstHop = redirect('unknown');
+      const secondHop = redirect(...firstHop.split('/').filter(Boolean));
+
+      expect(firstHop).toBe('/en/unknown');
+      expect(secondHop).toBe('/en');
+      expect(canMatch(...secondHop.split('/').filter(Boolean))).toBe(true);
+    });
+
     it('should resolve the locale on every redirect', () => {
       const resolveStartupLocale = vi.spyOn(LocaleService, 'resolveStartupLocale').mockReturnValueOnce('en').mockReturnValueOnce('pt');
 
@@ -167,6 +191,20 @@ describe('routes', () => {
       const match = await navigate(url);
 
       expect(match?.routeConfig?.path).toBe(path);
+    });
+
+    it.each([
+      ['/unknown', 'en'],
+      ['/xx', 'en'],
+      ['/es/unknown', 'es'],
+      ['/pt/work', 'pt'],
+    ])('should settle "%s" on the language route instead of redirecting forever', async (url, lang) => {
+      vi.spyOn(LocaleService, 'resolveStartupLocale').mockReturnValue('en');
+
+      const match = await navigate(url);
+
+      expect(match?.routeConfig?.path).toBe(':lang');
+      expect(match?.params).toEqual({ lang });
     });
 
     it('should expose the language and id params for a work page', async () => {

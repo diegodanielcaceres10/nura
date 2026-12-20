@@ -14,7 +14,6 @@ import { ExperiencesComponent } from './experiences.component';
  *   with the expected number of bullets (Tech Lead 4, Frontend Engineer 4, Apex 3).
  * - The Cesla stats are shown once, on the most recent Cesla card, and stay aligned with its achievements.
  * - Each card shows its technology stack, and the roles and periods follow the CV (no gap or overlap).
- * - The timeline marks 2026, 2024, 2021 and 2020, so the Cesla promotion is visible.
  * - Only the mobile migration, recurring bugs and codebase modernization bullets link to their case pages,
  *   inline and without extra markup around the bullet.
  */
@@ -116,14 +115,7 @@ describe('ExperiencesComponent', () => {
     expect(periods).toEqual(['Nov 2024 – Feb 2026', 'May 2021 – Oct 2024', 'Jan 2020 – Mar 2021']);
   });
 
-  it('should mark 2026, 2024, 2021 and 2020 on the timeline', () => {
-    const native = fixture.nativeElement as HTMLElement;
-    const years = Array.from(native.querySelectorAll('.experiences__timeline-year')).map((year) => year.textContent?.trim());
-
-    expect(years).toEqual(['', '2026', '2024', '2021', '2020']);
-  });
-
-  it('should hide decorative timeline and metric icons from assistive technologies', () => {
+  it('should hide decorative period and metric icons from assistive technologies', () => {
     const native = fixture.nativeElement as HTMLElement;
 
     expect(native.querySelectorAll('.experiences__period i[aria-hidden="true"]')).toHaveLength(3);

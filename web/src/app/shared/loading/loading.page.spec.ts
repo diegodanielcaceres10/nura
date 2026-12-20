@@ -21,9 +21,11 @@ describe('LoadingPage', () => {
     expect(status?.getAttribute('aria-live')).toBe('polite');
   });
 
-  it('should render the high-end loading container', () => {
+  it('should render the centered Obsidian Cyan loader card', () => {
     const section = fixture.nativeElement.querySelector('.loading');
+    const container = fixture.nativeElement.querySelector('.loading__container');
     expect(section).toBeTruthy();
+    expect(container).toBeTruthy();
   });
 
   it('should render the ambient backdrop', () => {
@@ -36,22 +38,24 @@ describe('LoadingPage', () => {
     expect(orbit).toBeTruthy();
   });
 
-  it('should render the isologo', () => {
-    const img = fixture.nativeElement.querySelector('.loading__logo');
+  it('should render the light isologo', () => {
+    const img = fixture.nativeElement.querySelector('.loading__logo') as HTMLImageElement | null;
     expect(img).toBeTruthy();
-    expect(img.getAttribute('src')).toContain('isologo.png');
+    expect(img?.getAttribute('src')).toContain('isologo-light.png');
   });
 
-  it('should render the brand title and subtitle', () => {
-    const title = fixture.nativeElement.querySelector('.loading__title');
-    const subtitle = fixture.nativeElement.querySelector('.loading__subtitle');
-    expect(title?.textContent?.trim()).toBe('NURA');
-    expect(subtitle?.textContent?.trim()).toContain('PORTFOLIO');
+  it('should render the brand signature logo', () => {
+    const signature = fixture.nativeElement.querySelector('.loading__signature-img') as HTMLImageElement | null;
+    expect(signature).toBeTruthy();
+    expect(signature?.getAttribute('src')).toContain('logo.png');
+    expect(signature?.getAttribute('alt')).toBe('Diego Daniel Caceres');
   });
 
-  it('should render the progress track and status text', () => {
+  it('should render the progress track and shimmer beam', () => {
     const track = fixture.nativeElement.querySelector('.loading__progress-track');
+    const beam = fixture.nativeElement.querySelector('.loading__progress-beam');
     expect(track).toBeTruthy();
+    expect(beam).toBeTruthy();
   });
 
   it('should maintain language__spinner selector compatibility', () => {

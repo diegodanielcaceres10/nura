@@ -46,17 +46,34 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+End-to-end tests use [Cypress](https://www.cypress.io/) and live in `cypress/e2e`. They cover locale routing, the language menu, header navigation, the projects section, project and case-study pages, the Home content in every language and the absence of horizontal scrolling.
 
 ```bash
-ng e2e
+npm run e2e        # starts the app on port 4001 and runs every spec headless
+npm run cy:open    # interactive runner; start the app first with npm run start:local
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- **Selectors:** specs select elements by `data-cy` attributes through the `byCy` helper in `cypress/support/helpers.ts`, so restyling a component does not break them. Add a `data-cy` hook to a template instead of selecting by CSS class.
+- **CI:** the **Web Pull Request CI** workflow runs the suite on every pull request to `main`, in parallel with lint and unit tests, and the deploy workflow runs it again before publishing. A failed run uploads its screenshots and videos as the `cypress-artifacts` artifact. To block merging on it, mark **End-to-end tests** as a required status check in the branch protection rules.
 
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Development environment (Render)
+
+Render hosts the development site from the `development` branch, as defined in `.render/render.yaml`. Production stays on GitHub Pages.
+
+- **Deploy:** the **Web Deploy Render** workflow runs on every push to `development` that changes `web/` or `.render/`. It runs lint, tests and the build, and only then asks Render to publish that commit. Render's own auto-deploy is turned off.
+- **Build:** the Angular `development` configuration: unoptimized, with source maps and published at the site root. The site sends `X-Robots-Tag: noindex`.
+- **Result:** the workflow only confirms that Render received the request. Check the deploy itself in the Render dashboard.
+
+One-time setup:
+
+1. Create the `development` branch and push it.
+2. In Render, choose **New** > **Blueprint**, connect this repository, select the `development` branch and set **Blueprint Path** to `.render/render.yaml`.
+3. In the new service, open **Settings** > **Deploy Hook** and copy the URL.
+4. In GitHub, open **Settings** > **Environments**, create `development` and add the secret `RENDER_LANDING_DEPLOY_HOOK_URL` with that URL.
 
 ## Roll back a GitHub Pages deployment
 

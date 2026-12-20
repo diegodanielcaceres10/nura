@@ -8,6 +8,9 @@ import { ScrollRevealDirective } from '../../directives/scroll-reveal/scroll-rev
   imports: [TranslateKeyPipe, ScrollRevealDirective],
   templateUrl: './title.component.html',
   styleUrl: './title.component.scss',
+  host: {
+    '[attr.title]': 'null',
+  },
 })
 export class TitleComponent {
   readonly title = input.required<string>();

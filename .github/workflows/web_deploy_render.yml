@@ -1,0 +1,76 @@
+name: Web Deploy Render
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - "web/**"
+      - ".render/**"
+      - ".github/workflows/web_deploy_render.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-landing
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Check and deploy
+    # The development environment only accepts the development branch.
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-24.04
+    environment: development
+    timeout-minutes: 20
+
+    env:
+      # The job does not run end-to-end tests.
+      CYPRESS_INSTALL_BINARY: "0"
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: web/.nvmrc
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup npm
+        run: |
+          NPM_VERSION=$(node -p "require('./package.json').packageManager.split('@').pop()")
+          npm install --global "npm@$NPM_VERSION"
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm run test
+
+      # Same build that Render runs: the deploy hook only reports that a deploy
+      # started, so a broken build has to fail here.
+      - name: Build Angular (SSG)
+        run: npm run build -- --configuration development
+
+      - name: Trigger Render deploy
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.RENDER_LANDING_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::error::Missing the RENDER_LANDING_DEPLOY_HOOK_URL secret (see web/README.md)."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "${DEPLOY_HOOK_URL}&ref=${GITHUB_SHA}"

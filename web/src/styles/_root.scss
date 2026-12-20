@@ -3,32 +3,57 @@
 :root {
   // Colors
   --primary-color: #{ds.$primary-color};
+  --primary-bright: #{ds.$primary-bright};
+  --primary-soft: #{ds.$primary-soft};
   --secondary-color: #{ds.$secondary-color};
   --terciary-color: #{ds.$terciary-color};
   --accent-color: #{ds.$accent-color};
   --alternative-color: #{ds.$alternative-color};
   --light-color: #{ds.$light-color};
+  --on-primary: #{ds.$on-primary};
 
   --primary-color-rgba: #{ds.$primary-color-rgba};
   --secondary-color-rgba: #{ds.$secondary-color-rgba};
+  --tertiary-color-rgba: #{ds.$tertiary-color-rgba};
 
   --primary-color-light: #{ds.$primary-color-light};
 
   // Backgrounds
   --bg-primary: #{ds.$bg-primary};
   --bg-surface: #{ds.$bg-surface};
+  --bg-card: #{ds.$bg-card};
+  --bg-container-lowest: #{ds.$bg-container-lowest};
+  --bg-container-low: #{ds.$bg-container-low};
+  --bg-container: #{ds.$bg-container};
+  --bg-container-high: #{ds.$bg-container-high};
+  --bg-container-highest: #{ds.$bg-container-highest};
   --bg-blur: #{ds.$bg-blur};
 
   // Text
+  --white-color: #{ds.$white-color};
+  --muted-color: #{ds.$muted-color};
+  --on-surface-variant: #{ds.$on-surface-variant};
   --text-primary: #{ds.$white-color};
   --text-secondary: #{ds.$secondary-color};
-  --text-on-accent: #{ds.$white-color};
+  --text-on-accent: #{ds.$on-primary};
   --text-muted: #{ds.$muted-color};
+  --text-variant: #{ds.$on-surface-variant};
 
   // Borders
   --border-color: #{ds.$border-color};
+  --border-color-subtle: #{ds.$border-color-subtle};
   --border-color-accent: #{ds.$border-color-accent};
+  --border-color-hud: #{ds.$border-color-hud};
+  --border-color-tertiary: #{ds.$border-color-tertiary};
   --border-color-deep: #{ds.$border-color-deep};
+  --border-highlight: #{ds.$border-highlight};
+
+  // Atmosphere and elevation
+  --glow-primary: #{ds.$glow-primary};
+  --glow-primary-soft: #{ds.$glow-primary-soft};
+  --glow-tertiary: #{ds.$glow-tertiary};
+  --surface-glass: #{ds.$surface-glass};
+  --shadow-elevated: #{ds.$shadow-elevated};
 
   // Gradients & effects
   --gradient-primary: #{ds.$gradient-primary};
@@ -44,6 +69,7 @@
   --font-family-heading: #{ds.$font-family-heading};
   --font-family-display: #{ds.$font-family-display};
   --font-family-geometric: #{ds.$font-family-geometric};
+  --font-family-mono: #{ds.$font-family-mono};
 
   --font-size-2xs: #{ds.$font-size-2xs};
   --font-size-xs: #{ds.$font-size-xs};
@@ -86,5 +112,5 @@
   --z-full: #{ds.$z-full};
 
   // Layout
-  --container-max-width: 1200px;
+  --container-max-width: 1280px;
 }

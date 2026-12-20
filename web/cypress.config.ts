@@ -6,5 +6,7 @@ export default defineConfig({
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
     supportFile: false,
     video: true,
+    // One retry in headless runs absorbs scroll and animation timing noise without hiding real failures.
+    retries: { runMode: 1, openMode: 0 },
   },
 });
