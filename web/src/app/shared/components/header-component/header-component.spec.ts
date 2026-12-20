@@ -187,6 +187,13 @@ describe('HeaderComponent', () => {
       expect(listbox()).toBeNull();
     });
 
+    it('should include the visible language code in the trigger accessible name', () => {
+      const visibleCode = trigger().querySelector('.header__langs-current')?.textContent?.trim() ?? '';
+
+      expect(visibleCode).toBe('PT');
+      expect(trigger().getAttribute('aria-label')).toContain(visibleCode);
+    });
+
     it('should open the menu with every language labeled by code and native name', () => {
       open();
 

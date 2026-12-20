@@ -25,7 +25,7 @@
 
     <div class="header__actions">
       <div class="header__langs" [class.header__langs-open]="isLangOpen()">
-        <button type="button" class="header__langs-trigger" data-cy="lang-trigger" aria-haspopup="listbox" aria-label="Language" [attr.aria-expanded]="isLangOpen()" (click)="toggleLang()" (keydown)="onTriggerKeydown($event)">
+        <button type="button" class="header__langs-trigger" data-cy="lang-trigger" aria-haspopup="listbox" [attr.aria-label]="'Language: ' + currentLangOption().flag" [attr.aria-expanded]="isLangOpen()" (click)="toggleLang()" (keydown)="onTriggerKeydown($event)">
           <span class="header__langs-dot" aria-hidden="true"></span>
           <span class="header__langs-current">{{ currentLangOption().flag }}</span>
           <i class="fa-solid fa-chevron-down header__langs-chevron" aria-hidden="true"></i>

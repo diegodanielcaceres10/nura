@@ -2,12 +2,6 @@
   class="ai-project-card glass-card"
   data-cy="ai-project-card"
   [attr.data-project-id]="product().id"
-  (click)="navigateToWork()"
-  role="button"
-  tabindex="0"
-  [attr.aria-label]="product().title + ' - ' + ('AI_ASSISTED_ACTION_VIEW_MORE' | translate)"
-  (keydown.enter)="navigateToWork()"
-  (keydown.space)="navigateToWork()"
 >
   <div class="ai-project-card__bg" aria-hidden="true">
     @if (product().bannerImage || product().galleryPortrait?.[1] || product().galleryPortrait?.[0]) {
@@ -59,9 +53,7 @@
         class="ai-project-card__action ai-project-card__action--more"
         data-cy="ai-card-more"
         type="button"
-        (click)="navigateToWork(); $event.stopPropagation()"
-        (keydown.enter)="navigateToWork(); $event.stopPropagation()"
-        (keydown.space)="navigateToWork(); $event.stopPropagation()"
+        (click)="navigateToWork()"
       >
         <span>{{ 'AI_ASSISTED_ACTION_VIEW_MORE' | translate }}</span>
         <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>

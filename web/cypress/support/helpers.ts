@@ -1,3 +1,6 @@
+import 'cypress-axe';
+import type { ElementContext } from 'axe-core';
+
 /** Languages the site is published in. */
 export const SUPPORTED_LOCALES: readonly string[] = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt'];
 
@@ -37,4 +40,29 @@ export const expectInViewport = (selector: string): void => {
       expect(top, 'top edge').to.be.lessThan(win.innerHeight);
     });
   });
+};
+
+/** Conformance levels the site commits to: WCAG 2.0 and 2.1, levels A and AA. */
+const WCAG_TAGS: readonly string[] = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+/** Runs axe on the current page, or on a part of it, and fails with one line per violation. */
+export const expectNoA11yViolations = (context?: ElementContext): void => {
+  // Sections below the fold start faded out until scrolled into view, which skews contrast results.
+  // Every visitor ends up in the revealed state, so that is the state worth checking.
+  cy.document().then((doc) => {
+    const style = doc.createElement('style');
+    style.textContent = '.reveal-init, .reveal-init * { transition: none !important; }';
+    doc.head.appendChild(style);
+    doc.querySelectorAll('.reveal-init').forEach((element) => element.classList.add('revealed'));
+  });
+  cy.injectAxe();
+  cy.checkA11y(
+    context,
+    // Retrying lets transitions and scroll reveals settle before a violation is reported.
+    { runOnly: { type: 'tag', values: [...WCAG_TAGS] }, retries: 2, interval: 500 },
+    (violations) => {
+      const summary = violations.map((violation) => `${violation.id} (${violation.impact ?? 'unknown'}): ${violation.nodes.map((node) => node.target.join(' ')).join(' | ')}`);
+      throw new Error(`Accessibility violations found:\n${summary.join('\n')}`);
+    },
+  );
 };
