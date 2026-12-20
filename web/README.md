@@ -97,7 +97,7 @@ If the revert conflicts, resolve the conflicts in the rollback branch and verify
 
 ## Versioning and releases
 
-`web/package.json` is the source of truth for the web app version. Keep its version synchronized with the root package entry in `web/package-lock.json`. The pull request CI requires each proposed version to be a valid SemVer greater than the version on the base branch.
+`web/package.json` is the source of truth for the web app version. Keep its version synchronized with the root package entry in `web/package-lock.json`. The pull request CI requires each pull request into `main` to propose a valid SemVer greater than the version on `main`. Pull requests into `development` are not checked.
 
 Record notable user-facing changes under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md). When preparing a release, move those entries under a `X.Y.Z` heading with the release date and ensure that the package manifests use the same version.
 
