@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - development
 
 permissions:
   contents: read
@@ -46,8 +47,10 @@ jobs:
       - name: Test SemVer comparison
         run: node --test scripts/check-pr-version.test.mjs
 
+      # The version only has to increase on its way to main, where releases are cut.
       - name: Read base package version
         id: base-version
+        if: github.base_ref == 'main'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -55,6 +58,7 @@ jobs:
           echo "version=$base_version" >> "$GITHUB_OUTPUT"
 
       - name: Check SemVer increment
+        if: github.base_ref == 'main'
         env:
           PR_BASE_VERSION: ${{ steps.base-version.outputs.version }}
         run: npm run check:pr-version

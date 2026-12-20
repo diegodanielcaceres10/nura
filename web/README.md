@@ -54,7 +54,7 @@ npm run cy:open    # interactive runner; start the app first with npm run start:
 ```
 
 - **Selectors:** specs select elements by `data-cy` attributes through the `byCy` helper in `cypress/support/helpers.ts`, so restyling a component does not break them. Add a `data-cy` hook to a template instead of selecting by CSS class.
-- **CI:** the **Web Pull Request CI** workflow runs the suite on every pull request to `main`, in parallel with lint and unit tests, and the deploy workflow runs it again before publishing. A failed run uploads its screenshots and videos as the `cypress-artifacts` artifact. To block merging on it, mark **End-to-end tests** as a required status check in the branch protection rules.
+- **CI:** the **Web Pull Request CI** workflow runs the suite on every pull request to `main` or `development`, in parallel with lint and unit tests, and the deploy workflow runs it again before publishing. A failed run uploads its screenshots and videos as the `cypress-artifacts` artifact. To block merging on it, mark **End-to-end tests** as a required status check in the branch protection rules.
 
 ## Additional Resources
 
@@ -64,7 +64,7 @@ For more information on using the Angular CLI, including detailed command refere
 
 Render hosts the development site from the `development` branch, as defined in `.render/render.yaml`. Production stays on GitHub Pages.
 
-- **Deploy:** the **Web Deploy Render** workflow runs on every push to `development` that changes `web/` or `.render/`. It runs lint, tests and the build, and only then asks Render to publish that commit. Render's own auto-deploy is turned off.
+- **Deploy:** the **Web Deploy Render** workflow runs on every push to `development` that changes `web/` or `.render/`. It runs lint, unit tests, the Cypress end-to-end suite and the build, and only then asks Render to publish that commit. Render's own auto-deploy is turned off.
 - **Build:** the Angular `development` configuration: unoptimized, with source maps and published at the site root. The site sends `X-Robots-Tag: noindex`.
 - **Result:** the workflow only confirms that Render received the request. Check the deploy itself in the Render dashboard.
 
@@ -97,7 +97,7 @@ If the revert conflicts, resolve the conflicts in the rollback branch and verify
 
 ## Versioning and releases
 
-`web/package.json` is the source of truth for the web app version. Keep its version synchronized with the root package entry in `web/package-lock.json`. The pull request CI requires each proposed version to be a valid SemVer greater than the version on the base branch.
+`web/package.json` is the source of truth for the web app version. Keep its version synchronized with the root package entry in `web/package-lock.json`. The pull request CI requires each pull request into `main` to propose a valid SemVer greater than the version on `main`. Pull requests into `development` are not checked.
 
 Record notable user-facing changes under `[Unreleased]` in [CHANGELOG.md](./CHANGELOG.md). When preparing a release, move those entries under a `X.Y.Z` heading with the release date and ensure that the package manifests use the same version.
 

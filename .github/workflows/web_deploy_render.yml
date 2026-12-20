@@ -24,11 +24,7 @@ jobs:
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
     environment: development
-    timeout-minutes: 20
-
-    env:
-      # The job does not run end-to-end tests.
-      CYPRESS_INSTALL_BINARY: "0"
+    timeout-minutes: 30
 
     defaults:
       run:
@@ -59,6 +55,21 @@ jobs:
 
       - name: Run unit tests
         run: npm run test
+
+      - name: Run Cypress E2E
+        run: npm run e2e:ci
+
+      - name: Upload Cypress artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: failure()
+        with:
+          name: cypress-artifacts
+          path: |
+            web/cypress/results/*.xml
+            web/cypress/screenshots/**
+            web/cypress/videos/**
+          retention-days: 7
+          if-no-files-found: ignore
 
       # Same build that Render runs: the deploy hook only reports that a deploy
       # started, so a broken build has to fail here.
