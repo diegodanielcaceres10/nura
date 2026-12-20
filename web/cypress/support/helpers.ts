@@ -14,3 +14,13 @@ export const expectNoHorizontalOverflow = (): void => {
     expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
   });
 };
+
+/** Visits a URL as a browser configured with the given languages, most preferred first. */
+export const visitWithBrowserLanguages = (url: string, languages: readonly string[]): void => {
+  cy.visit(url, {
+    onBeforeLoad: (win) => {
+      Object.defineProperty(win.navigator, 'languages', { value: languages, configurable: true });
+      Object.defineProperty(win.navigator, 'language', { value: languages[0], configurable: true });
+    },
+  });
+};

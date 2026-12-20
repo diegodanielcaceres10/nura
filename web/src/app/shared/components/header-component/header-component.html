@@ -25,15 +25,15 @@
 
     <div class="header__actions">
       <div class="header__langs" [class.header__langs-open]="isLangOpen()">
-        <button type="button" class="header__langs-trigger" aria-haspopup="listbox" aria-label="Language" [attr.aria-expanded]="isLangOpen()" (click)="toggleLang()" (keydown)="onTriggerKeydown($event)">
+        <button type="button" class="header__langs-trigger" data-cy="lang-trigger" aria-haspopup="listbox" aria-label="Language" [attr.aria-expanded]="isLangOpen()" (click)="toggleLang()" (keydown)="onTriggerKeydown($event)">
           <span class="header__langs-dot" aria-hidden="true"></span>
           <span class="header__langs-current">{{ currentLangOption().flag }}</span>
           <i class="fa-solid fa-chevron-down header__langs-chevron" aria-hidden="true"></i>
         </button>
         @if (isLangOpen()) {
-          <div class="header__langs-menu" role="listbox" aria-label="Language">
+          <div class="header__langs-menu" data-cy="lang-menu" role="listbox" aria-label="Language">
             @for (lang of langs; track lang.code; let i = $index) {
-              <button type="button" role="option" class="header__lang" [class.active]="currentLang() === lang.code" [attr.aria-selected]="currentLang() === lang.code" [attr.lang]="lang.code" (click)="selectLang(lang.code)" (keydown)="onOptionKeydown($event, i)">
+              <button type="button" role="option" class="header__lang" [attr.data-cy]="'lang-option-' + lang.code" [class.active]="currentLang() === lang.code" [attr.aria-selected]="currentLang() === lang.code" [attr.lang]="lang.code" (click)="selectLang(lang.code)" (keydown)="onOptionKeydown($event, i)">
                 <span class="header__lang-code">{{ lang.flag }}</span>
                 <span class="header__lang-name">{{ lang.name }}</span>
               </button>

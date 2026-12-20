@@ -9,7 +9,13 @@ export const supportedLocaleCanMatch: CanMatchFn = (_, segments) => {
 };
 
 export const redirectToStartupLocale: RedirectFunction = ({ url }) => {
-  const locale = LocaleService.resolveStartupLocale();
-  const path = url.map((segment: UrlSegment) => segment.path).join('/');
-  return `/${locale}${path ? '/' + path : ''}`;
+  const segments = url.map((segment: UrlSegment) => segment.path);
+  const pathLocale = segments[0]?.toLowerCase();
+
+  // A supported locale means the rest of the path matched no route: go to that locale's home, not to a deeper unmatched URL.
+  if (pathLocale && supportedLocales.has(pathLocale)) {
+    return `/${pathLocale}`;
+  }
+
+  return `/${[LocaleService.resolveStartupLocale(), ...segments].join('/')}`;
 };
