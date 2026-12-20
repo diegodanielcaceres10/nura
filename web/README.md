@@ -46,13 +46,15 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+End-to-end tests use [Cypress](https://www.cypress.io/) and live in `cypress/e2e`. They cover locale routing, the language menu, header navigation, the projects section, project and case-study pages, the Home content in every language and the absence of horizontal scrolling.
 
 ```bash
-ng e2e
+npm run e2e        # starts the app on port 4001 and runs every spec headless
+npm run cy:open    # interactive runner; start the app first with npm run start:local
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- **Selectors:** specs select elements by `data-cy` attributes through the `byCy` helper in `cypress/support/helpers.ts`, so restyling a component does not break them. Add a `data-cy` hook to a template instead of selecting by CSS class.
+- **CI:** the **Web Pull Request CI** workflow runs the suite on every pull request to `main`, in parallel with lint and unit tests, and the deploy workflow runs it again before publishing. A failed run uploads its screenshots and videos as the `cypress-artifacts` artifact. To block merging on it, mark **End-to-end tests** as a required status check in the branch protection rules.
 
 ## Additional Resources
 

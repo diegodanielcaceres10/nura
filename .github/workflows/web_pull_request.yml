@@ -65,10 +65,55 @@ jobs:
       - name: Run tests
         run: npm run test
 
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup npm
+        run: |
+          NPM_VERSION=$(node -p "require('./package.json').packageManager.split('@').pop()")
+          npm install --global "npm@$NPM_VERSION"
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Cypress E2E
+        run: npm run e2e:ci
+
+      - name: Upload Cypress artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: failure()
+        with:
+          name: cypress-artifacts
+          path: |
+            web/cypress/results/*.xml
+            web/cypress/screenshots/**
+            web/cypress/videos/**
+          retention-days: 7
+          if-no-files-found: ignore
+
   failure-summary:
     name: Failure summary
-    if: always() && needs.checks.result == 'failure'
-    needs: checks
+    if: always() && (needs.checks.result == 'failure' || needs.e2e.result == 'failure')
+    needs:
+      - checks
+      - e2e
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
@@ -77,11 +122,17 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
         run: |
           {
             echo "## Workflow failure summary"
             echo
-            echo "- Pull request checks failed: [View pull request]($PR_URL)"
+            echo "- Pull request: [View pull request]($PR_URL)"
             echo "- Run: [View workflow run]($RUN_URL)"
             echo "- Commit: \`$GITHUB_SHA\`"
+            echo
+            echo "### Failed jobs"
+            if [ "$CHECKS_RESULT" = "failure" ]; then echo "- Pull request checks"; fi
+            if [ "$E2E_RESULT" = "failure" ]; then echo "- End-to-end tests (screenshots and videos are in the \`cypress-artifacts\` artifact)"; fi
           } >> "$GITHUB_STEP_SUMMARY"
