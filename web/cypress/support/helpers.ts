@@ -1,3 +1,6 @@
+/** Languages the site is published in. */
+export const SUPPORTED_LOCALES: readonly string[] = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt'];
+
 /** Selects an element by its `data-cy` hook, which is stable across restyles. */
 export const byCy = (hook: string): Cypress.Chainable<JQuery<HTMLElement>> => cy.get(`[data-cy="${hook}"]`);
 
@@ -22,5 +25,16 @@ export const visitWithBrowserLanguages = (url: string, languages: readonly strin
       Object.defineProperty(win.navigator, 'languages', { value: languages, configurable: true });
       Object.defineProperty(win.navigator, 'language', { value: languages[0], configurable: true });
     },
+  });
+};
+
+/** Waits until some part of the element is inside the viewport, which allows for smooth scrolling. */
+export const expectInViewport = (selector: string): void => {
+  cy.window().then((win) => {
+    cy.get(selector).should(($element) => {
+      const { top, bottom } = $element[0]!.getBoundingClientRect();
+      expect(bottom, 'bottom edge').to.be.greaterThan(0);
+      expect(top, 'top edge').to.be.lessThan(win.innerHeight);
+    });
   });
 };

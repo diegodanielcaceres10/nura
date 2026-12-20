@@ -21,7 +21,7 @@
 
         <div class="home__description">
           @for (paragraph of descriptionParagraphs; track $index) {
-            <p class="home__description-paragraph">{{ paragraph }}</p>
+            <p class="home__description-paragraph" data-cy="home-paragraph">{{ paragraph }}</p>
           }
         </div>
       </div>
@@ -55,7 +55,7 @@
 
       <ul class="home__metrics">
         @for (metric of metrics; track metric.label; let i = $index) {
-          <li class="home__metric" [class.home__metric--link]="!!metric.caseSlug" [class.home__metric--featured]="!!metric.bars" appScrollReveal [revealDelay]="i * 80">
+          <li class="home__metric" data-cy="home-metric" [class.home__metric--link]="!!metric.caseSlug" [class.home__metric--featured]="!!metric.bars" appScrollReveal [revealDelay]="i * 80">
             <span class="home__metric-bar" aria-hidden="true"></span>
             <span class="home__metric-value">{{ metric.value }}</span>
             <span class="home__metric-label">

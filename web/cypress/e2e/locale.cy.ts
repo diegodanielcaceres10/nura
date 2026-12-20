@@ -1,6 +1,5 @@
-import { byCy, visitWithBrowserLanguages } from '../support/helpers';
+import { byCy, SUPPORTED_LOCALES, visitWithBrowserLanguages } from '../support/helpers';
 
-const SUPPORTED_LOCALES = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt'];
 // The selector page waits before redirecting, so the first URL change needs more than the default timeout.
 const REDIRECT_TIMEOUT_MS = 10000;
 
