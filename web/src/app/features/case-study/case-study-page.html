@@ -7,7 +7,7 @@
       <div class="case-page__glow case-page__glow--bottom" aria-hidden="true"></div>
 
       <div class="case-page__topbar">
-        <button class="case-page__back" type="button" (click)="goBack()">
+        <button class="case-page__back" data-cy="case-back" type="button" (click)="goBack()">
           <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
           <span>{{ 'WORK_BACK' | translate }}</span>
         </button>
@@ -22,7 +22,7 @@
       </div>
 
       @if (notFound()) {
-        <div class="case-page__not-found glass-card">
+        <div class="case-page__not-found glass-card" data-cy="case-not-found">
           <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           <p>{{ 'CASE_DETAIL_NOT_FOUND' | translate }}</p>
         </div>
@@ -42,7 +42,7 @@
                 <span class="case-page__number" aria-hidden="true">{{ c.number }}</span>
               </div>
 
-              <h1 class="case-page__title">{{ c.title | translate }}</h1>
+              <h1 class="case-page__title" data-cy="case-title">{{ c.title | translate }}</h1>
               <p class="case-page__subtitle">{{ c.subtitle }}</p>
 
               @if (c.metrics.length) {

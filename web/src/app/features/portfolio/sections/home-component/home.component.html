@@ -1,4 +1,4 @@
-<section class="home">
+<section class="home" data-cy="home">
   <div class="home__container">
     <!-- Bento Primary Left: Typography, Bio & CTAs -->
     <section class="home__content">
@@ -6,7 +6,7 @@
 
       <div>
         <h1 class="home__title">
-          <span class="home__title-name">
+          <span class="home__title-name" data-cy="home-name">
             Diego Daniel <br class="home__title-break" />
             <span class="home__title-accent">Caceres</span>
           </span>
@@ -27,11 +27,11 @@
       </div>
 
       <div class="home__actions">
-        <a class="home__cta home__cta--primary" [routerLink]="['/', currentLang]" fragment="case-study">
+        <a class="home__cta home__cta--primary" data-cy="home-cta-primary" [routerLink]="['/', currentLang]" fragment="case-study">
           <span>{{ 'HOME_MY_WORK' | translate }}</span>
           <i class="fa-solid fa-arrow-right home__cta-icon" aria-hidden="true"></i>
         </a>
-        <a class="home__cta home__cta--secondary" [routerLink]="['/', currentLang]" fragment="contact">
+        <a class="home__cta home__cta--secondary" data-cy="home-cta-secondary" [routerLink]="['/', currentLang]" fragment="contact">
           <i class="fa-regular fa-comment-dots home__cta-icon" aria-hidden="true"></i>
           <span>{{ 'HOME_CONTACT_ME' | translate }}</span>
         </a>
@@ -41,7 +41,7 @@
     <!-- Bento Primary Right: Portrait with Obsidian Vignettes -->
     <section class="home__visual">
       <div class="home__image-frame">
-        <img class="home__image" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
+        <img class="home__image" data-cy="home-portrait" src="assets/diegodanielcaceres/photo.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Diego Daniel Caceres Photo" />
         <div class="home__image-overlay" aria-hidden="true"></div>
         <div class="home__image-vignette" aria-hidden="true"></div>
       </div>
@@ -83,6 +83,7 @@
             @if (metric.caseSlug) {
               <a
                 class="home__metric-link"
+                data-cy="home-metric-link"
                 [routerLink]="['/', currentLang, 'case-studies', metric.caseSlug]"
                 [attr.aria-label]="metric.value + ' ' + (metric.label | translate) + ': ' + ('CASE_STUDY_READ_MORE' | translate)"
               ></a>
