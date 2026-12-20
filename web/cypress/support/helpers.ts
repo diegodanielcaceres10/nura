@@ -45,6 +45,28 @@ export const expectInViewport = (selector: string): void => {
 /** Conformance levels the site commits to: WCAG 2.0 and 2.1, levels A and AA. */
 const WCAG_TAGS: readonly string[] = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+const AXE_SCRIPT_PATH = '/__cypress-axe/axe.min.js';
+
+/**
+ * Loads axe-core into the page as a script from the page's own origin. `cy.injectAxe` evaluates the library
+ * as a string, which the site's content security policy blocks, while a same-origin script is allowed.
+ */
+const injectAxeFromPageOrigin = (): void => {
+  cy.readFile<string>('node_modules/axe-core/axe.min.js', 'utf8', { log: false }).then((source) => {
+    cy.intercept({ method: 'GET', pathname: AXE_SCRIPT_PATH }, { body: source, headers: { 'content-type': 'application/javascript' } });
+    cy.window({ log: false }).then(
+      (win) =>
+        new Cypress.Promise<void>((resolve, reject) => {
+          const script = win.document.createElement('script');
+          script.src = AXE_SCRIPT_PATH;
+          script.addEventListener('load', () => resolve());
+          script.addEventListener('error', () => reject(new Error('axe-core could not be loaded from the page origin.')));
+          win.document.head.appendChild(script);
+        }),
+    );
+  });
+};
+
 /** Runs axe on the current page, or on a part of it, and fails with one line per violation. */
 export const expectNoA11yViolations = (context?: ElementContext): void => {
   // Sections below the fold start faded out until scrolled into view, which skews contrast results.
@@ -55,7 +77,7 @@ export const expectNoA11yViolations = (context?: ElementContext): void => {
     doc.head.appendChild(style);
     doc.querySelectorAll('.reveal-init').forEach((element) => element.classList.add('revealed'));
   });
-  cy.injectAxe();
+  injectAxeFromPageOrigin();
   cy.checkA11y(
     context,
     // Retrying lets transitions and scroll reveals settle before a violation is reported.
