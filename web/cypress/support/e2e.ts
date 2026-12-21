@@ -1,3 +1,5 @@
+import './diagnostics';
+
 /**
  * The development server sends server-rendered pages, which look ready before Angular has attached
  * its event handlers. Angular marks every element it still has to hydrate with an `ngh` attribute and
@@ -11,4 +13,12 @@ Cypress.Commands.overwrite('visit', (originalVisit, ...args) => {
   return cy.window({ log: false });
 });
 
-export {};
+/**
+ * The consent script loads Google Analytics on the first interaction. Blocking its hosts keeps test
+ * traffic out of the real property and the third-party script out of the page under test.
+ */
+const ANALYTICS_HOSTNAME = /^(.+\.)?(googletagmanager\.com|google-analytics\.com|analytics\.google\.com)$/;
+
+beforeEach(() => {
+  cy.intercept({ hostname: ANALYTICS_HOSTNAME }, (request) => request.destroy());
+});
