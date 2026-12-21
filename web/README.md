@@ -54,6 +54,8 @@ npm run cy:open    # interactive runner; start the app first with npm run start:
 ```
 
 - **Selectors:** specs select elements by `data-cy` attributes through the `byCy` helper in `cypress/support/helpers.ts`, so restyling a component does not break them. Add a `data-cy` hook to a template instead of selecting by CSS class.
+- **Hydration:** the development server sends server-rendered pages, and a click made before Angular finishes hydrating is lost. `cypress/support/e2e.ts` makes every `cy.visit` wait until no element has an `ngh` attribute, so specs can interact as soon as it resolves.
+- **Analytics:** the consent script loads Google Analytics on the first interaction, so `cypress/support/e2e.ts` blocks the Google analytics hosts before every test. E2E runs never send hits to the real property.
 - **CI:** the **Web Pull Request CI** workflow runs the suite on every pull request to `main` or `development`, in parallel with lint and unit tests, and the deploy workflow runs it again before publishing. A failed run uploads its screenshots and videos as the `cypress-artifacts` artifact. To block merging on it, mark **End-to-end tests** as a required status check in the branch protection rules.
 
 ## Additional Resources
