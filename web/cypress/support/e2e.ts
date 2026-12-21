@@ -9,6 +9,21 @@ const HYDRATION_TIMEOUT_MS = 30_000;
 
 Cypress.Commands.overwrite('visit', (originalVisit, ...args) => {
   originalVisit(...args);
+  // CSS entrance and scroll-reveal animations can move a target between
+  // Cypress calculating its click coordinates and dispatching the event.
+  // They are presentation-only, so keep the test environment deterministic.
+  cy.document({ log: false }).then((doc) => {
+    const style = doc.createElement('style');
+    style.textContent = `
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal-init, .reveal-init.revealed { opacity: 1 !important; transform: none !important; }
+    `;
+    doc.head.appendChild(style);
+  });
+  // The SSR markup can briefly look hydrated before Angular has attached all
+  // event handlers. Give the client bootstrap (and the 700ms header entrance
+  // animation) time to settle before a spec can interact with the page.
+  cy.wait(800, { log: false });
   cy.get('[ngh]', { log: false, timeout: HYDRATION_TIMEOUT_MS }).should('not.exist');
   return cy.window({ log: false });
 });
