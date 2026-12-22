@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MESSAGES } from '../../../../core/i18n/messages';
 import { LocaleService } from '../../../../core/services/locale/locale.service';
+import { splitParagraphs } from '../../../../core/services/translate/split-paragraphs';
 import { TranslateKeyPipe } from '../../../../core/services/translate/translate-key.pipe';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal/scroll-reveal.directive';
 
-export type TechBadgePosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-
-export interface TechBadge {
-  icon: string;
-  name: string;
-  position: TechBadgePosition;
+// A measured before/after pair; the larger value is drawn as the full-width bar.
+export interface HomeMetricComparison {
+  before: number;
+  after: number;
+  unit: string;
 }
 
 export interface HomeMetric {
@@ -17,19 +18,44 @@ export interface HomeMetric {
   label: string;
   // Optional: slug of the case study that backs the figure.
   caseSlug?: string;
+  comparison?: HomeMetricComparison;
 }
 
-export interface StatItem {
-  icon: string;
-  value: string;
+export interface HomeComparisonBar {
   label: string;
-  description: string;
+  share: string;
 }
 
-export interface TechCategory {
-  id: string;
-  labelKey: string;
-  skills: readonly string[];
+export interface HomeMetricView extends HomeMetric {
+  bars?: { before: HomeComparisonBar; after: HomeComparisonBar };
+}
+
+const HOME_METRICS: HomeMetric[] = [
+  { value: '~60 → ~5 min', label: 'HOME_METRIC_01_LABEL', caseSlug: 'cicd-pipeline-automation', comparison: { before: 60, after: 5, unit: 'min' } },
+  { value: '~50%', label: 'HOME_METRIC_02_LABEL', caseSlug: 'recurring-bugs-reduction' },
+  { value: '~50%', label: 'HOME_METRIC_03_LABEL', caseSlug: 'cloud-storage-migration' },
+  { value: '-60%', label: 'HOME_METRIC_04_LABEL', caseSlug: 'legacy-codebase-modernization' },
+];
+
+function toShare(amount: number, largest: number): string {
+  return `${Math.round((amount / largest) * 10000) / 100}%`;
+}
+
+function toMetricView(metric: HomeMetric): HomeMetricView {
+  const { comparison } = metric;
+  if (!comparison) {
+    return metric;
+  }
+
+  const largest = Math.max(comparison.before, comparison.after);
+
+  return {
+    ...metric,
+    bars: {
+      before: { label: `${comparison.before} ${comparison.unit}`, share: toShare(comparison.before, largest) },
+      after: { label: `${comparison.after} ${comparison.unit}`, share: toShare(comparison.after, largest) },
+    },
+  };
 }
 
 @Component({
@@ -43,66 +69,9 @@ export interface TechCategory {
 export class HomeComponent {
   private readonly localeService = inject(LocaleService);
 
-  protected readonly techBadges: TechBadge[] = [
-    { icon: 'assets/logos/angular.png', name: 'Angular', position: 'top-left' },
-    { icon: 'assets/logos/ionic.png', name: 'Ionic', position: 'top-right' },
-    { icon: 'assets/logos/typescript.png', name: 'Typescript', position: 'bottom-left' },
-    {
-      icon: 'assets/logos/cloud.png',
-      name: 'Cloud',
-      position: 'bottom-right',
-    },
-  ];
+  protected readonly descriptionParagraphs: string[] = splitParagraphs(MESSAGES['HOME_DESCRIPTION'] ?? '');
 
-  protected readonly metrics: HomeMetric[] = [
-    { value: '~60 → ~5 min', label: 'HOME_METRIC_01_LABEL', caseSlug: 'cicd-pipeline-automation' },
-    { value: '~50%', label: 'HOME_METRIC_02_LABEL', caseSlug: 'recurring-bugs-reduction' },
-    { value: '~50%', label: 'HOME_METRIC_03_LABEL', caseSlug: 'cloud-storage-migration' },
-    { value: '-60%', label: 'HOME_METRIC_04_LABEL', caseSlug: 'legacy-codebase-modernization' },
-  ];
-
-  protected readonly skillCategories: readonly TechCategory[] = [
-    {
-      id: 'frontend',
-      labelKey: 'HOME_SKILLS_FRONTEND',
-      skills: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Signals', 'Standalone Components', 'HTML', 'CSS/SCSS', 'BEM', 'Tailwind CSS', 'Bootstrap', 'Angular Material', 'React'],
-    },
-    {
-      id: 'mobile',
-      labelKey: 'HOME_SKILLS_MOBILE',
-      skills: ['Ionic', 'Capacitor', 'Cordova', 'Flutter'],
-    },
-    {
-      id: 'testing',
-      labelKey: 'HOME_SKILLS_TESTING',
-      skills: ['Vitest', 'Jasmine', 'Karma', 'Cypress', 'ESLint', 'Storybook', 'Lighthouse CI'],
-    },
-    {
-      id: 'architecture',
-      labelKey: 'HOME_SKILLS_ARCHITECTURE',
-      skills: ['Microfrontends', 'Clean Code', 'SOLID'],
-    },
-    {
-      id: 'backend',
-      labelKey: 'HOME_SKILLS_BACKEND',
-      skills: ['Node.js', 'Express', 'APIs REST', 'Swagger', 'MySQL', 'MongoDB', 'Supabase', 'Firebase', 'Azure', 'Cloudflare R2'],
-    },
-    {
-      id: 'tools',
-      labelKey: 'HOME_SKILLS_TOOLS',
-      skills: ['Git', 'Azure DevOps', 'CI/CD', 'Docker', 'Jira'],
-    },
-    {
-      id: 'ai',
-      labelKey: 'HOME_SKILLS_AI',
-      skills: ['Claude Code', 'Copilot', 'Codex', 'Antigravity', 'Gemini'],
-    },
-    {
-      id: 'methodologies',
-      labelKey: 'HOME_SKILLS_METHODOLOGIES',
-      skills: ['Scrum', 'Kanban'],
-    },
-  ];
+  protected readonly metrics: HomeMetricView[] = HOME_METRICS.map(toMetricView);
 
   protected currentLang = this.localeService.getCurrentLocale();
 }

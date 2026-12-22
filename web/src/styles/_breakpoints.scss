@@ -3,6 +3,20 @@ $bp-md: 768px;
 $bp-lg: 992px;
 $bp-xl: 1200px;
 $bp-2xl: 1400px;
+$bp-tablet: 600px;
+$bp-desktop: 1024px;
+
+// Mobile-first helpers: base styles target mobile (< 600px)
+@mixin up-tablet {
+  @media (min-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+@mixin up-desktop {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
 
 @mixin sm {
   @media (max-width: #{$bp-sm}) {

@@ -1,28 +1,50 @@
-$primary-color: #0a8dab;
-$secondary-color: #212e3e;
-$terciary-color: #111d2c;
-$accent-color: #f67116;
-$alternative-color: #4a5567;
-$light-color: #e1eaf1;
+$primary-color: #e5b84b;
+$primary-bright: #f3d37a;
+$primary-soft: #c99a2e;
+$secondary-color: #f4f4f5;
+$terciary-color: #5ec298;
+$accent-color: #e5b84b;
+$alternative-color: #3f3f46;
+$light-color: #e4e4e7;
 
-$primary-color-rgba: rgba(10, 141, 171, 0.05);
-$secondary-color-rgba: rgba(33, 46, 62, 0.1);
+$primary-color-rgba: rgba(229, 184, 75, 0.1);
+$secondary-color-rgba: rgba(244, 244, 245, 0.08);
+$tertiary-color-rgba: rgba(94, 194, 152, 0.12);
 
-$primary-color-light: #4a5567;
+$primary-color-light: #3f3f46;
 
-$white-color: #ffffff;
-$muted-color: #8fa3b8;
+$white-color: #fafafa;
+$muted-color: #a1a1aa;
+$on-surface-variant: #d4d4d8;
+$on-primary: #09090b;
 
-$bg-primary: #0b141f;
-$bg-surface: rgba(255, 255, 255, 0.06);
-$bg-blur: rgba(17, 29, 44, 0.5);
+$bg-primary: #09090b;
+$bg-surface: #111114;
+$bg-card: #16161a;
+$bg-container-lowest: #070709;
+$bg-container-low: #121215;
+$bg-container: #18181c;
+$bg-container-high: #222228;
+$bg-container-highest: #2c2c34;
+$bg-blur: rgba(12, 12, 15, 0.78);
 
-$border-color: rgba(255, 255, 255, 0.12);
-$border-color-accent: rgba(44, 171, 179, 0.4);
-$border-color-deep: #212234;
+$border-color: rgba(255, 255, 255, 0.08);
+$border-color-subtle: rgba(255, 255, 255, 0.06);
+$border-color-accent: rgba(229, 184, 75, 0.36);
+$border-color-hud: rgba(229, 184, 75, 0.18);
+$border-color-tertiary: rgba(94, 194, 152, 0.3);
+$border-color-deep: #27272a;
 
-$gradient-primary: linear-gradient(135deg, #ffffff 40%, var(--light-color) 50%, var(--primary-color) 100%);
-$gradient-secondary: linear-gradient(90deg, $primary-color 50%, $muted-color 100%);
+$gradient-primary: linear-gradient(90deg, #e5b84b 0%, #f3d37a 55%, #fafafa 100%);
+$gradient-secondary: linear-gradient(135deg, #f3d37a 0%, #c99a2e 100%);
 
-$shadow-brand: 0 4px 14px $terciary-color;
-$shadow-glow: 0 8px 24px $secondary-color;
+$shadow-brand: 0 20px 50px -15px rgba(0, 0, 0, 0.78);
+$shadow-glow: 0 0 24px -4px rgba(229, 184, 75, 0.24);
+
+// Atmosphere and elevation: alpha variants of the brand palette
+$glow-primary: rgba(229, 184, 75, 0.14);
+$glow-primary-soft: rgba(229, 184, 75, 0.07);
+$glow-tertiary: rgba(94, 194, 152, 0.1);
+$surface-glass: linear-gradient(160deg, rgba(24, 24, 28, 0.82) 0%, rgba(12, 12, 15, 0.66) 100%);
+$border-highlight: rgba(229, 184, 75, 0.55);
+$shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.5), 0 32px 64px -16px rgba(0, 0, 0, 0.6);

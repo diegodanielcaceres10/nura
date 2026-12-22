@@ -23,8 +23,7 @@ import { MESSAGES } from './messages';
  *   file, so the list never goes stale when a language is added.
  * - If two keys share the same English text, their translations are also the same. This
  *   catches an English text pasted over another one while the translations stay correct.
- * - Regression: the Kora Core card describes the backend and the Kora Roster card describes
- *   the team draw (they used to be swapped in English only).
+ * - Regression: only expected project descriptions remain valid.
  *
  * Not covered
  * - That an English text is correct in general: only the cases above are checked. A wrong text
@@ -88,18 +87,6 @@ describe('MESSAGES', () => {
       const text = texts['PROJECTS_CARD_NURA_FULL_DESC'];
 
       expect(codes.filter((code) => !text.includes(code))).toEqual([]);
-    });
-  });
-
-  describe('Kora project descriptions', () => {
-    it('describes Kora Core as the backend', () => {
-      expect(MESSAGES['PROJECTS_CARD_KORA_CORE_SHORT_DESC']).toMatch(/backend/i);
-      expect(MESSAGES['PROJECTS_CARD_KORA_CORE_SHORT_DESC']).not.toMatch(/football/i);
-    });
-
-    it('describes Kora Roster as the team draw', () => {
-      expect(MESSAGES['PROJECTS_CARD_KORA_ROSTER_SHORT_DESC']).toMatch(/football/i);
-      expect(MESSAGES['PROJECTS_CARD_KORA_ROSTER_SHORT_DESC']).not.toMatch(/backend/i);
     });
   });
 

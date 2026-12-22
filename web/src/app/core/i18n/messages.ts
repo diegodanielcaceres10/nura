@@ -8,7 +8,7 @@ export const MESSAGES: Record<string, string> = {
   MENU_PROJECTS: $localize`:@@MENU_PROJECTS:Projects`,
   MENU_CONTACT: $localize`:@@MENU_CONTACT:Contact`,
   SKIP_TO_MAIN_CONTENT: $localize`:@@SKIP_TO_MAIN_CONTENT:Skip to main content`,
-  HOME_DESCRIPTION: $localize`:@@HOME_DESCRIPTION:I am a Senior Frontend Engineer with 6+ years in Angular and TypeScript, and I specialize in modernizing B2B products that are already in production, without slowing down delivery. At Cesla (~40 clients, 1,000+ users) I migrated 5 apps from Cordova to Capacitor without rewriting them, cut deployment time from ~60 to ~5 minutes, and reduced recurring bugs by about 50%. I have worked with Angular from version 11 to 21.`,
+  HOME_DESCRIPTION: $localize`:@@HOME_DESCRIPTION:I am a Senior Frontend Engineer with 6+ years in Angular and TypeScript, and I specialize in modernizing B2B products that are already in production.\n\nI join teams whose product works and whose customers depend on it, but whose code is getting harder to change: slow releases, recurring bugs and technology that is no longer supported.\n\nI have seen up close what happens when a B2B product gets trapped in its own technology, and I know how to give it back its speed without putting at risk what already works.`,
   HOME_MY_WORK: $localize`:@@HOME_MY_WORK:View My Work`,
   HOME_CONTACT_ME: $localize`:@@HOME_CONTACT_ME:Get In Touch`,
   HOME_TECH_STACK_TITLE: $localize`:@@HOME_TECH_STACK_TITLE:My Tech Stack`,
