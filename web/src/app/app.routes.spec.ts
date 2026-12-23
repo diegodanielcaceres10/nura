@@ -6,6 +6,7 @@ import { LanguageSelectorPage } from './features/language-selector/language-sele
 import { PortfolioPage } from './features/portfolio/portfolio-page';
 import { WorkPage } from './features/work/work-page';
 import { CaseStudyPage } from './features/case-study/case-study-page';
+import { PrivacyPage } from './features/privacy/privacy.page';
 import { LocaleService } from './core/services/locale/locale.service';
 
 /**
@@ -61,7 +62,7 @@ describe('routes', () => {
 
   describe('route table', () => {
     it('declares the expected paths in order, ending with the wildcard', () => {
-      expect(routes.map((route) => route.path)).toEqual(['', ':lang/work/:id', ':lang/case-studies/:slug', ':lang', '**']);
+      expect(routes.map((route) => route.path)).toEqual(['', ':lang/work/:id', ':lang/case-studies/:slug', ':lang/privacy', ':lang', '**']);
     });
 
     it('lazily loads each path page component', async () => {
@@ -74,6 +75,7 @@ describe('routes', () => {
       expect(await workRoute?.loadComponent?.()).toBe(WorkPage);
       expect(await caseStudiesRoute?.loadComponent?.()).toBe(CaseStudyPage);
       expect(await portfolioRoute?.loadComponent?.()).toBe(PortfolioPage);
+      expect(await routes.find((route) => route.path === ':lang/privacy')?.loadComponent?.()).toBe(PrivacyPage);
     });
 
     it('matches the root path only when it is exactly empty', () => {
@@ -84,7 +86,7 @@ describe('routes', () => {
     });
 
     it('guards every language route with the same supported-language check', () => {
-      expect(langRoutes).toHaveLength(3);
+      expect(langRoutes).toHaveLength(4);
       langRoutes.forEach((route) => expect(route.canMatch).toEqual([supportedLangRoute]));
     });
 
@@ -186,6 +188,7 @@ describe('routes', () => {
       ['/en', ':lang'],
       ['/pt', ':lang'],
       ['/es/work/abc', ':lang/work/:id'],
+      ['/de/privacy', ':lang/privacy'],
       ['/pt/case-studies/some-slug', ':lang/case-studies/:slug'],
     ])('should resolve "%s" to the "%s" route', async (url, path) => {
       const match = await navigate(url);

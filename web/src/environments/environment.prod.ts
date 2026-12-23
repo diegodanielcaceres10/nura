@@ -3,4 +3,5 @@ export const environment = {
   production: true,
   baseHref: '/nura/',
   siteUrl: 'https://diegodanielcaceres10.github.io/nura/',
+  analyticsId: 'G-J84FF4THZQ',
 } as const;

@@ -42,7 +42,8 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--spacing-md);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-2xs);
@@ -67,6 +68,34 @@
 
     &:hover {
       color: var(--light-color);
+    }
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-lg);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-2xs);
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: var(--light-color);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
     }
   }
 

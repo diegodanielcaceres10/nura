@@ -9,6 +9,11 @@
         <img class="footer__logo" src="assets/diegodanielcaceres/isologo-light.png" alt="" width="20" height="20" loading="lazy" decoding="async" aria-hidden="true" />
         <span>2026 &bull; Nura &bull; Diego Daniel Caceres</span>
       </span>
+
+      <div class="footer__legal">
+        <a class="footer__link" data-cy="footer-privacy" [routerLink]="['/', lang, 'privacy']">{{ 'PRIVACY_TITLE' | translate }}</a>
+        <button class="footer__link" data-cy="footer-consent-settings" type="button" (click)="consent.openPrompt()">{{ 'CONSENT_SETTINGS' | translate }}</button>
+      </div>
     </div>
   </div>
 </footer>
