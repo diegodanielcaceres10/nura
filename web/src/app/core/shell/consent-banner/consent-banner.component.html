@@ -1,0 +1,14 @@
+@if (consent.isPromptOpen()) {
+  <section class="consent" [attr.aria-label]="'CONSENT_BANNER_LABEL' | translate">
+    <div class="consent__content">
+      <p class="consent__message">
+        {{ 'CONSENT_BANNER_MESSAGE' | translate }}
+        <a class="consent__link" data-cy="consent-privacy" [routerLink]="['/', lang, 'privacy']">{{ 'PRIVACY_TITLE' | translate }}</a>
+      </p>
+      <div class="consent__actions">
+        <button class="consent__button" data-cy="consent-reject" type="button" (click)="consent.reject()">{{ 'CONSENT_BANNER_REJECT' | translate }}</button>
+        <button class="consent__button" data-cy="consent-accept" type="button" (click)="consent.accept()">{{ 'CONSENT_BANNER_ACCEPT' | translate }}</button>
+      </div>
+    </div>
+  </section>
+}

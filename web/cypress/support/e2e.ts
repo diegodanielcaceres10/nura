@@ -29,11 +29,18 @@ Cypress.Commands.overwrite('visit', (originalVisit, ...args) => {
 });
 
 /**
- * The consent script loads Google Analytics on the first interaction. Blocking its hosts keeps test
+ * Google Analytics loads once a visitor accepts it. Blocking its hosts keeps test
  * traffic out of the real property and the third-party script out of the page under test.
  */
 const ANALYTICS_HOSTNAME = /^(.+\.)?(googletagmanager\.com|google-analytics\.com|analytics\.google\.com)$/;
 
 beforeEach(() => {
   cy.intercept({ hostname: ANALYTICS_HOSTNAME }, (request) => request.destroy());
+});
+
+// The consent banner covers the bottom of the page, so visits start as a visitor who already rejected.
+Cypress.on('window:before:load', (win) => {
+  if (!win.localStorage.getItem('nura.analytics-consent')) {
+    win.localStorage.setItem('nura.analytics-consent', JSON.stringify({ choice: 'denied', decidedAt: Date.now() }));
+  }
 });

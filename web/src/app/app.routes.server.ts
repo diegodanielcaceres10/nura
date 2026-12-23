@@ -8,5 +8,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: () => Promise.resolve(SUPPORTED_LOCALES.map((lang) => ({ lang }))),
   },
+  {
+    path: ':lang/privacy',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: () => Promise.resolve(SUPPORTED_LOCALES.map((lang) => ({ lang }))),
+  },
   { path: '**', renderMode: RenderMode.Client },
 ];

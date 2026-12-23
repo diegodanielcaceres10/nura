@@ -1,0 +1,52 @@
+@use 'index' as ds;
+
+.privacy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  max-width: 45rem;
+  margin: 0 auto;
+  // The top space clears the fixed header.
+  padding: calc(var(--spacing-3xl) + var(--spacing-2xl)) var(--spacing-md) var(--spacing-2xl);
+  overflow-wrap: anywhere;
+
+  &__back,
+  &__email {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--primary-color);
+    font-size: var(--font-size-sm);
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: var(--primary-bright);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--white-color);
+    font-size: var(--font-size-3xl);
+    text-wrap: balance;
+  }
+
+  &__heading {
+    margin: 0 0 var(--spacing-xs);
+    color: var(--white-color);
+    font-size: var(--font-size-lg);
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--text-variant);
+    line-height: 1.7;
+  }
+}

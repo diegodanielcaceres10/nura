@@ -8,6 +8,7 @@ const PAGES = [
   { name: 'Project page of a project without galleries', url: '/en/work/nura', ready: 'work-back' },
   { name: 'Project page with a single gallery', url: '/en/work/ionic-plugin-lab', ready: 'work-back' },
   { name: 'Case study page', url: '/en/case-studies/legacy-codebase-modernization', ready: 'case-title' },
+  { name: 'Privacy notice', url: '/en/privacy', ready: 'footer-privacy' },
 ];
 
 const SCREENS = [

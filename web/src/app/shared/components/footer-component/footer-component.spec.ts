@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ConsentService } from '../../../core/services/consent/consent.service';
 import { FooterComponent } from './footer-component';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,10 +14,25 @@ describe('FooterComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [FooterComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
+  });
+
+  it('links to the privacy notice in the current language', () => {
+    expect(fixture.nativeElement.querySelector('[data-cy="footer-privacy"]')?.getAttribute('href')).toMatch(/^\/[a-z]{2}\/privacy$/);
+  });
+
+  it('reopens the consent choice from the cookie settings button', () => {
+    const consent = TestBed.inject(ConsentService);
+    consent.reject();
+
+    fixture.nativeElement.querySelector('[data-cy="footer-consent-settings"]')?.click();
+
+    expect(consent.isPromptOpen()).toBe(true);
+    localStorage.clear();
   });
 
   it('should expose an accessible footer landmark', () => {
