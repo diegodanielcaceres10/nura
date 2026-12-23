@@ -1,4 +1,4 @@
-@if (consent.isPromptOpen()) {
+@if (isVisible()) {
   <section class="consent" [attr.aria-label]="'CONSENT_BANNER_LABEL' | translate">
     <div class="consent__content">
       <p class="consent__message">

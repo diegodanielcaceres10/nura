@@ -10,7 +10,8 @@ const loadLocaleTranslations = async (locale: string): Promise<void> => {
     return;
   }
 
-  const response = await fetch(`./assets/i18n/${locale}.json`);
+  // The file name never changes, so ask the server whether a cached copy still matches the deployed version.
+  const response = await fetch(`./assets/i18n/${locale}.json`, { cache: 'no-cache' });
   if (!response.ok) {
     throw new Error(`Failed to load translations for locale "${locale}"`);
   }
