@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppShellComponent } from './app-shell.component';
 
@@ -35,8 +35,9 @@ describe('AppShellComponent', () => {
 
   describe('analytics consent', () => {
     const render = async (): Promise<HTMLElement> => {
-      TestBed.configureTestingModule({ providers: [provideRouter([])] });
+      TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
       const fixture = TestBed.createComponent(AppShellComponent);
+      await TestBed.inject(Router).navigateByUrl('/en');
       await fixture.whenStable();
       return fixture.nativeElement;
     };
