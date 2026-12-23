@@ -1,7 +1,7 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, effect, inject } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { ConsentService } from '../consent/consent.service';
-import { ANALYTICS_ID } from './analytics.constants';
 
 declare global {
   interface Window {
@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-const DISABLE_FLAG = `ga-disable-${ANALYTICS_ID}`;
+const DISABLE_FLAG = `ga-disable-${environment.analyticsId}`;
 const ANALYTICS_COOKIE = /^_ga(_|$)/;
 
 @Injectable({ providedIn: 'root' })
@@ -36,11 +36,11 @@ export class AnalyticsService {
       dataLayer.push(arguments);
     };
     gtag('js', new Date());
-    gtag('config', ANALYTICS_ID, { send_page_view: true });
+    gtag('config', environment.analyticsId, { send_page_view: true });
 
     const script = this.document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${environment.analyticsId}`;
     this.document.head.appendChild(script);
   }
 

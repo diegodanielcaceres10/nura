@@ -1,11 +1,11 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { environment } from '../../../../environments/environment';
 import { ConsentService } from '../consent/consent.service';
-import { ANALYTICS_ID } from './analytics.constants';
 import { AnalyticsService } from './analytics.service';
 
-const DISABLE_FLAG = `ga-disable-${ANALYTICS_ID}`;
+const DISABLE_FLAG = `ga-disable-${environment.analyticsId}`;
 
 const scripts = (): HTMLScriptElement[] => [...document.querySelectorAll<HTMLScriptElement>('script[src*="googletagmanager"]')];
 const commands = (): unknown[][] => (window.dataLayer ?? []).map((entry) => Array.from(entry));
@@ -42,10 +42,10 @@ describe('AnalyticsService', () => {
   it('loads Google Analytics and configures the property once accepted', () => {
     decide(start(), 'accept');
 
-    expect(scripts().map((script) => script.src)).toEqual([`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`]);
+    expect(scripts().map((script) => script.src)).toEqual([`https://www.googletagmanager.com/gtag/js?id=${environment.analyticsId}`]);
     expect(commands()).toEqual([
       ['js', expect.any(Date)],
-      ['config', ANALYTICS_ID, { send_page_view: true }],
+      ['config', environment.analyticsId, { send_page_view: true }],
     ]);
   });
 
