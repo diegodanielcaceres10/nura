@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ConsentService } from '../../services/consent/consent.service';
 import { ConsentBannerComponent } from './consent-banner.component';
@@ -21,10 +21,18 @@ describe('ConsentBannerComponent', () => {
   beforeEach(async () => {
     localStorage.clear();
     document.documentElement.lang = 'en';
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
     consent = TestBed.inject(ConsentService);
     fixture = TestBed.createComponent(ConsentBannerComponent);
+    await TestBed.inject(Router).navigateByUrl('/en');
     await fixture.whenStable();
+  });
+
+  it.each(['/', '/?lang=de'])('stays hidden on the language selector at %s', async (url) => {
+    await TestBed.inject(Router).navigateByUrl(url);
+    await fixture.whenStable();
+
+    expect(host().querySelector('section')).toBeNull();
   });
 
   it('asks for consent in a named region that screen readers announce', () => {

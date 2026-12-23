@@ -4,6 +4,13 @@ Notable changes to the web application are recorded here. Entries follow the Kee
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-23
+
+### Fixed
+
+- The consent banner now waits until the language selection has finished.
+- A cached translation file from a previous deployment no longer leaves new texts in English.
+
 ## [2.1.0] - 2026-12-22
 
 ### Added
