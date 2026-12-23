@@ -56,7 +56,7 @@ module.exports = defineConfig([
   {
     files: ["src/app/features/**/*.ts"],
     rules: {
-      "no-restricted-imports": ["error", { patterns: ["../portfolio/**", "../work/**", "../case-study/**", "../language-selector/**"] }],
+      "no-restricted-imports": ["error", { patterns: ["../portfolio/**", "../work/**", "../case-study/**", "../language-selector/**", "../privacy/**"] }],
     },
   },
   {

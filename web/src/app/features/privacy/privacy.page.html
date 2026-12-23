@@ -1,0 +1,17 @@
+<app-header-component />
+
+<main class="privacy" id="main-content" tabindex="-1">
+  <a class="privacy__back" [routerLink]="['/', lang]">{{ 'WORK_BACK' | translate }}</a>
+  <h1 class="privacy__title">{{ 'PRIVACY_TITLE' | translate }}</h1>
+
+  @for (section of sections; track section.title) {
+    <section class="privacy__section">
+      <h2 class="privacy__heading">{{ section.title | translate }}</h2>
+      <p class="privacy__text">{{ section.text | translate }}</p>
+    </section>
+  }
+
+  <a class="privacy__email" href="mailto:diegodanielcaceres10@gmail.com">diegodanielcaceres10&#64;gmail.com</a>
+</main>
+
+<app-footer-component />
